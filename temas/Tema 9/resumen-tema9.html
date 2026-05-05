@@ -1,0 +1,1006 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tema 9: Emprendimiento y Sostenibilidad</title>
+    <style>
+        @media print {
+            body { margin: 0; }
+            .no-print { display: none; }
+            .page-break { page-break-before: always; }
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            max-width: 210mm;
+            margin: 0 auto;
+            padding: 20px;
+            background: #f5f5f5;
+        }
+        
+        .container {
+            background: white;
+            padding: 40px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+        
+        h1 {
+            color: #2c3e50;
+            border-bottom: 4px solid #27ae60;
+            padding-bottom: 10px;
+            margin-top: 0;
+        }
+        
+        h2 {
+            color: #27ae60;
+            margin-top: 30px;
+            padding-left: 10px;
+            border-left: 5px solid #27ae60;
+        }
+        
+        h3 {
+            color: #34495e;
+            margin-top: 20px;
+        }
+        
+        .key-concepts {
+            background: #e8f8f5;
+            border-left: 5px solid #27ae60;
+            padding: 15px;
+            margin: 20px 0;
+        }
+        
+        .important {
+            background: #fff3cd;
+            border-left: 5px solid #f39c12;
+            padding: 15px;
+            margin: 20px 0;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            font-size: 14px;
+        }
+        
+        th {
+            background: #27ae60;
+            color: white;
+            padding: 12px;
+            text-align: left;
+        }
+        
+        td {
+            border: 1px solid #ddd;
+            padding: 10px;
+        }
+        
+        tr:nth-child(even) {
+            background: #f9f9f9;
+        }
+        
+        .concept-box {
+            background: #e8f8f5;
+            border: 2px solid #27ae60;
+            border-radius: 8px;
+            padding: 15px;
+            margin: 15px 0;
+        }
+        
+        .concept-box h4 {
+            margin-top: 0;
+            color: #27ae60;
+        }
+        
+        ul {
+            margin: 10px 0;
+        }
+        
+        li {
+            margin: 5px 0;
+        }
+        
+        .checklist {
+            list-style: none;
+            padding-left: 0;
+        }
+        
+        .checklist li:before {
+            content: "✓ ";
+            color: #27ae60;
+            font-weight: bold;
+            margin-right: 5px;
+        }
+        
+        .example-box {
+            background: #fef9e7;
+            border-left: 5px solid #f39c12;
+            padding: 15px;
+            margin: 20px 0;
+        }
+        
+        .tip-box {
+            background: #e8f8f5;
+            border: 2px dashed #27ae60;
+            border-radius: 8px;
+            padding: 15px;
+            margin: 20px 0;
+        }
+        
+        .flow-diagram {
+            text-align: center;
+            font-family: monospace;
+            background: #f8f9fa;
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 5px;
+            border: 2px solid #27ae60;
+        }
+        
+        .glossary-term {
+            font-weight: bold;
+            color: #27ae60;
+        }
+        
+        .page-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        
+        .comparison-table {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin: 20px 0;
+        }
+        
+        .comparison-column {
+            padding: 15px;
+            border-radius: 8px;
+        }
+        
+        .comparison-left {
+            background: #fef5e7;
+            border: 2px solid #f39c12;
+        }
+        
+        .comparison-right {
+            background: #e8f8f5;
+            border: 2px solid #27ae60;
+        }
+        
+        .warning-box {
+            background: #fadbd8;
+            border-left: 5px solid #e74c3c;
+            padding: 15px;
+            margin: 20px 0;
+        }
+        
+        .warning-box h4 {
+            color: #e74c3c;
+            margin-top: 0;
+        }
+        
+        .success-box {
+            background: #d5f4e6;
+            border-left: 5px solid #27ae60;
+            padding: 15px;
+            margin: 20px 0;
+        }
+        
+        .success-box h4 {
+            color: #27ae60;
+            margin-top: 0;
+        }
+
+        .pillar-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+            margin: 20px 0;
+        }
+
+        .pillar-card {
+            padding: 15px;
+            border-radius: 8px;
+            text-align: center;
+            color: white;
+        }
+
+        .pillar-innovation {
+            background: linear-gradient(135deg, #3498db 0%, #2980b9 100%);
+        }
+
+        .pillar-justice {
+            background: linear-gradient(135deg, #9b59b6 0%, #8e44ad 100%);
+        }
+
+        .pillar-sustainability {
+            background: linear-gradient(135deg, #27ae60 0%, #1e8449 100%);
+        }
+
+        .ods-box {
+            background: linear-gradient(135deg, #e74c3c 0%, #c0392b 100%);
+            color: white;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+        }
+
+        .ods-box h4 {
+            margin-top: 0;
+        }
+
+        .ebc-box {
+            background: linear-gradient(135deg, #16a085 0%, #1abc9c 100%);
+            color: white;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+        }
+
+        .ebc-box h4 {
+            margin-top: 0;
+        }
+
+        .tech-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            margin: 20px 0;
+        }
+
+        .tech-card {
+            padding: 15px;
+            border-radius: 8px;
+            border: 2px solid;
+        }
+
+        .tech-internal {
+            border-color: #3498db;
+            background: #ebf5fb;
+        }
+
+        .tech-external {
+            border-color: #27ae60;
+            background: #e8f8f5;
+        }
+
+        .circular-box {
+            background: linear-gradient(135deg, #2ecc71 0%, #27ae60 100%);
+            color: white;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+        }
+
+        .circular-box h4 {
+            margin-top: 0;
+        }
+
+        .canvas-layer {
+            margin: 10px 0;
+            padding: 15px;
+            border-radius: 8px;
+        }
+
+        .layer-social {
+            background: #ebf5fb;
+            border-left: 5px solid #3498db;
+        }
+
+        .layer-impact {
+            background: #fef9e7;
+            border-left: 5px solid #f39c12;
+        }
+
+        .layer-business {
+            background: #e8f8f5;
+            border-left: 5px solid #27ae60;
+        }
+
+        .digital-step {
+            display: flex;
+            align-items: center;
+            margin: 10px 0;
+            padding: 10px;
+            background: #f8f9fa;
+            border-radius: 5px;
+            border-left: 4px solid #27ae60;
+        }
+
+        .digital-number {
+            background: #27ae60;
+            color: white;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 15px;
+            font-weight: bold;
+        }
+
+        .lean-cycle {
+            text-align: center;
+            padding: 20px;
+            background: #f8f9fa;
+            border-radius: 10px;
+            margin: 20px 0;
+        }
+
+        .cycle-step {
+            display: inline-block;
+            padding: 10px 20px;
+            margin: 5px;
+            border-radius: 20px;
+            color: white;
+            font-weight: bold;
+        }
+
+        .cycle-build { background: #3498db; }
+        .cycle-measure { background: #f39c12; }
+        .cycle-learn { background: #27ae60; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="page-header">
+            <h1>🌱 TEMA 9: EMPRENDIMIENTO Y SOSTENIBILIDAD</h1>
+            <p><strong>Itinerario Personal para la Empleabilidad II</strong></p>
+            <p>Resumen optimizado para estudio y examen</p>
+        </div>
+
+        <!-- OBJETIVOS -->
+        <div class="key-concepts">
+            <h3>🎯 OBJETIVOS DEL TEMA</h3>
+            <ul class="checklist">
+                <li>Entender la relación entre emprendimiento e innovación social, justicia social y sostenibilidad</li>
+                <li>Analizar los elementos del diseño de modelos de negocio ecosociales y/o de base tecnológica</li>
+                <li>Conocer la economía del bien común y la economía circular</li>
+                <li>Entender la relevancia del factor 'tecnología' en las empresas y la transformación digital</li>
+                <li>Conocer las políticas e iniciativas relacionadas con la sostenibilidad y el medio ambiente</li>
+                <li>Reconocer los aspectos básicos de la Agenda 2030 y su relación con el emprendimiento</li>
+            </ul>
+        </div>
+
+        <!-- SECCIÓN 1: INTRODUCCIÓN -->
+        <h2>🌍 1. INTRODUCCIÓN: EMPRENDIMIENTO Y SOSTENIBILIDAD</h2>
+        
+        <div class="concept-box">
+            <h4>📌 IDEA CLAVE</h4>
+            <p>La <strong>sostenibilidad</strong> emerge como una necesidad que busca garantizar que las acciones emprendedoras no solo generen <strong>beneficios económicos</strong>, sino que también consideren el <strong>impacto social y medioambiental</strong> a largo plazo.</p>
+        </div>
+
+        <div class="important">
+            <p><strong>⚠️ FUNDAMENTAL:</strong> Los emprendedores y las empresas deben incorporar <strong>prácticas sostenibles desde el inicio</strong>, fomentando la responsabilidad ambiental, social y económica en todas las etapas de desarrollo.</p>
+        </div>
+
+        <div class="success-box">
+            <h4>✅ Rol de la tecnología:</h4>
+            <p>El <strong>factor tecnológico</strong> en las empresas desempeña un papel crucial en el emprendimiento y la innovación social, ya que las tecnologías emergentes y digitales pueden ser <strong>herramientas poderosas</strong> para desarrollar y escalar soluciones innovadoras.</p>
+        </div>
+
+        <div class="page-break"></div>
+
+        <!-- SECCIÓN 2: INNOVACIÓN SOCIAL, JUSTICIA SOCIAL Y SOSTENIBILIDAD -->
+        <h2>🔄 2. EMPRENDIMIENTO E INNOVACIÓN SOCIAL, JUSTICIA SOCIAL Y SOSTENIBILIDAD</h2>
+
+        <div class="concept-box">
+            <h4>📌 DEFINICIÓN CLAVE</h4>
+            <p><strong>Innovación social:</strong> Desarrollo e implementación de <strong>soluciones creativas y sostenibles</strong> para abordar desafíos sociales, económicos o ambientales, con el objetivo de generar un <strong>impacto positivo</strong> en la sociedad y mejorar la calidad de vida de las personas.</p>
+        </div>
+
+        <div class="important">
+            <p><strong>⚠️ IMPORTANTE:</strong> La innovación social va más allá de lo puramente comercial y busca <strong>transformar estructuras, sistemas y normas sociales</strong> para promover la inclusión, la equidad y la sostenibilidad.</p>
+        </div>
+
+        <h3>Los tres pilares fundamentales del emprendimiento sostenible:</h3>
+
+        <div class="pillar-grid">
+            <div class="pillar-card pillar-innovation">
+                <strong>💡 INNOVACIÓN SOCIAL</strong><br><br>
+                Soluciones creativas para desafíos sociales y ambientales
+            </div>
+            <div class="pillar-card pillar-justice">
+                <strong>⚖️ JUSTICIA SOCIAL</strong><br><br>
+                Equidad e igualdad de oportunidades
+            </div>
+            <div class="pillar-card pillar-sustainability">
+                <strong>🌱 SOSTENIBILIDAD</strong><br><br>
+                Satisfacer necesidades sin comprometer el futuro
+            </div>
+        </div>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Concepto</th>
+                    <th>Definición</th>
+                    <th>En el emprendimiento</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>Justicia social</strong></td>
+                    <td>Equidad e igualdad de oportunidades en la distribución de recursos, beneficios y derechos</td>
+                    <td>Acceso igualitario a recursos, apoyo y oportunidades para iniciar negocios, independientemente de origen, género o raza</td>
+                </tr>
+                <tr>
+                    <td><strong>Sostenibilidad</strong></td>
+                    <td>Satisfacer necesidades actuales sin comprometer la capacidad de las generaciones futuras</td>
+                    <td>Minimizar impacto negativo en el medio ambiente, promover prácticas responsables, adoptar tecnologías limpias</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <div class="success-box">
+            <h4>✅ Interconexión de conceptos:</h4>
+            <p>El emprendimiento basado en la innovación social busca promover la <strong>justicia social</strong> al ofrecer oportunidades equitativas para grupos marginados, impulsar la <strong>inclusión económica y social</strong>, y mejorar la <strong>calidad de vida</strong> de comunidades vulnerables.</p>
+        </div>
+
+        <div class="page-break"></div>
+
+        <!-- SECCIÓN 3: ECONOMÍA DEL BIEN COMÚN Y ECONOMÍA CIRCULAR -->
+        <h2>♻️ 3. EMPRENDIMIENTO SOSTENIBLE: ECONOMÍA DEL BIEN COMÚN Y ECONOMÍA CIRCULAR</h2>
+
+        <div class="concept-box">
+            <h4>📌 DEFINICIÓN CLAVE</h4>
+            <p><strong>Economía del Bien Común (EBC):</strong> Modelo económico propuesto por <strong>Christian Felber</strong> (economista austriaco) que busca redefinir el éxito económico basándose en <strong>valores éticos y sociales</strong> en lugar de simplemente en el crecimiento financiero.</p>
+        </div>
+
+        <div class="ebc-box">
+            <h4>🏛️ PRINCIPIOS DE LA ECONOMÍA DEL BIEN COMÚN</h4>
+            <ul>
+                <li><strong>Valores fundamentales:</strong> Dignidad humana, solidaridad, sostenibilidad ecológica, justicia social y democracia participativa</li>
+                <li><strong>Indicadores de éxito:</strong> Medir bienestar humano, calidad de vida, distribución equitativa de riqueza (no solo PIB)</li>
+                <li><strong>Balance del bien común:</strong> Empresas miden y publican su contribución a la sociedad</li>
+                <li><strong>Sistemas de incentivos:</strong> Incentivos fiscales para empresas que promueven el bien común</li>
+                <li><strong>Participación ciudadana:</strong> Ciudadanos participan en decisiones económicas</li>
+            </ul>
+        </div>
+
+        <h3>Economía Circular</h3>
+
+        <div class="circular-box">
+            <h4>♻️ ¿QUÉ ES LA ECONOMÍA CIRCULAR?</h4>
+            <p>Modelo de producción y consumo que implica <strong>compartir, reutilizar, reparar, renovar y reciclar</strong> materiales y productos existentes todas las veces que sea posible para crear un valor añadido, extendiendo el ciclo de vida de los productos.</p>
+        </div>
+
+        <div class="comparison-table">
+            <div class="comparison-column comparison-left">
+                <h4>📉 Economía LINEAL (tradicional)</h4>
+                <ul>
+                    <li>Extraer → Producir → Consumir → Desechar</li>
+                    <li>Genera residuos</li>
+                    <li>Agota recursos naturales</li>
+                    <li>Impacto ambiental negativo</li>
+                </ul>
+            </div>
+            <div class="comparison-column comparison-right">
+                <h4>♻️ Economía CIRCULAR</h4>
+                <ul>
+                    <li>Reducir → Reutilizar → Reciclar</li>
+                    <li>Minimiza residuos</li>
+                    <li>Conserva recursos</li>
+                    <li>Sostenibilidad ambiental</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="page-break"></div>
+
+        <!-- SECCIÓN 4: LA AGENDA 2030 -->
+        <h2>🎯 4. LA AGENDA 2030</h2>
+
+        <div class="concept-box">
+            <h4>📌 DEFINICIÓN CLAVE</h4>
+            <p><strong>Agenda 2030:</strong> Programa de acción para el desarrollo sostenible respaldado por todos los <strong>Estados miembros de las Naciones Unidas en 2015</strong>. Su objetivo principal es eliminar la pobreza, fomentar la prosperidad y bienestar, y preservar el medio ambiente.</p>
+        </div>
+
+        <div class="ods-box">
+            <h4>🌐 OBJETIVOS DE DESARROLLO SOSTENIBLE (ODS)</h4>
+            <p>La Agenda consta de <strong>17 Objetivos de Desarrollo Sostenible (ODS)</strong> con metas concretas que deben alcanzarse para el año 2030:</p>
+            <ul>
+                <li>Eliminación de la pobreza y el hambre</li>
+                <li>Salud y bienestar</li>
+                <li>Educación de calidad</li>
+                <li>Igualdad de género</li>
+                <li>Energía asequible y no contaminante</li>
+                <li>Trabajo decente y crecimiento económico</li>
+                <li>Acción por el clima</li>
+                <li>Paz, justicia e instituciones sólidas</li>
+            </ul>
+        </div>
+
+        <h3>Relación entre Agenda 2030 y Emprendimiento:</h3>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Contribución del emprendimiento</th>
+                    <th>Descripción</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>1. Innovación para el desarrollo sostenible</strong></td>
+                    <td>Los emprendedores son agentes de cambio que desarrollan soluciones innovadoras para desafíos sociales, económicos y ambientales</td>
+                </tr>
+                <tr>
+                    <td><strong>2. Emprendimiento inclusivo</strong></td>
+                    <td>Proporciona oportunidades económicas a grupos vulnerables, favoreciendo la erradicación de la pobreza</td>
+                </tr>
+                <tr>
+                    <td><strong>3. Creación de empleo y desarrollo económico</strong></td>
+                    <td>Motor clave para generar empleo y riqueza en comunidades locales</td>
+                </tr>
+                <tr>
+                    <td><strong>4. Resiliencia y ajuste al cambio climático</strong></td>
+                    <td>Desarrollo de soluciones innovadoras para atenuar impactos del cambio climático</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <div class="success-box">
+            <h4>✅ IMPORTANTE:</h4>
+            <p>Para lograr los ODS se requiere la <strong>colaboración de todos los sectores</strong>: Gobiernos, empresas, sociedad civil y ciudadanos particulares.</p>
+        </div>
+
+        <div class="page-break"></div>
+
+        <!-- SECCIÓN 5: TECNOLOGÍA COMO BASE DEL MODELO PRODUCTIVO -->
+        <h2>💻 5. TECNOLOGÍA COMO BASE DEL MODELO PRODUCTIVO</h2>
+
+        <div class="concept-box">
+            <h4>📌 IDEA CLAVE</h4>
+            <p>El <strong>factor 'tecnología'</strong> en las empresas abarca desde la <strong>infraestructura tecnológica</strong> hasta las <strong>herramientas y sistemas específicos</strong> utilizados en las operaciones diarias. Es un impulsor clave del crecimiento y la competitividad.</p>
+        </div>
+
+        <h3>Áreas donde la tecnología impacta en la empresa:</h3>
+
+        <div class="tech-grid">
+            <div class="tech-card tech-internal">
+                <h4>🔧 GESTIÓN INTERNA</h4>
+                <ul>
+                    <li><strong>ERP:</strong> Sistemas de gestión empresarial</li>
+                    <li><strong>CRM:</strong> Gestión de relaciones con clientes</li>
+                    <li>Gestión del inventario</li>
+                    <li>Recursos humanos</li>
+                    <li>Contabilidad</li>
+                </ul>
+            </div>
+            <div class="tech-card tech-external">
+                <h4>🚀 INNOVACIÓN</h4>
+                <ul>
+                    <li><strong>CAD/CAM:</strong> Diseño y fabricación asistidos</li>
+                    <li><strong>IA:</strong> Inteligencia artificial</li>
+                    <li><strong>Big Data:</strong> Análisis de grandes volúmenes de datos</li>
+                    <li>Insights para toma de decisiones</li>
+                </ul>
+            </div>
+            <div class="tech-card tech-internal">
+                <h4>📊 COMERCIALIZACIÓN</h4>
+                <ul>
+                    <li>Comercio electrónico</li>
+                    <li>Redes sociales</li>
+                    <li>Marketing digital</li>
+                    <li>Alcance en mercado global</li>
+                </ul>
+            </div>
+            <div class="tech-card tech-external">
+                <h4>🚚 LOGÍSTICA</h4>
+                <ul>
+                    <li>Gestión de almacenes</li>
+                    <li>Seguimiento de envíos</li>
+                    <li>Optimización de cadena de suministro</li>
+                    <li>Eficiencia en distribución</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="success-box">
+            <h4>✅ Beneficios de la tecnología en empresas:</h4>
+            <ul>
+                <li><strong>Mejora la eficiencia operativa</strong></li>
+                <li><strong>Impulsa la innovación</strong></li>
+                <li><strong>Amplía el alcance en el mercado</strong></li>
+                <li><strong>Satisface mejor las necesidades de los clientes</strong></li>
+                <li><strong>Facilita el trabajo remoto y la colaboración</strong></li>
+                <li><strong>Acceso a talento diverso geográficamente</strong></li>
+            </ul>
+        </div>
+
+        <div class="page-break"></div>
+
+        <!-- SECCIÓN 6: TRANSFORMACIÓN DIGITAL -->
+        <h2>🔄 6. TRANSFORMACIÓN DIGITAL EN LAS EMPRESAS Y PYMES</h2>
+
+        <div class="concept-box">
+            <h4>📌 DEFINICIÓN CLAVE</h4>
+            <p><strong>Transformación digital:</strong> Proceso de <strong>integrar tecnologías digitales</strong> en todos los aspectos de una entidad para mejorar sus operaciones, proporcionar productos y servicios novedosos, y ajustarse a las exigencias cambiantes del mercado.</p>
+        </div>
+
+        <h3>Ventajas de la transformación digital:</h3>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Ventaja</th>
+                    <th>Descripción</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>Optimización</strong></td>
+                    <td>Mejora la eficiencia operativa, incrementa productividad y mejora toma de decisiones basada en datos</td>
+                </tr>
+                <tr>
+                    <td><strong>Alcance</strong></td>
+                    <td>Permite llegar a nuevos mercados y clientes a través de canales digitales</td>
+                </tr>
+                <tr>
+                    <td><strong>Experiencia cliente</strong></td>
+                    <td>Brinda experiencias más satisfactorias y adaptadas a requerimientos del cliente</td>
+                </tr>
+                <tr>
+                    <td><strong>Innovación</strong></td>
+                    <td>Permite innovar más rápidamente y mantenerse sobresaliente en el mercado</td>
+                </tr>
+                <tr>
+                    <td><strong>Competitividad PYMES</strong></td>
+                    <td>Nivela el campo de juego para que pequeñas empresas compitan con las grandes</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <h3>Los 4 desafíos fundamentales de las PYMES:</h3>
+
+        <div class="digital-step">
+            <div class="digital-number">1</div>
+            <div><strong>Cultura de innovación:</strong> Desarrollar una cultura de innovación y visión estratégica para destacar en la era digital</div>
+        </div>
+        <div class="digital-step">
+            <div class="digital-number">2</div>
+            <div><strong>Soluciones tecnológicas:</strong> Implementar soluciones alineadas con metas empresariales e integradas en procesos operativos</div>
+        </div>
+        <div class="digital-step">
+            <div class="digital-number">3</div>
+            <div><strong>Recursos:</strong> Destinar recursos adecuados a infraestructura tecnológica, software y ciberseguridad</div>
+        </div>
+        <div class="digital-step">
+            <div class="digital-number">4</div>
+            <div><strong>Capacitación:</strong> Capacitar al personal en el uso efectivo de nuevas herramientas digitales</div>
+        </div>
+
+        <div class="warning-box">
+            <h4>⚠️ RECUERDA</h4>
+            <p>La transformación digital es <strong>fundamental</strong> para que las empresas crezcan y sean tanto competitivas como <strong>sostenibles a largo plazo</strong> en la era digital.</p>
+        </div>
+
+        <div class="page-break"></div>
+
+        <!-- SECCIÓN 7: CREATIVIDAD Y MODELOS DE NEGOCIO SOSTENIBLES -->
+        <h2>🎨 7. CREATIVIDAD, SOSTENIBILIDAD Y MODELOS DE NEGOCIO SOSTENIBLES</h2>
+
+        <div class="comparison-table">
+            <div class="comparison-column comparison-left">
+                <h4>💡 CREATIVIDAD</h4>
+                <p>Capacidad de generar <strong>ideas originales e innovadoras</strong> que puedan aportar valor a la empresa a través de nuevos productos, servicios, procesos o modelos de negocio.</p>
+            </div>
+            <div class="comparison-column comparison-right">
+                <h4>🌱 SOSTENIBILIDAD</h4>
+                <p>Práctica de desarrollar y operar el negocio de manera que se satisfagan las <strong>necesidades actuales sin comprometer</strong> la capacidad de las generaciones futuras.</p>
+            </div>
+        </div>
+
+        <div class="concept-box">
+            <h4>📌 MODELOS DE NEGOCIO SOSTENIBLES</h4>
+            <p>Se centran en crear <strong>valor a largo plazo</strong>, no solo para la empresa, sino también para sus partes interesadas y el medio ambiente. Implica:</p>
+            <ul>
+                <li>Producción y consumo sostenibles</li>
+                <li>Gestión eficiente de recursos</li>
+                <li>Fomento de la equidad social</li>
+                <li>Compromiso con la transparencia y rendición de cuentas</li>
+            </ul>
+        </div>
+
+        <div class="success-box">
+            <h4>✅ Rol de la creatividad:</h4>
+            <p>La creatividad es <strong>esencial</strong> para desarrollar modelos de negocio sostenibles porque requiere:</p>
+            <ul>
+                <li><strong>Pensar de manera innovadora</strong> y encontrar soluciones fuera de lo convencional</li>
+                <li><strong>Reinvención de procesos</strong> comerciales existentes</li>
+                <li><strong>Introducción de nuevos productos</strong> y servicios sostenibles</li>
+                <li><strong>Colaboración</strong> con otras organizaciones</li>
+                <li><strong>Exploración de nuevas formas</strong> de generar valor minimizando impacto ambiental</li>
+            </ul>
+        </div>
+
+        <div class="page-break"></div>
+
+        <!-- SECCIÓN 8: MODELO CANVAS DE TRIPLE CAPA Y LEAN STARTUP -->
+        <h2>📊 8. MODELO CANVAS DE TRIPLE CAPA Y MODELO LEAN STARTUP</h2>
+
+        <h3>8.1 Modelo Canvas de Triple Capa</h3>
+
+        <div class="concept-box">
+            <h4>📌 ¿QUÉ ES?</h4>
+            <p>Adaptación del Business Model Canvas de <strong>Alexander Osterwalder</strong>, enfocada específicamente en empresas que buscan generar un <strong>impacto social o ambiental positivo</strong>.</p>
+        </div>
+
+        <div class="canvas-layer layer-social">
+            <h4>1️⃣ CAPA DE PROPUESTA DE VALOR SOCIAL</h4>
+            <p>Identifica los <strong>beneficios sociales o ambientales</strong> que la empresa proporciona a sus clientes o beneficiarios.</p>
+        </div>
+
+        <div class="canvas-layer layer-impact">
+            <h4>2️⃣ CAPA DE LÓGICA DE IMPACTO</h4>
+            <p>Describe <strong>cómo la empresa crea ese impacto</strong> social o ambiental: actividades clave, recursos necesarios y resultados esperados.</p>
+        </div>
+
+        <div class="canvas-layer layer-business">
+            <h4>3️⃣ CAPA DE MODELO DE NEGOCIO</h4>
+            <p>Se centra en la <strong>generación de ingresos</strong>, los costos y la estructura de la empresa.</p>
+        </div>
+
+        <h3>8.2 Modelo Lean Startup</h3>
+
+        <div class="concept-box">
+            <h4>📌 ¿QUÉ ES?</h4>
+            <p>Metodología desarrollada por <strong>Eric Ries</strong> que se centra en la creación de empresas de forma <strong>rápida y eficiente</strong>, minimizando el desperdicio de recursos.</p>
+        </div>
+
+        <div class="important">
+            <p><strong>⚠️ CONCEPTO CLAVE:</strong> <strong>MVP (Producto Mínimo Viable)</strong> → Crear un producto básico para validar las hipótesis clave sobre el mercado y el cliente ANTES de hacer una gran inversión.</p>
+        </div>
+
+        <div class="lean-cycle">
+            <h4>Ciclo Lean Startup</h4>
+            <div class="cycle-step cycle-build">🔧 CONSTRUIR</div>
+            <span>→</span>
+            <div class="cycle-step cycle-measure">📏 MEDIR</div>
+            <span>→</span>
+            <div class="cycle-step cycle-learn">📚 APRENDER</div>
+            <span>→</span>
+            <p style="margin-top: 15px;"><em>Ciclo continuo de iteración y mejora</em></p>
+        </div>
+
+        <div class="success-box">
+            <h4>✅ Enfoque principal del Lean Startup:</h4>
+            <ul>
+                <li>Aprender rápidamente del mercado</li>
+                <li>Utilizar retroalimentación del cliente</li>
+                <li>Iterar y mejorar continuamente</li>
+                <li><strong>Pivotar o perseverar</strong> según sea necesario</li>
+            </ul>
+        </div>
+
+        <div class="page-break"></div>
+
+        <!-- ESQUEMA RESUMEN -->
+        <h2>📋 ESQUEMA RESUMEN DEL TEMA</h2>
+
+        <div class="flow-diagram">
+            <pre>
+EMPRENDIMIENTO Y SOSTENIBILIDAD
+    │
+    ├── EMPRENDIMIENTO
+    │   ├── Innovación social → Soluciones creativas para desafíos
+    │   ├── Justicia social → Equidad e igualdad de oportunidades
+    │   └── Sostenibilidad → No comprometer el futuro
+    │
+    ├── EMPRENDIMIENTO SOSTENIBLE
+    │   ├── Economía del Bien Común (EBC)
+    │   │   └── Principios: dignidad, solidaridad, democracia
+    │   ├── Economía Circular
+    │   │   └── Reducir → Reutilizar → Reciclar
+    │   └── Agenda 2030
+    │       └── 17 ODS → metas para 2030
+    │
+    ├── FACTOR TECNOLÓGICO
+    │   ├── Tecnología → ERP, CRM, IA, Big Data
+    │   └── Transformación digital
+    │       ├── Ventajas: eficiencia, innovación, alcance
+    │       └── 4 desafíos PYMES: cultura, soluciones, recursos, capacitación
+    │
+    └── CREATIVIDAD
+        └── Modelos de negocio sostenibles
+            ├── Canvas Triple Capa
+            │   ├── Capa 1: Propuesta de Valor Social
+            │   ├── Capa 2: Lógica de Impacto
+            │   └── Capa 3: Modelo de Negocio
+            │
+            └── Lean Startup (Eric Ries)
+                └── MVP → Construir → Medir → Aprender
+            </pre>
+        </div>
+
+        <div class="page-break"></div>
+
+        <!-- AUTOEVALUACIÓN -->
+        <h2>📝 AUTOEVALUACIÓN</h2>
+        
+        <div class="example-box">
+            <h3>❓ Preguntas de repaso:</h3>
+            <ol>
+                <li>¿Qué es la innovación social?</li>
+                <li>¿Cuáles son los dos pilares fundamentales del emprendimiento además de la innovación social?</li>
+                <li>¿Qué es la Economía del Bien Común y quién la propuso?</li>
+                <li>¿Cuáles son los 5 principios de la EBC?</li>
+                <li>¿Qué diferencia hay entre economía lineal y economía circular?</li>
+                <li>¿Qué es la Agenda 2030 y cuántos ODS tiene?</li>
+                <li>¿De qué 4 formas contribuye el emprendimiento a la Agenda 2030?</li>
+                <li>¿Qué es la transformación digital?</li>
+                <li>¿Cuáles son los 4 desafíos de las PYMES para la transformación digital?</li>
+                <li>¿Cuáles son las 3 capas del modelo Canvas de triple capa?</li>
+                <li>¿Qué es el modelo Lean Startup y quién lo desarrolló?</li>
+                <li>¿Qué es un MVP?</li>
+            </ol>
+        </div>
+
+        <h3>👉 Respuestas:</h3>
+        <ol>
+            <li>Desarrollo e implementación de soluciones creativas y sostenibles para abordar desafíos sociales, económicos o ambientales</li>
+            <li>Justicia social y sostenibilidad</li>
+            <li>Modelo económico basado en valores éticos y sociales en lugar de crecimiento financiero; propuesto por Christian Felber</li>
+            <li>Valores fundamentales, indicadores de éxito, balance del bien común, sistemas de incentivos, participación ciudadana</li>
+            <li>Lineal: extraer-producir-consumir-desechar | Circular: reducir-reutilizar-reciclar</li>
+            <li>Programa de acción para el desarrollo sostenible de la ONU (2015); tiene 17 ODS</li>
+            <li>Innovación para desarrollo sostenible, emprendimiento inclusivo, creación de empleo, resiliencia al cambio climático</li>
+            <li>Proceso de integrar tecnologías digitales en todos los aspectos de una entidad para mejorar operaciones</li>
+            <li>Cultura de innovación, soluciones tecnológicas, recursos adecuados, capacitación del personal</li>
+            <li>Capa de Propuesta de Valor Social, Capa de Lógica de Impacto, Capa de Modelo de Negocio</li>
+            <li>Metodología para crear empresas de forma rápida y eficiente minimizando desperdicio; desarrollado por Eric Ries</li>
+            <li>Producto Mínimo Viable: producto básico para validar hipótesis antes de invertir grandes recursos</li>
+        </ol>
+
+        <div class="page-break"></div>
+
+        <!-- GLOSARIO -->
+        <h2>📚 GLOSARIO MÍNIMO</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th>Término</th>
+                    <th>Definición rápida</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td class="glossary-term">Innovación social</td>
+                    <td>Soluciones creativas y sostenibles para desafíos sociales, económicos o ambientales</td>
+                </tr>
+                <tr>
+                    <td class="glossary-term">Justicia social</td>
+                    <td>Equidad e igualdad de oportunidades en la distribución de recursos y derechos</td>
+                </tr>
+                <tr>
+                    <td class="glossary-term">Sostenibilidad</td>
+                    <td>Satisfacer necesidades actuales sin comprometer las de generaciones futuras</td>
+                </tr>
+                <tr>
+                    <td class="glossary-term">Economía del Bien Común (EBC)</td>
+                    <td>Modelo económico de Christian Felber basado en valores éticos y sociales</td>
+                </tr>
+                <tr>
+                    <td class="glossary-term">Economía circular</td>
+                    <td>Modelo basado en reducir, reutilizar y reciclar para extender ciclo de vida de productos</td>
+                </tr>
+                <tr>
+                    <td class="glossary-term">Agenda 2030</td>
+                    <td>Programa de la ONU (2015) con 17 ODS para el desarrollo sostenible</td>
+                </tr>
+                <tr>
+                    <td class="glossary-term">ODS</td>
+                    <td>Objetivos de Desarrollo Sostenible de las Naciones Unidas</td>
+                </tr>
+                <tr>
+                    <td class="glossary-term">Transformación digital</td>
+                    <td>Integración de tecnologías digitales en todos los aspectos de una empresa</td>
+                </tr>
+                <tr>
+                    <td class="glossary-term">ERP</td>
+                    <td>Sistema de gestión empresarial (Enterprise Resource Planning)</td>
+                </tr>
+                <tr>
+                    <td class="glossary-term">CRM</td>
+                    <td>Gestión de relaciones con clientes (Customer Relationship Management)</td>
+                </tr>
+                <tr>
+                    <td class="glossary-term">Canvas de triple capa</td>
+                    <td>Adaptación del Business Model Canvas para empresas con impacto social/ambiental</td>
+                </tr>
+                <tr>
+                    <td class="glossary-term">Lean Startup</td>
+                    <td>Metodología de Eric Ries para crear empresas de forma rápida y eficiente</td>
+                </tr>
+                <tr>
+                    <td class="glossary-term">MVP</td>
+                    <td>Producto Mínimo Viable para validar hipótesis de mercado</td>
+                </tr>
+                <tr>
+                    <td class="glossary-term">Big Data</td>
+                    <td>Análisis de grandes volúmenes de datos para obtener insights</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <div class="page-break"></div>
+
+        <!-- TIPS PARA EXAMEN -->
+        <h2>🎓 TIPS PARA EL EXAMEN</h2>
+        
+        <div class="tip-box">
+            <h3>Si te preguntan por:</h3>
+            <ul>
+                <li><strong>Innovación social:</strong> Soluciones CREATIVAS + SOSTENIBLES para desafíos sociales/ambientales</li>
+                <li><strong>3 pilares del emprendimiento sostenible:</strong> Innovación social + Justicia social + Sostenibilidad</li>
+                <li><strong>EBC:</strong> Christian Felber + valores éticos + no solo crecimiento financiero</li>
+                <li><strong>5 principios EBC:</strong> Valores, Indicadores, Balance, Incentivos, Participación</li>
+                <li><strong>Economía circular vs lineal:</strong> Circular = ♻️ recicla | Lineal = 🗑️ desecha</li>
+                <li><strong>Agenda 2030:</strong> ONU 2015 + 17 ODS + metas para 2030</li>
+                <li><strong>Transformación digital:</strong> Integrar tecnologías en TODOS los aspectos</li>
+                <li><strong>4 desafíos PYMES:</strong> Cultura + Soluciones + Recursos + Capacitación</li>
+                <li><strong>Canvas triple capa:</strong> 3 capas = Valor Social + Impacto + Negocio</li>
+                <li><strong>Lean Startup:</strong> Eric Ries + MVP + Construir-Medir-Aprender</li>
+            </ul>
+            
+            <h3>Errores típicos a evitar:</h3>
+            <ul>
+                <li>❌ Confundir EBC con economía circular → ✅ EBC = valores éticos | Circular = reciclaje</li>
+                <li>❌ Pensar que la Agenda 2030 es solo ambiental → ✅ También incluye pobreza, salud, educación, igualdad</li>
+                <li>❌ Olvidar quién propuso cada modelo → ✅ EBC = Felber | Lean = Ries | Canvas = Osterwalder</li>
+                <li>❌ Confundir MVP con producto final → ✅ MVP = producto MÍNIMO para validar ANTES de invertir</li>
+                <li>❌ Pensar que sostenibilidad es solo ambiental → ✅ También es social y económica</li>
+            </ul>
+        </div>
+
+        <div class="warning-box">
+            <h4>⚠️ MUY IMPORTANTE RECORDAR</h4>
+            <ul>
+                <li>Sostenibilidad = Ambiental + Social + Económica (las 3 dimensiones)</li>
+                <li><strong>Christian Felber</strong> = Economía del Bien Común</li>
+                <li><strong>Eric Ries</strong> = Lean Startup</li>
+                <li><strong>Alexander Osterwalder</strong> = Business Model Canvas (original)</li>
+                <li>Agenda 2030 = <strong>17 ODS</strong> de la ONU (2015)</li>
+                <li>MVP = validar ANTES de invertir grandes recursos</li>
+                <li>Transformación digital = clave para competitividad de PYMES</li>
+            </ul>
+        </div>
+
+        <div class="success-box">
+            <h4>✅ ESQUEMA MENTAL RÁPIDO</h4>
+            <pre>
+EMPRENDIMIENTO SOSTENIBLE
+    │
+    ├── 3 PILARES = Innovación social | Justicia social | Sostenibilidad
+    │
+    ├── MODELOS ECONÓMICOS
+    │   ├── EBC (Felber) = valores éticos + bienestar humano
+    │   └── Economía circular = reducir + reutilizar + reciclar
+    │
+    ├── AGENDA 2030 = ONU + 17 ODS + metas 2030
+    │
+    ├── TECNOLOGÍA
+    │   ├── Factor tecnológico = ERP, CRM, IA, Big Data
+    │   └── Transformación digital = 4 desafíos PYMES
+    │
+    └── MODELOS DE NEGOCIO
+        ├── Canvas Triple Capa = Valor Social + Impacto + Negocio
+        └── Lean Startup (Ries) = MVP → Construir → Medir → Aprender
+            </pre>
+        </div>
+
+        <div style="text-align: center; margin-top: 40px; padding: 20px; background: #d5f4e6; border-radius: 8px;">
+            <h3>✨ ¡Mucha suerte en tu examen! ✨</h3>
+            <p><strong>Recuerda:</strong> El emprendimiento sostenible combina innovación, justicia social y responsabilidad ambiental</p>
+            <p style="color: #27ae60; font-weight: bold;">🌱 "Emprender de forma sostenible es construir un futuro mejor para todos, sin comprometer el de las generaciones venideras"</p>
+        </div>
+    </div>
+</body>
+</html>

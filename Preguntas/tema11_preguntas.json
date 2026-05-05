@@ -1,0 +1,366 @@
+{
+  "tema": 11,
+  "titulo": "La Idea Emprendedora",
+  "preguntas": [
+    {
+      "id": 1,
+      "pregunta": "¿Cuál de las siguientes se considera una fuente habitual de ideas de negocio?",
+      "opciones": {
+        "A": "Observar las tendencias del mercado y las necesidades no cubiertas del entorno",
+        "B": "Copiar exactamente el modelo de negocio de una empresa de éxito",
+        "C": "Esperar a que una entidad financiera proponga el proyecto",
+        "D": "Consultar únicamente el Boletín Oficial del Estado"
+      },
+      "respuesta_correcta": "A",
+      "explicacion": "La observación del entorno es una de las fuentes clásicas de ideas de negocio: detectar necesidades no satisfechas o tendencias emergentes permite identificar oportunidades reales. Copiar un modelo de negocio sin adaptación no es una fuente creativa de idea propia; esperar una propuesta externa o consultar solo el BOE no generan ideas de negocio por sí solos."
+    },
+    {
+      "id": 2,
+      "pregunta": "¿Cuál de los siguientes NO se considera uno de los 10 aspectos relevantes para desarrollar una idea de negocio?",
+      "opciones": {
+        "A": "Definir el segmento de clientes al que va dirigido el producto o servicio",
+        "B": "Analizar la competencia existente en el mercado",
+        "C": "Diseñar el uniforme de trabajo del equipo emprendedor",
+        "D": "Evaluar la viabilidad económica del proyecto"
+      },
+      "respuesta_correcta": "C",
+      "explicacion": "Diseñar el uniforme de trabajo no forma parte de los 10 aspectos relevantes para desarrollar una idea de negocio. Los aspectos relevantes incluyen: identificar la oportunidad, definir la propuesta de valor, seleccionar el segmento de clientes, analizar la competencia, estudiar la viabilidad, elegir el modelo de negocio, planificar el marketing, impulsar la innovación, cumplir la legalidad y recoger feedback."
+    },
+    {
+      "id": 3,
+      "pregunta": "Cuando un emprendedor detecta que en su barrio no existe ningún servicio de reparación de bicicletas eléctricas y decide crear uno, ¿qué fuente de ideas de negocio está utilizando principalmente?",
+      "opciones": {
+        "A": "Sus hobbies personales",
+        "B": "La detección de necesidades no satisfechas en el entorno",
+        "C": "La experiencia laboral previa en grandes empresas",
+        "D": "El método SCAMPER"
+      },
+      "respuesta_correcta": "B",
+      "explicacion": "El emprendedor observa su entorno y detecta una necesidad que no está cubierta (ausencia de servicio de reparación de bicicletas eléctricas). Esta es la fuente de ideas denominada 'detección de necesidades no satisfechas'. No se menciona que sea su hobby ni experiencia laboral previa; el método SCAMPER es una técnica de generación de ideas, no una fuente."
+    },
+    {
+      "id": 4,
+      "pregunta": "¿Cuál de las siguientes afirmaciones describe correctamente el concepto de 'propuesta de valor' dentro de los aspectos relevantes para desarrollar una idea de negocio?",
+      "opciones": {
+        "A": "Es el precio exacto al que se venderá el producto en el mercado",
+        "B": "Es la explicación de por qué el cliente debería elegir nuestro producto o servicio frente al de la competencia",
+        "C": "Es la lista de proveedores que suministrarán los materiales necesarios",
+        "D": "Es el registro legal de la marca ante la oficina de patentes"
+      },
+      "respuesta_correcta": "B",
+      "explicacion": "La propuesta de valor describe el beneficio diferencial que ofrece el producto o servicio al cliente, es decir, el motivo por el que el cliente debería preferirlo frente a las alternativas de la competencia. No se trata del precio, de la lista de proveedores ni del registro de marca, aunque estos aspectos también son relevantes en otras etapas del desarrollo del negocio."
+    },
+    {
+      "id": 5,
+      "pregunta": "En el contexto de la generación de ideas de negocio, dar un nuevo uso a un objeto cotidiano que ya existe en el mercado es un ejemplo de:",
+      "opciones": {
+        "A": "Benchmarking",
+        "B": "Elevator Pitch",
+        "C": "Aprovechar la experiencia laboral",
+        "D": "Dar nuevo uso a productos existentes"
+      },
+      "respuesta_correcta": "D",
+      "explicacion": "Una de las fuentes habituales de ideas de negocio consiste precisamente en identificar nuevas aplicaciones para productos o materiales ya existentes. El benchmarking es una técnica de comparación con empresas líderes, el Elevator Pitch es una técnica de presentación de la idea, y la experiencia laboral es una fuente diferente basada en el conocimiento profesional previo."
+    },
+    {
+      "id": 6,
+      "pregunta": "¿Cuál de las siguientes describe correctamente una regla básica del Brainstorming?",
+      "opciones": {
+        "A": "Criticar y filtrar las ideas mientras se generan para ahorrar tiempo",
+        "B": "Limitar la participación a los expertos del sector",
+        "C": "Generar el mayor número posible de ideas sin juzgarlas en el momento",
+        "D": "Establecer un máximo de cinco ideas por sesión"
+      },
+      "respuesta_correcta": "C",
+      "explicacion": "Una regla fundamental del Brainstorming es generar el máximo número de ideas posible sin juzgarlas ni censurarlas durante la sesión. La crítica o el filtrado en tiempo real inhiben la creatividad. No se limita la participación a expertos ni se restringe la cantidad de ideas; precisamente se busca la mayor cantidad posible."
+    },
+    {
+      "id": 7,
+      "pregunta": "¿Cuál de las siguientes NO es una regla básica del Brainstorming?",
+      "opciones": {
+        "A": "No juzgar las ideas de los demás participantes",
+        "B": "Construir sobre las ideas aportadas por otros",
+        "C": "Votar y eliminar ideas a medida que se van generando",
+        "D": "No censurar ninguna idea, por descabellada que parezca"
+      },
+      "respuesta_correcta": "C",
+      "explicacion": "Votar y eliminar ideas durante la fase de generación va en contra de los principios del Brainstorming. Las reglas básicas son: no juzgar, no censurar, construir sobre las ideas de los demás y generar el mayor número de ideas posible. La evaluación y selección de ideas se realiza en una fase posterior, una vez terminada la sesión de generación."
+    },
+    {
+      "id": 8,
+      "pregunta": "¿En cuántas fases se estructura el Design Thinking?",
+      "opciones": {
+        "A": "3 fases",
+        "B": "4 fases",
+        "C": "5 fases",
+        "D": "7 fases"
+      },
+      "respuesta_correcta": "C",
+      "explicacion": "El Design Thinking se estructura en 5 fases: Empatizar (comprender al usuario), Definir (concretar el problema), Idear (generar soluciones), Prototipar (crear modelos de prueba) y Testear (evaluar con usuarios reales). No son 3, 4 ni 7 fases."
+    },
+    {
+      "id": 9,
+      "pregunta": "¿Cuál es el orden correcto de las fases del Design Thinking?",
+      "opciones": {
+        "A": "Idear → Empatizar → Definir → Testear → Prototipar",
+        "B": "Empatizar → Definir → Idear → Prototipar → Testear",
+        "C": "Definir → Idear → Empatizar → Prototipar → Testear",
+        "D": "Prototipar → Testear → Empatizar → Definir → Idear"
+      },
+      "respuesta_correcta": "B",
+      "explicacion": "El orden correcto del Design Thinking es: 1) Empatizar (investigar y comprender las necesidades del usuario), 2) Definir (formular claramente el problema), 3) Idear (generar soluciones creativas), 4) Prototipar (construir representaciones de las soluciones) y 5) Testear (probar el prototipo con usuarios reales). El proceso parte siempre de comprender al usuario antes de definir el problema."
+    },
+    {
+      "id": 10,
+      "pregunta": "La primera fase del Design Thinking, en la que el equipo busca comprender profundamente las necesidades, emociones y motivaciones de los usuarios, se denomina:",
+      "opciones": {
+        "A": "Definir",
+        "B": "Idear",
+        "C": "Empatizar",
+        "D": "Prototipar"
+      },
+      "respuesta_correcta": "C",
+      "explicacion": "La fase de Empatizar es la primera del Design Thinking y consiste en ponerse en el lugar del usuario para entender sus necesidades, comportamientos, emociones y motivaciones. Sin esta comprensión profunda del usuario, las soluciones propuestas en fases posteriores pueden no responder a sus necesidades reales."
+    },
+    {
+      "id": 11,
+      "pregunta": "En el método SCAMPER, ¿qué significa la letra 'S'?",
+      "opciones": {
+        "A": "Simplificar",
+        "B": "Sustituir",
+        "C": "Sintetizar",
+        "D": "Segmentar"
+      },
+      "respuesta_correcta": "B",
+      "explicacion": "En el acrónimo SCAMPER, la 'S' corresponde a Sustituir, es decir, preguntarse qué componentes, materiales o procesos del producto o servicio se pueden reemplazar por otros. Las demás opciones (Simplificar, Sintetizar, Segmentar) no forman parte del método SCAMPER."
+    },
+    {
+      "id": 12,
+      "pregunta": "¿Qué significa la letra 'E' en el acrónimo SCAMPER?",
+      "opciones": {
+        "A": "Elaborar",
+        "B": "Explorar",
+        "C": "Eliminar",
+        "D": "Expandir"
+      },
+      "respuesta_correcta": "C",
+      "explicacion": "En SCAMPER, la 'E' corresponde a Eliminar: consiste en preguntarse qué elementos del producto, servicio o proceso se pueden suprimir para simplificarlo o mejorarlo. Elaborar, Explorar y Expandir no son términos del método SCAMPER."
+    },
+    {
+      "id": 13,
+      "pregunta": "¿Qué representa la letra 'R' en el método SCAMPER?",
+      "opciones": {
+        "A": "Reducir",
+        "B": "Reorganizar (o Reordenar)",
+        "C": "Rentabilizar",
+        "D": "Reutilizar"
+      },
+      "respuesta_correcta": "B",
+      "explicacion": "La 'R' en SCAMPER corresponde a Reorganizar (también llamado Reordenar o Invertir): implica cambiar el orden, la estructura o la disposición de los elementos para obtener resultados diferentes. Reducir, Rentabilizar y Reutilizar no pertenecen al acrónimo SCAMPER."
+    },
+    {
+      "id": 14,
+      "pregunta": "Un equipo emprendedor está desarrollando una nueva mochila y se pregunta: '¿Podemos añadir la función de un cargador solar?'. ¿Qué acción del método SCAMPER están aplicando?",
+      "opciones": {
+        "A": "Eliminar",
+        "B": "Sustituir",
+        "C": "Combinar",
+        "D": "Reorganizar"
+      },
+      "respuesta_correcta": "C",
+      "explicacion": "Al añadir la función de cargador solar a una mochila, el equipo está combinando dos elementos u objetos distintos (mochila + cargador solar) para crear un producto nuevo con más valor. La acción 'Combinar' del SCAMPER consiste exactamente en fusionar ideas, productos o funciones para generar algo novedoso."
+    },
+    {
+      "id": 15,
+      "pregunta": "¿Cuál de las siguientes afirmaciones sobre el Benchmarking es correcta?",
+      "opciones": {
+        "A": "Consiste en registrar la marca de la empresa para protegerla legalmente",
+        "B": "Es una técnica que analiza y compara las mejores prácticas de empresas de referencia para mejorar los propios procesos",
+        "C": "Es el proceso de fijación del precio óptimo de venta de un producto",
+        "D": "Es sinónimo de Brainstorming y se utiliza para generar ideas grupalmente"
+      },
+      "respuesta_correcta": "B",
+      "explicacion": "El Benchmarking consiste en identificar y analizar las mejores prácticas de empresas líderes del sector (o de otros sectores) para incorporar mejoras a los propios procesos y productos. No tiene relación con el registro de marca, la fijación de precios ni con el Brainstorming, que es una técnica completamente distinta."
+    },
+    {
+      "id": 16,
+      "pregunta": "¿Para qué sirve el Mapa de Empatía (Empathy Map)?",
+      "opciones": {
+        "A": "Para planificar el presupuesto anual de la empresa",
+        "B": "Para organizar las tareas del equipo de trabajo mediante diagramas de Gantt",
+        "C": "Para comprender en profundidad las necesidades, pensamientos, emociones y comportamientos del cliente",
+        "D": "Para registrar los derechos de propiedad intelectual del producto"
+      },
+      "respuesta_correcta": "C",
+      "explicacion": "El Mapa de Empatía es una herramienta visual que ayuda a los emprendedores a entender mejor a su cliente potencial, analizando qué piensa, qué siente, qué ve, qué oye, cuáles son sus frustraciones y cuáles sus motivaciones. No sirve para planificar presupuestos, organizar tareas con diagramas de Gantt ni registrar propiedad intelectual."
+    },
+    {
+      "id": 17,
+      "pregunta": "¿Cuánto tiempo suele durar aproximadamente un Elevator Pitch?",
+      "opciones": {
+        "A": "Entre 5 y 10 minutos",
+        "B": "Entre 60 y 90 segundos",
+        "C": "Entre 15 y 20 minutos",
+        "D": "Exactamente 3 minutos"
+      },
+      "respuesta_correcta": "B",
+      "explicacion": "El Elevator Pitch es una presentación muy breve de la idea de negocio, diseñada para exponerse en el tiempo que dura un viaje en ascensor, que se estima entre 60 y 90 segundos. Su brevedad obliga al emprendedor a sintetizar los puntos más atractivos del proyecto para captar la atención del interlocutor de forma inmediata."
+    },
+    {
+      "id": 18,
+      "pregunta": "¿Cuál es el objetivo principal del Elevator Pitch?",
+      "opciones": {
+        "A": "Detallar exhaustivamente el plan financiero del negocio",
+        "B": "Captar la atención del interlocutor y despertar su interés en el proyecto de forma rápida y concisa",
+        "C": "Sustituir al plan de empresa en las reuniones con inversores",
+        "D": "Describir los nueve bloques del modelo de negocio en orden"
+      },
+      "respuesta_correcta": "B",
+      "explicacion": "El Elevator Pitch busca impactar y despertar el interés del interlocutor en muy poco tiempo, no sustituye al plan de empresa ni al Modelo Canvas. Su brevedad impide desarrollar en detalle el plan financiero ni describir los nueve bloques del Canvas. Es una herramienta de primera toma de contacto para abrir puertas."
+    },
+    {
+      "id": 19,
+      "pregunta": "¿Cuántos bloques componen el Modelo Canvas?",
+      "opciones": {
+        "A": "5 bloques",
+        "B": "7 bloques",
+        "C": "9 bloques",
+        "D": "12 bloques"
+      },
+      "respuesta_correcta": "C",
+      "explicacion": "El Modelo Canvas se compone de 9 bloques que representan los elementos fundamentales de cualquier modelo de negocio: propuesta de valor, segmentos de clientes, canales, relación con clientes, fuentes de ingresos, recursos clave, actividades clave, alianzas clave y estructura de costes."
+    },
+    {
+      "id": 20,
+      "pregunta": "¿Cuál de los siguientes NO es uno de los nueve bloques del Modelo Canvas?",
+      "opciones": {
+        "A": "Fuentes de ingresos",
+        "B": "Alianzas clave",
+        "C": "Plan de comunicación en redes sociales",
+        "D": "Estructura de costes"
+      },
+      "respuesta_correcta": "C",
+      "explicacion": "El Plan de comunicación en redes sociales no es un bloque del Modelo Canvas. Los nueve bloques son: propuesta de valor, segmentos de clientes, canales, relación con clientes, fuentes de ingresos, recursos clave, actividades clave, alianzas clave y estructura de costes. La comunicación en redes sociales podría estar relacionada con el bloque de 'Canales', pero no es un bloque independiente."
+    },
+    {
+      "id": 21,
+      "pregunta": "En el Modelo Canvas, ¿qué bloque describe de qué manera la empresa se comunica y llega a sus segmentos de clientes para entregar su propuesta de valor?",
+      "opciones": {
+        "A": "Recursos clave",
+        "B": "Canales",
+        "C": "Actividades clave",
+        "D": "Estructura de costes"
+      },
+      "respuesta_correcta": "B",
+      "explicacion": "El bloque 'Canales' del Modelo Canvas describe los medios a través de los cuales la empresa se comunica y hace llegar su propuesta de valor a los segmentos de clientes (tiendas físicas, web, redes sociales, distribuidores, etc.). Los recursos clave son los activos necesarios, las actividades clave son las acciones imprescindibles y la estructura de costes recoge los gastos del modelo."
+    },
+    {
+      "id": 22,
+      "pregunta": "¿Qué bloque del Modelo Canvas recoge las personas, grupos o empresas a los que va dirigido el producto o servicio?",
+      "opciones": {
+        "A": "Propuesta de valor",
+        "B": "Relación con clientes",
+        "C": "Segmentos de clientes",
+        "D": "Alianzas clave"
+      },
+      "respuesta_correcta": "C",
+      "explicacion": "El bloque 'Segmentos de clientes' identifica los diferentes grupos de personas u organizaciones a los que la empresa dirige su oferta. La propuesta de valor describe qué beneficio se ofrece, la relación con clientes define cómo se interactúa con ellos y las alianzas clave recogen los socios estratégicos externos."
+    },
+    {
+      "id": 23,
+      "pregunta": "En el Modelo Canvas, el bloque que recoge los acuerdos de colaboración con proveedores y socios estratégicos externos se denomina:",
+      "opciones": {
+        "A": "Actividades clave",
+        "B": "Recursos clave",
+        "C": "Fuentes de ingresos",
+        "D": "Alianzas clave"
+      },
+      "respuesta_correcta": "D",
+      "explicacion": "El bloque 'Alianzas clave' del Modelo Canvas describe la red de proveedores y socios estratégicos que ayudan al modelo de negocio a funcionar. No debe confundirse con los recursos clave (activos propios de la empresa), las actividades clave (acciones que realiza la empresa) ni las fuentes de ingresos (formas en que genera dinero)."
+    },
+    {
+      "id": 24,
+      "pregunta": "¿Qué herramienta complementa al Modelo Canvas y se centra específicamente en analizar la relación entre el perfil del cliente y el mapa de valor del producto o servicio?",
+      "opciones": {
+        "A": "El Mapa de Empatía",
+        "B": "El Lienzo de Propuesta de Valor",
+        "C": "El Elevator Pitch",
+        "D": "El método SCAMPER"
+      },
+      "respuesta_correcta": "B",
+      "explicacion": "El Lienzo de Propuesta de Valor es una herramienta que complementa al Modelo Canvas y se centra en profundizar en dos bloques: el perfil del cliente (sus tareas, frustraciones y alegrías) y el mapa de valor (los productos/servicios, los aliviadores de frustraciones y los creadores de alegrías). El Mapa de Empatía también sirve para conocer al cliente, pero no analiza la propuesta de valor. El Elevator Pitch y el SCAMPER tienen funciones distintas."
+    },
+    {
+      "id": 25,
+      "pregunta": "¿Cuál de las siguientes fuentes de ideas de negocio se basa en convertir una afición personal en una actividad económica?",
+      "opciones": {
+        "A": "Detectar necesidades del entorno",
+        "B": "La experiencia laboral previa",
+        "C": "Los hobbies o aficiones personales",
+        "D": "El análisis de la competencia"
+      },
+      "respuesta_correcta": "C",
+      "explicacion": "Los hobbies o aficiones personales constituyen una fuente de ideas de negocio cuando el emprendedor decide monetizar algo que practica por placer y en lo que tiene habilidades. Detectar necesidades del entorno, la experiencia laboral y el análisis de la competencia son fuentes o técnicas diferentes de generación e investigación de ideas."
+    },
+    {
+      "id": 26,
+      "pregunta": "¿Cuál de los siguientes aspectos se considera relevante a la hora de desarrollar una idea de negocio en relación con el marco legal?",
+      "opciones": {
+        "A": "Comprobar que la idea cumple con la normativa vigente y los requisitos legales del sector",
+        "B": "Asegurarse de que la empresa no necesita ningún permiso ni licencia de apertura",
+        "C": "Ignorar las obligaciones fiscales hasta que el negocio genere beneficios",
+        "D": "Registrar la empresa únicamente en el Registro Mercantil, sin más trámites"
+      },
+      "respuesta_correcta": "A",
+      "explicacion": "Uno de los 10 aspectos relevantes para desarrollar una idea de negocio es la legalidad: el emprendedor debe verificar que su actividad cumple con la normativa vigente, incluyendo permisos, licencias y obligaciones fiscales desde el inicio. Ignorar las obligaciones fiscales o asumir que no se necesitan permisos son errores graves que pueden comprometer la viabilidad legal del negocio."
+    },
+    {
+      "id": 27,
+      "pregunta": "¿Qué se entiende por 'feedback' como aspecto relevante en el desarrollo de una idea de negocio?",
+      "opciones": {
+        "A": "El informe anual de resultados que se presenta a los inversores",
+        "B": "La opinión y valoración que ofrecen los clientes potenciales sobre la idea o el producto",
+        "C": "El análisis del comportamiento de la competencia en el mercado",
+        "D": "El presupuesto destinado a publicidad y comunicación"
+      },
+      "respuesta_correcta": "B",
+      "explicacion": "El feedback, como aspecto relevante en el desarrollo de la idea de negocio, hace referencia a la información y valoraciones que los clientes potenciales ofrecen sobre la idea, el prototipo o el producto. Este retorno permite al emprendedor ajustar y mejorar su propuesta antes de lanzarla al mercado. No se refiere al informe financiero, al análisis de la competencia ni al presupuesto publicitario."
+    },
+    {
+      "id": 28,
+      "pregunta": "¿Cuál de las siguientes opciones describe mejor la fase de 'Prototipar' dentro del Design Thinking?",
+      "opciones": {
+        "A": "Investigar y observar a los usuarios para entender sus necesidades",
+        "B": "Generar el mayor número posible de soluciones creativas sin filtrarlas",
+        "C": "Construir representaciones o modelos simplificados de las soluciones para poder evaluarlas",
+        "D": "Probar la solución con usuarios reales y recoger sus impresiones"
+      },
+      "respuesta_correcta": "C",
+      "explicacion": "La fase de Prototipar consiste en materializar las ideas más prometedoras mediante modelos o representaciones simplificadas (bocetos, maquetas, prototipos digitales...) que permitan visualizarlas y evaluarlas antes de invertir recursos en su desarrollo completo. Investigar a los usuarios es la fase de Empatizar, generar ideas es la fase de Idear, y probar con usuarios reales es la fase de Testear."
+    },
+    {
+      "id": 29,
+      "pregunta": "Un emprendedor observa que una cafetería de otro país utiliza un sistema de pedidos mediante aplicación móvil que reduce tiempos de espera y decide implantarlo en su propio negocio. ¿Qué técnica está aplicando?",
+      "opciones": {
+        "A": "Elevator Pitch",
+        "B": "Brainstorming",
+        "C": "Benchmarking",
+        "D": "Mapa de Empatía"
+      },
+      "respuesta_correcta": "C",
+      "explicacion": "El emprendedor está aplicando Benchmarking: analiza una práctica exitosa de otra empresa (la cafetería extranjera) y la adapta a su propio negocio para mejorar su funcionamiento. El Elevator Pitch es una técnica de presentación, el Brainstorming es una técnica de generación de ideas grupal y el Mapa de Empatía sirve para comprender al cliente."
+    },
+    {
+      "id": 30,
+      "pregunta": "¿Cuál de las siguientes afirmaciones sobre el Modelo Canvas es correcta?",
+      "opciones": {
+        "A": "Es exclusivo para grandes empresas y no se puede aplicar a proyectos emprendedores pequeños",
+        "B": "Permite visualizar de forma global y sencilla todos los elementos fundamentales de un modelo de negocio en un solo lienzo",
+        "C": "Sustituye completamente al plan de empresa y es suficiente para solicitar financiación bancaria",
+        "D": "Solo contempla los aspectos económicos del negocio, sin considerar al cliente"
+      },
+      "respuesta_correcta": "B",
+      "explicacion": "El Modelo Canvas es una herramienta visual y sintética que permite representar en un único lienzo los nueve bloques esenciales de cualquier modelo de negocio, facilitando su análisis, comunicación y modificación. Es aplicable a proyectos de cualquier tamaño, incluidos los emprendedores. No sustituye al plan de empresa ni se limita a aspectos económicos: incluye bloques relacionados con el cliente, los canales y las relaciones, entre otros."
+    }
+  ]
+}

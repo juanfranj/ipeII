@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tema 15: Estructura Económico-Financiera. Contabilidad y Gestión Fiscal y Administrativa</title>
+    <style>
+        @media print {
+            body { margin: 0; }
+            .no-print { display: none; }
+            .page-break { page-break-before: always; }
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            max-width: 210mm;
+            margin: 0 auto;
+            padding: 20px;
+            background: #f5f5f5;
+        }
+        .container { background: white; padding: 40px; box-shadow: 0 0 10px rgba(0,0,0,0.1); }
+        h1 { color: #2c3e50; border-bottom: 4px solid #3498db; padding-bottom: 10px; margin-top: 0; }
+        h2 { color: #3498db; margin-top: 30px; padding-left: 10px; border-left: 5px solid #3498db; }
+        h3 { color: #34495e; margin-top: 20px; }
+        .key-concepts { background: #ebf5fb; border-left: 5px solid #3498db; padding: 15px; margin: 20px 0; }
+        .important { background: #fff3cd; border-left: 5px solid #f39c12; padding: 15px; margin: 20px 0; }
+        table { width: 100%; border-collapse: collapse; margin: 20px 0; font-size: 14px; }
+        th { background: #3498db; color: white; padding: 12px; text-align: left; }
+        td { border: 1px solid #ddd; padding: 10px; }
+        tr:nth-child(even) { background: #f9f9f9; }
+        .concept-box { background: #ebf5fb; border: 2px solid #3498db; border-radius: 8px; padding: 15px; margin: 15px 0; }
+        .concept-box h4 { margin-top: 0; color: #3498db; }
+        ul { margin: 10px 0; } li { margin: 5px 0; }
+        .checklist { list-style: none; padding-left: 0; }
+        .checklist li:before { content: "✓ "; color: #3498db; font-weight: bold; margin-right: 5px; }
+        .warning-box { background: #fadbd8; border-left: 5px solid #e74c3c; padding: 15px; margin: 20px 0; }
+        .warning-box h4 { color: #e74c3c; margin-top: 0; }
+        .success-box { background: #d5f4e6; border-left: 5px solid #27ae60; padding: 15px; margin: 20px 0; }
+        .success-box h4 { color: #27ae60; margin-top: 0; }
+        .stage-step { display: flex; align-items: flex-start; margin: 10px 0; padding: 10px; background: #f8f9fa; border-radius: 5px; border-left: 4px solid #3498db; }
+        .stage-number { background: #3498db; color: white; width: 30px; height: 30px; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin-right: 15px; font-weight: bold; flex-shrink: 0; margin-top: 2px; }
+        .tip-box { background: #ebf5fb; border: 2px dashed #3498db; border-radius: 8px; padding: 15px; margin: 20px 0; }
+        .glossary-term { font-weight: bold; color: #3498db; }
+
+        /* Grid elementos estructura */
+        .struct-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 20px 0; }
+        .struct-card { padding: 14px; border-radius: 8px; border-left: 5px solid; font-size: 13px; }
+        .s1 { background: #ebf5fb; border-color: #3498db; }
+        .s2 { background: #f5eef8; border-color: #9b59b6; }
+        .s3 { background: #e8f8f5; border-color: #27ae60; }
+        .s4 { background: #fef9e7; border-color: #f39c12; }
+        .s5 { background: #fef5e7; border-color: #e67e22; }
+        .s6 { background: #eaf2f8; border-color: #2471a3; }
+        .struct-card h4 { margin: 0 0 6px 0; font-size: 13px; }
+        .struct-card p  { margin: 0; }
+
+        /* Activo corriente vs no corriente */
+        .activo-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin: 20px 0; }
+        .activo-card { padding: 18px; border-radius: 10px; }
+        .activo-corriente { background: linear-gradient(135deg, #3498db, #2980b9); color: white; }
+        .activo-nocorriente { background: linear-gradient(135deg, #9b59b6, #8e44ad); color: white; }
+        .activo-card h4 { margin-top: 0; font-size: 15px; border-bottom: 1px solid rgba(255,255,255,0.4); padding-bottom: 8px; }
+        .activo-card ul { padding-left: 18px; margin: 0; }
+        .activo-card li { margin: 4px 0; font-size: 13px; }
+
+        /* Estructura financiera */
+        .fin-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 20px 0; }
+        .fin-card { padding: 15px; border-radius: 8px; color: white; text-align: center; }
+        .fin-1 { background: linear-gradient(135deg, #27ae60, #1e8449); }
+        .fin-2 { background: linear-gradient(135deg, #e67e22, #d35400); }
+        .fin-3 { background: linear-gradient(135deg, #e74c3c, #c0392b); }
+        .fin-card h4 { margin: 0 0 8px 0; font-size: 14px; }
+        .fin-card p  { margin: 0; font-size: 12px; }
+
+        /* Ratios */
+        .ratios-table th:nth-child(3) { text-align: center; }
+        .ratios-table td:nth-child(3) { text-align: center; font-weight: bold; color: #27ae60; }
+
+        /* Cuenta resultados */
+        .cr-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin: 20px 0; }
+        .cr-ingresos { background: #d5f4e6; border: 2px solid #27ae60; border-radius: 10px; padding: 16px; }
+        .cr-gastos   { background: #fadbd8; border: 2px solid #e74c3c; border-radius: 10px; padding: 16px; }
+        .cr-ingresos h4 { color: #27ae60; margin-top: 0; }
+        .cr-gastos h4   { color: #e74c3c;  margin-top: 0; }
+        .cr-ingresos ul, .cr-gastos ul { padding-left: 16px; margin: 0; font-size: 13px; }
+
+        /* Impuestos */
+        .imp-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin: 20px 0; }
+        .imp-directos   { background: #ebf5fb; border: 2px solid #3498db; border-radius: 10px; padding: 16px; }
+        .imp-indirectos { background: #f5eef8; border: 2px solid #9b59b6; border-radius: 10px; padding: 16px; }
+        .imp-directos h4   { color: #3498db; margin-top: 0; }
+        .imp-indirectos h4 { color: #9b59b6; margin-top: 0; }
+        .imp-directos ul, .imp-indirectos ul { padding-left: 16px; margin: 0; font-size: 13px; }
+
+        /* Documentación */
+        .doc-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin: 20px 0; }
+        .doc-card { padding: 14px; border-radius: 8px; border-left: 5px solid; font-size: 13px; }
+        .doc-1 { background: #ebf5fb; border-color: #3498db; }
+        .doc-2 { background: #fef9e7; border-color: #f39c12; }
+        .doc-3 { background: #e8f8f5; border-color: #27ae60; }
+        .doc-4 { background: #f5eef8; border-color: #9b59b6; }
+        .doc-card h4 { margin: 0 0 6px 0; }
+
+        /* Balance situación */
+        .balance-table th { background: #2c3e50; }
+        .balance-table tr.subtotal td { background: #ebf5fb; font-weight: bold; }
+        .balance-table tr.total td { background: #3498db; color: white; font-weight: bold; }
+
+        /* Resultado neto */
+        .resultado-box { display: flex; gap: 12px; margin: 20px 0; flex-wrap: wrap; }
+        .res-item { flex: 1; min-width: 140px; padding: 14px; border-radius: 8px; text-align: center; }
+        .res-positivo { background: #d5f4e6; border: 2px solid #27ae60; }
+        .res-negativo { background: #fadbd8; border: 2px solid #e74c3c; }
+        .res-formula  { background: #ebf5fb; border: 2px solid #3498db; }
+        .res-item h4  { margin: 0 0 6px 0; font-size: 13px; }
+        .res-item p   { margin: 0; font-size: 12px; }
+    </style>
+</head>
+<body>
+<div class="container">
+
+    <div class="page-header">
+        <h1>📊 Tema 15: Estructura Económico-Financiera<br><small style="font-size:0.65em; color:#7f8c8d">Contabilidad y Gestión Fiscal y Administrativa · IPE II</small></h1>
+    </div>
+
+    <!-- 1. ESTRUCTURA ECONÓMICO-FINANCIERA -->
+    <h2>1. Estructura Económico-Financiera de la Empresa</h2>
+
+    <div class="key-concepts">
+        <strong>Definición:</strong> La estructura económico-financiera hace referencia a cómo está organizada la empresa en términos de sus <strong>activos, pasivos y patrimonio</strong>, y cómo utiliza sus recursos para generar ingresos y hacer frente a sus obligaciones financieras.
+    </div>
+
+    <div class="struct-grid">
+        <div class="struct-card s1">
+            <h4>📦 Activos</h4>
+            <p>Recursos que posee la empresa y le generan beneficios. Pueden ser <em>tangibles</em> (equipos, inventario) o <em>intangibles</em> (patentes, marcas).</p>
+        </div>
+        <div class="struct-card s2">
+            <h4>💳 Pasivos</h4>
+            <p>Obligaciones financieras de la empresa con terceros: impuestos pendientes, préstamos bancarios, deudas con proveedores…</p>
+        </div>
+        <div class="struct-card s3">
+            <h4>🏦 Patrimonio Neto</h4>
+            <p>Diferencia entre activos y pasivos. Representa la inversión de los propietarios: <strong>PN = Activo − Pasivo</strong>.</p>
+        </div>
+        <div class="struct-card s4">
+            <h4>🏗️ Estructura de Capital</h4>
+            <p>Forma en que la empresa financia sus operaciones: capital propio (patrimonio neto) + capital ajeno (pasivos).</p>
+        </div>
+        <div class="struct-card s5">
+            <h4>📐 Ratios Financieros</h4>
+            <p>Herramientas para evaluar la salud financiera: liquidez, endeudamiento, rentabilidad, entre otros.</p>
+        </div>
+        <div class="struct-card s6">
+            <h4>🔄 Ciclo Económico</h4>
+            <p>Flujo de efectivo desde la adquisición de materiales hasta la venta y el cobro. Clave para gestionar la liquidez.</p>
+        </div>
+    </div>
+
+    <!-- 2. ESTRUCTURA ECONÓMICA: ACTIVOS -->
+    <h2>2. Estructura Económica: Los Activos</h2>
+
+    <div class="activo-grid">
+        <div class="activo-card activo-corriente">
+            <h4>⚡ Activo Corriente (Circulante)</h4>
+            <p style="font-size:12px; margin-bottom:8px;">Bienes que se convertirán en efectivo o se consumirán en <strong>menos de un año</strong>. Garantizan la liquidez diaria.</p>
+            <ul>
+                <li>Efectivo en caja y cuentas bancarias</li>
+                <li>Inversiones temporales a corto plazo</li>
+                <li>Cuentas por cobrar (clientes)</li>
+                <li>Inventarios (materias primas, productos en curso y terminados)</li>
+                <li>Gastos pagados por anticipado (alquiler, seguros)</li>
+            </ul>
+        </div>
+        <div class="activo-card activo-nocorriente">
+            <h4>🏛️ Activo No Corriente (Fijo)</h4>
+            <p style="font-size:12px; margin-bottom:8px;">Bienes que se utilizarán en las operaciones durante <strong>más de un año</strong>. No se destinan a la venta inmediata.</p>
+            <ul>
+                <li><strong>Tangibles:</strong> terrenos, edificios, maquinaria, vehículos, mobiliario</li>
+                <li><strong>Intangibles:</strong> patentes, marcas, derechos de autor, software, licencias</li>
+                <li>Representan inversiones estratégicas significativas</li>
+                <li>Financiados con capital propio, préstamos o leasing</li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- 3. ESTRUCTURA FINANCIERA -->
+    <h2>3. Estructura Financiera. Recursos Financieros</h2>
+
+    <p>La estructura financiera refleja el <strong>origen de los recursos</strong> que usa la empresa para financiar sus operaciones y está compuesta por:</p>
+
+    <div class="fin-grid">
+        <div class="fin-card fin-1">
+            <h4>💚 Fondos Propios</h4>
+            <p>Capitales aportados por los propietarios. <strong>Sin obligación de devolución.</strong> Permanecen en la empresa de forma indefinida.</p>
+        </div>
+        <div class="fin-card fin-2">
+            <h4>🟠 Pasivo Fijo</h4>
+            <p>Fondos de terceros con obligación de devolución a <strong>largo plazo.</strong> Préstamos bancarios a más de un año.</p>
+        </div>
+        <div class="fin-card fin-3">
+            <h4>🔴 Pasivo Circulante</h4>
+            <p>Recursos ajenos con vencimiento a <strong>corto plazo.</strong> Deudas con proveedores, préstamos a corto plazo.</p>
+        </div>
+    </div>
+
+    <!-- RATIOS FINANCIEROS -->
+    <h3>📐 Ratios Financieros</h3>
+    <p>Permiten comparar resultados con partidas del balance o de la cuenta de pérdidas y ganancias para la <strong>toma de decisiones</strong>.</p>
+
+    <table class="ratios-table">
+        <thead>
+            <tr>
+                <th>Ratio</th>
+                <th>Fórmula</th>
+                <th style="text-align:center">Valor Óptimo</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><strong>Liquidez</strong></td>
+                <td>Activo corriente / Pasivo corriente</td>
+                <td style="text-align:center; color:#27ae60; font-weight:bold">1,5 – 2</td>
+            </tr>
+            <tr>
+                <td><strong>Tesorería</strong></td>
+                <td>(Realizable + Disponible) / Pasivo corriente</td>
+                <td style="text-align:center; color:#27ae60; font-weight:bold">0,8 – 1,2</td>
+            </tr>
+            <tr>
+                <td><strong>Disponibilidad</strong></td>
+                <td>Disponible / Pasivo corriente</td>
+                <td style="text-align:center; color:#27ae60; font-weight:bold">0,2 – 0,3</td>
+            </tr>
+            <tr>
+                <td><strong>Endeudamiento</strong></td>
+                <td>Pasivo / (Patrimonio Neto + Pasivo)</td>
+                <td style="text-align:center; color:#f39c12; font-weight:bold">0,4 – 0,6</td>
+            </tr>
+            <tr>
+                <td><strong>Calidad de la deuda</strong></td>
+                <td>Pasivo Corriente / Pasivo</td>
+                <td style="text-align:center; color:#e74c3c; font-weight:bold">0,2 – 0,5</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <!-- 4. CONTABILIDAD FINANCIERA -->
+    <h2>4. La Contabilidad Financiera</h2>
+
+    <div class="key-concepts">
+        <strong>Definición:</strong> La contabilidad <strong>estudia, analiza, registra y controla</strong> el patrimonio y todas sus variaciones. Permite interpretar, representar y medir los hechos económicos susceptibles de ser registrados en un periodo determinado.
+    </div>
+
+    <h3>Objetivos de la contabilidad</h3>
+    <ul class="checklist">
+        <li>Dejar constancia de las operaciones económicas realizadas</li>
+        <li>Aportar información sobre la <em>situación económico-financiera</em> de la empresa</li>
+        <li>Informar sobre el <em>resultado económico</em> de la actividad</li>
+        <li>Explicar las <em>causas</em> de dicha situación y resultado</li>
+        <li>Facilitar la toma de decisiones de futuro</li>
+    </ul>
+
+    <h3>📋 El Balance de Situación</h3>
+    <p>Estado financiero que indica en un momento determinado la información económica y financiera de la empresa. Es una <em>"foto"</em> de la estructura económico-financiera, normalmente a final de año.</p>
+
+    <table class="balance-table">
+        <thead>
+            <tr>
+                <th>ACTIVO</th>
+                <th>Importe (€)</th>
+                <th>PASIVO</th>
+                <th>Importe (€)</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td colspan="2"><strong>Activos no corrientes</strong></td>
+                <td colspan="2"><strong>Patrimonio neto</strong></td>
+            </tr>
+            <tr>
+                <td>Terreno</td>
+                <td>1.500.000</td>
+                <td>Capital social</td>
+                <td>1.500.000</td>
+            </tr>
+            <tr>
+                <td>Equipos informáticos</td>
+                <td>700.000</td>
+                <td colspan="2"><strong>Pasivos no corrientes</strong></td>
+            </tr>
+            <tr class="subtotal">
+                <td><strong>Total</strong></td>
+                <td><strong>2.200.000</strong></td>
+                <td>Préstamos a largo plazo</td>
+                <td>500.000</td>
+            </tr>
+            <tr>
+                <td colspan="2"><strong>Activos corrientes</strong></td>
+                <td colspan="2"><strong>Pasivos corrientes</strong></td>
+            </tr>
+            <tr>
+                <td>Mercaderías</td>
+                <td>60.000</td>
+                <td>Proveedores</td>
+                <td>34.300</td>
+            </tr>
+            <tr>
+                <td>Bancos</td>
+                <td>3.500</td>
+                <td>Préstamos a corto plazo</td>
+                <td>230.000</td>
+            </tr>
+            <tr>
+                <td>Efectivo en caja</td>
+                <td>800</td>
+                <td></td>
+                <td></td>
+            </tr>
+            <tr class="subtotal">
+                <td><strong>Total</strong></td>
+                <td><strong>64.300</strong></td>
+                <td><strong>Total</strong></td>
+                <td><strong>264.300</strong></td>
+            </tr>
+            <tr class="total">
+                <td><strong>TOTAL ACTIVOS</strong></td>
+                <td><strong>2.264.300 €</strong></td>
+                <td><strong>TOTAL PN + PASIVO</strong></td>
+                <td><strong>2.264.300 €</strong></td>
+            </tr>
+        </tbody>
+    </table>
+
+    <!-- 5. CUENTA DE RESULTADOS -->
+    <h2>5. La Cuenta de Resultados</h2>
+
+    <p>También llamada <em>estado de resultados</em> o <em>cuenta de pérdidas y ganancias</em>. Muestra los <strong>ingresos, gastos y resultado neto</strong> de la empresa durante un período (generalmente un año fiscal o trimestre).</p>
+
+    <div class="cr-grid">
+        <div class="cr-ingresos">
+            <h4>💰 Ingresos</h4>
+            <p style="font-size:12px; margin-bottom:8px;">Dinero que recibe la empresa de sus operaciones comerciales.</p>
+            <ul>
+                <li><strong>Operativos:</strong> ventas de productos o servicios</li>
+                <li><strong>No operativos:</strong> intereses, dividendos, alquileres u otras fuentes no relacionadas con la actividad principal</li>
+            </ul>
+        </div>
+        <div class="cr-gastos">
+            <h4>💸 Gastos</h4>
+            <p style="font-size:12px; margin-bottom:8px;">Costes en los que incurre la empresa para generar ingresos.</p>
+            <ul>
+                <li><strong>Costes de ventas:</strong> materias primas, mano de obra directa</li>
+                <li><strong>Operativos:</strong> salarios, alquiler, marketing, administración</li>
+                <li><strong>Financieros:</strong> intereses de préstamos, comisiones bancarias</li>
+                <li><strong>No operativos:</strong> pérdidas por venta de activos, multas</li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="resultado-box">
+        <div class="res-item res-formula">
+            <h4>🧮 Fórmula</h4>
+            <p><strong>Resultado Neto = Ingresos Totales − Gastos Totales</strong></p>
+        </div>
+        <div class="res-item res-positivo">
+            <h4>✅ Resultado Positivo</h4>
+            <p>Ingresos &gt; Gastos → <strong>Beneficios</strong></p>
+        </div>
+        <div class="res-item res-negativo">
+            <h4>❌ Resultado Negativo</h4>
+            <p>Ingresos &lt; Gastos → <strong>Pérdidas</strong></p>
+        </div>
+    </div>
+
+    <!-- 6. GESTIÓN FISCAL -->
+    <h2>6. Gestión Fiscal. Principales Impuestos</h2>
+
+    <div class="key-concepts">
+        <strong>Gestión fiscal:</strong> Conjunto de actividades orientadas a cumplir con todas las obligaciones tributarias de la empresa, administrando y controlando los aspectos fiscales para <strong>minimizar la carga fiscal</strong> dentro del marco legal.
+    </div>
+
+    <div class="imp-grid">
+        <div class="imp-directos">
+            <h4>🎯 Impuestos Directos</h4>
+            <p style="font-size:12px; margin-bottom:8px;"><em>Gravan la renta o el patrimonio de personas físicas o jurídicas.</em></p>
+            <ul>
+                <li><strong>IRPF</strong> — Impuesto sobre la Renta de las Personas Físicas</li>
+                <li><strong>IS</strong> — Impuesto de Sociedades (entidades jurídicas)</li>
+                <li><strong>IP</strong> — Impuesto sobre el Patrimonio (personas físicas)</li>
+                <li><strong>ISD</strong> — Impuesto sobre Sucesiones y Donaciones</li>
+            </ul>
+        </div>
+        <div class="imp-indirectos">
+            <h4>🛒 Impuestos Indirectos</h4>
+            <p style="font-size:12px; margin-bottom:8px;"><em>Gravan el consumo de bienes y servicios.</em></p>
+            <ul>
+                <li><strong>IVA</strong> — Impuesto sobre el Valor Añadido (consumo final)</li>
+                <li><strong>Impuestos Especiales</strong> — tabaco, alcohol, hidrocarburos, electricidad</li>
+                <li><strong>ITP y AJD</strong> — Transmisiones patrimoniales y actos jurídicos documentados</li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="important">
+        <strong>⚠️ Otros tributos:</strong> Además de impuestos directos e indirectos, en España existen <strong>tasas</strong> (por utilización de un servicio público) y <strong>contribuciones</strong> (por obtención de un beneficio individual o colectivo). La regulación fiscal es compleja y está sujeta a constantes cambios; se recomienda consultar con un especialista.
+    </div>
+
+    <!-- 7. GESTIÓN ADMINISTRATIVA -->
+    <h2>7. Gestión Administrativa. Documentación</h2>
+
+    <p>La gestión documental es el conjunto de prácticas, normas y tecnologías para administrar los documentos de una organización, garantizando su <strong>integridad, accesibilidad y eficiencia</strong>.</p>
+
+    <div class="success-box">
+        <h4>✅ Beneficios de una buena gestión documental</h4>
+        <ul class="checklist" style="margin:0">
+            <li>Mayor eficiencia y productividad</li>
+            <li>Mejora en la toma de decisiones</li>
+            <li>Reducción de costes de almacenamiento</li>
+            <li>Mejora del cumplimiento normativo</li>
+            <li>Mayor seguridad ante accesos no autorizados o pérdidas</li>
+        </ul>
+    </div>
+
+    <h3>📁 Tipos de Documentos Empresariales</h3>
+
+    <div class="doc-grid">
+        <div class="doc-card doc-1">
+            <h4>⚖️ Documentos Legales</h4>
+            <ul style="font-size:12px; padding-left:16px; margin:0">
+                <li>Licencias y permisos de actividad</li>
+                <li>Estatutos sociales</li>
+                <li>Contratos con proveedores, clientes, socios</li>
+            </ul>
+        </div>
+        <div class="doc-card doc-2">
+            <h4>💰 Documentos Financieros</h4>
+            <ul style="font-size:12px; padding-left:16px; margin:0">
+                <li>Facturas de ventas y compras</li>
+                <li>Registros contables</li>
+                <li>Declaraciones de impuestos</li>
+            </ul>
+        </div>
+        <div class="doc-card doc-3">
+            <h4>👥 Documentos de RRHH</h4>
+            <ul style="font-size:12px; padding-left:16px; margin:0">
+                <li>Contratos de trabajo</li>
+                <li>Nóminas (salario y deducciones)</li>
+                <li>Registros de asistencia y evaluaciones</li>
+            </ul>
+        </div>
+        <div class="doc-card doc-4">
+            <h4>📄 Otros Documentos</h4>
+            <ul style="font-size:12px; padding-left:16px; margin:0">
+                <li>Informes de gestión</li>
+                <li>Manuales internos</li>
+                <li>Archivos y materiales de marketing</li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- GLOSARIO -->
+    <h2>8. Glosario de Términos Clave</h2>
+
+    <table>
+        <thead>
+            <tr><th>Término</th><th>Definición</th></tr>
+        </thead>
+        <tbody>
+            <tr><td><span class="glossary-term">Balance de situación</span></td><td>Estado financiero que recoge activo, pasivo y patrimonio neto en un momento concreto.</td></tr>
+            <tr><td><span class="glossary-term">Cuenta de resultados</span></td><td>Estado financiero que muestra ingresos, gastos y resultado neto en un período.</td></tr>
+            <tr><td><span class="glossary-term">Patrimonio neto</span></td><td>Diferencia entre activos y pasivos. Inversión de los propietarios en el negocio.</td></tr>
+            <tr><td><span class="glossary-term">Ratio de liquidez</span></td><td>Activo corriente / Pasivo corriente. Mide la capacidad de pagar deudas a corto plazo. Óptimo: 1,5–2.</td></tr>
+            <tr><td><span class="glossary-term">Hecho económico</span></td><td>Evento que produce efecto sobre la estructura o valor patrimonial de la empresa y debe registrarse contablemente.</td></tr>
+            <tr><td><span class="glossary-term">Pasivo fijo</span></td><td>Deudas con terceros con vencimiento a largo plazo (más de un año).</td></tr>
+            <tr><td><span class="glossary-term">Pasivo circulante</span></td><td>Deudas con vencimiento a corto plazo (menos de un año).</td></tr>
+            <tr><td><span class="glossary-term">IRPF</span></td><td>Impuesto directo que grava la renta de las personas físicas residentes en España.</td></tr>
+            <tr><td><span class="glossary-term">IVA</span></td><td>Impuesto indirecto que grava el consumo final de bienes y servicios.</td></tr>
+        </tbody>
+    </table>
+
+    <!-- AUTOEVALUACIÓN -->
+    <h2>9. Autoevaluación</h2>
+
+    <div class="stage-step">
+        <div class="stage-number">1</div>
+        <div><strong>¿Cuál es la diferencia entre activo corriente y activo no corriente?</strong><br>
+        <em>El activo corriente se convierte en efectivo en menos de un año (efectivo, inventarios, cuentas por cobrar); el no corriente se utiliza a largo plazo (maquinaria, patentes, edificios).</em></div>
+    </div>
+    <div class="stage-step">
+        <div class="stage-number">2</div>
+        <div><strong>¿Qué mide el ratio de endeudamiento y cuál es su valor óptimo?</strong><br>
+        <em>Mide qué proporción del total de la financiación corresponde a deuda: Pasivo / (PN + Pasivo). Valor óptimo: 0,4–0,6.</em></div>
+    </div>
+    <div class="stage-step">
+        <div class="stage-number">3</div>
+        <div><strong>¿Qué diferencia hay entre un impuesto directo y uno indirecto?</strong><br>
+        <em>Los directos gravan la renta o el patrimonio (IRPF, IS); los indirectos gravan el consumo de bienes y servicios (IVA, impuestos especiales).</em></div>
+    </div>
+    <div class="stage-step">
+        <div class="stage-number">4</div>
+        <div><strong>¿Cuándo hay beneficio en la cuenta de resultados?</strong><br>
+        <em>Cuando los ingresos totales superan a los gastos totales: Resultado Neto = Ingresos − Gastos &gt; 0.</em></div>
+    </div>
+    <div class="stage-step">
+        <div class="stage-number">5</div>
+        <div><strong>¿Qué es el patrimonio neto y cómo se calcula?</strong><br>
+        <em>Es la inversión de los propietarios en el negocio: Patrimonio Neto = Activo Total − Pasivo Total.</em></div>
+    </div>
+
+    <!-- TIPS EXAMEN -->
+    <h2>🎯 Consejos para el Examen</h2>
+
+    <div class="warning-box">
+        <h4>⚠️ Puntos críticos a recordar</h4>
+        <ul>
+            <li><strong>Activo corriente</strong> = menos de 1 año | <strong>No corriente</strong> = más de 1 año</li>
+            <li>El balance siempre cuadra: <strong>Activo Total = PN + Pasivo Total</strong></li>
+            <li>Resultado neto positivo = beneficios; negativo = pérdidas</li>
+            <li>El <strong>IRPF</strong> es directo (personas físicas); el <strong>IVA</strong> es indirecto (consumo)</li>
+            <li>Los ratios financieros sirven para <strong>comparar con otras empresas del sector</strong></li>
+        </ul>
+    </div>
+
+    <div class="tip-box">
+        <strong>💡 Truco para recordar los ratios:</strong> El ratio de liquidez óptimo es <em>1,5–2</em> (tener 1,5–2 € de activo corriente por cada euro de deuda a corto). Si es menor de 1, la empresa puede tener problemas de liquidez inmediata.
+    </div>
+
+    <div class="success-box">
+        <h4>✅ Estructura del Plan Económico-Financiero</h4>
+        <p>Un buen plan económico-financiero debe incluir: <strong>balance de situación</strong> (situación patrimonial), <strong>cuenta de resultados</strong> (beneficios/pérdidas), <strong>plan de tesorería</strong> (flujos de caja) y <strong>ratios financieros</strong> (indicadores de salud financiera).</p>
+    </div>
+
+    <p style="text-align:center; color:#999; font-size:12px; margin-top:40px; border-top:1px solid #eee; padding-top:15px;">
+        Resumen Tema 15 · IPE II · MEDAC · Estructura Económico-Financiera. Contabilidad y Gestión Fiscal y Administrativa
+    </p>
+</div>
+</body>
+</html>

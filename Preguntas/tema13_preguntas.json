@@ -1,0 +1,366 @@
+{
+  "tema": 13,
+  "titulo": "Estrategias de Marketing",
+  "preguntas": [
+    {
+      "id": 1,
+      "pregunta": "¿Cuál de los siguientes NO es uno de los aspectos clave del marketing?",
+      "opciones": {
+        "A": "Posicionamiento",
+        "B": "Diferenciación",
+        "C": "Financiación",
+        "D": "Generación de ingresos"
+      },
+      "respuesta_correcta": "C",
+      "explicacion": "Los aspectos clave del marketing son el posicionamiento (lugar que ocupa la marca en la mente del consumidor), la diferenciación (distinguirse de la competencia), la generación de ingresos y la mejora de la reputación. La financiación corresponde al área financiera de la empresa, no al marketing."
+    },
+    {
+      "id": 2,
+      "pregunta": "¿Qué aspecto clave del marketing hace referencia al lugar que ocupa una marca o producto en la mente del consumidor respecto a la competencia?",
+      "opciones": {
+        "A": "Diferenciación",
+        "B": "Posicionamiento",
+        "C": "Segmentación",
+        "D": "Mejora de reputación"
+      },
+      "respuesta_correcta": "B",
+      "explicacion": "El posicionamiento es el lugar que ocupa una marca, producto o empresa en la mente del consumidor en relación con la competencia. La diferenciación se refiere a los atributos que distinguen el producto; la segmentación es dividir el mercado en grupos homogéneos; y la mejora de reputación se refiere a la imagen pública de la empresa."
+    },
+    {
+      "id": 3,
+      "pregunta": "¿Cuál de las siguientes afirmaciones describe correctamente la característica de 'medible' en un plan de marketing?",
+      "opciones": {
+        "A": "El plan puede modificarse ante cambios imprevistos del entorno",
+        "B": "El plan permite cuantificar y evaluar el grado de cumplimiento de los objetivos",
+        "C": "El plan se adapta a distintos tipos de empresa sin importar el sector",
+        "D": "El plan recoge todas las actividades de la empresa a largo plazo"
+      },
+      "respuesta_correcta": "B",
+      "explicacion": "La característica 'medible' del plan de marketing significa que permite establecer indicadores y métricas para cuantificar y evaluar si se están cumpliendo los objetivos fijados. La opción A describe la característica 'flexible', y las opciones C y D no corresponden a características específicas del plan de marketing."
+    },
+    {
+      "id": 4,
+      "pregunta": "¿Cuál de los siguientes elementos forma parte del marketing mix?",
+      "opciones": {
+        "A": "Personal",
+        "B": "Presupuesto",
+        "C": "Precio",
+        "D": "Publicidad"
+      },
+      "respuesta_correcta": "C",
+      "explicacion": "El marketing mix está formado por las 4 Ps: Producto, Precio, Place (distribución) y Promoción. El personal, el presupuesto son elementos de gestión empresarial general. La publicidad es una herramienta dentro de la variable Promoción, no una variable independiente del mix."
+    },
+    {
+      "id": 5,
+      "pregunta": "En el marketing mix, ¿qué variable hace referencia a las decisiones sobre cómo llegar el producto desde el fabricante hasta el consumidor final?",
+      "opciones": {
+        "A": "Producto",
+        "B": "Precio",
+        "C": "Promoción",
+        "D": "Distribución (Place)"
+      },
+      "respuesta_correcta": "D",
+      "explicacion": "La variable Place o Distribución del marketing mix engloba las decisiones sobre los canales y métodos utilizados para hacer llegar el producto desde el fabricante hasta el consumidor final. El Producto se refiere a las características del bien o servicio; el Precio, a su valor monetario; y la Promoción, a las actividades de comunicación."
+    },
+    {
+      "id": 6,
+      "pregunta": "¿Qué variable del marketing mix incluye decisiones sobre el diseño, la marca, el embalaje y el ciclo de vida del bien o servicio ofrecido?",
+      "opciones": {
+        "A": "Precio",
+        "B": "Producto",
+        "C": "Distribución",
+        "D": "Promoción"
+      },
+      "respuesta_correcta": "B",
+      "explicacion": "La variable Producto del marketing mix abarca todas las decisiones relacionadas con el bien o servicio en sí: diseño, características, marca, embalaje, garantía y ciclo de vida. El Precio recoge el valor monetario; la Distribución, los canales de venta; y la Promoción, las comunicaciones al mercado."
+    },
+    {
+      "id": 7,
+      "pregunta": "¿Qué tipo de marketing utiliza acciones en el entorno urbano, como intervenciones en la calle o en espacios públicos, para sorprender al público objetivo?",
+      "opciones": {
+        "A": "Marketing de contenidos",
+        "B": "Marketing de influencia",
+        "C": "Street marketing",
+        "D": "Marketing directo"
+      },
+      "respuesta_correcta": "C",
+      "explicacion": "El street marketing es una modalidad del marketing de guerrillas que realiza acciones creativas e impactantes en espacios públicos y entornos urbanos para sorprender al público de forma inesperada y con bajo presupuesto. El marketing de contenidos se basa en crear materiales de valor; el de influencia, en colaborar con personas influyentes; y el directo, en comunicarse de forma personalizada con el cliente."
+    },
+    {
+      "id": 8,
+      "pregunta": "¿Cuál de las siguientes estrategias de marketing se basa en colaborar con personas que tienen una gran audiencia en redes sociales para promocionar productos o servicios?",
+      "opciones": {
+        "A": "Marketing de guerrillas",
+        "B": "Marketing de influencia",
+        "C": "Marketing con causa",
+        "D": "Promoción de ventas"
+      },
+      "respuesta_correcta": "B",
+      "explicacion": "El marketing de influencia consiste en colaborar con personas influyentes (influencers) que disponen de una amplia audiencia en redes sociales u otras plataformas para que promocionen productos o servicios. El marketing de guerrillas busca impacto con bajo presupuesto; el marketing con causa vincula la marca a una causa social; y la promoción de ventas utiliza incentivos a corto plazo para aumentar las ventas."
+    },
+    {
+      "id": 9,
+      "pregunta": "¿Cuál de las siguientes es una ventaja directa del marketing de contenidos?",
+      "opciones": {
+        "A": "Reducción inmediata del precio de venta",
+        "B": "Generación de leads o clientes potenciales",
+        "C": "Acceso gratuito a medios de comunicación tradicionales",
+        "D": "Aumento automático de seguidores en redes sociales"
+      },
+      "respuesta_correcta": "B",
+      "explicacion": "Una de las ventajas directas del marketing de contenidos es la generación de leads (clientes potenciales), ya que el contenido de valor atrae a usuarios interesados que pueden convertirse en clientes. Otras ventajas son la mejora del SEO, el aumento de la confianza y autoridad, y el mayor compromiso del cliente. Las demás opciones no son ventajas reconocidas del marketing de contenidos."
+    },
+    {
+      "id": 10,
+      "pregunta": "¿Qué herramienta del Departamento de Comunicación tiene como objetivo incentivar a corto plazo la compra del producto mediante descuentos, cupones o concursos?",
+      "opciones": {
+        "A": "Relaciones públicas",
+        "B": "Publicidad",
+        "C": "Marketing directo",
+        "D": "Promoción de ventas"
+      },
+      "respuesta_correcta": "D",
+      "explicacion": "La promoción de ventas incluye técnicas como descuentos, cupones, muestras gratuitas, concursos y ofertas limitadas que buscan incentivar la compra a corto plazo. Las relaciones públicas crean y mantienen relaciones estables con los públicos de interés; la publicidad es comunicación pagada en medios masivos; y el marketing directo se comunica de forma personalizada con el cliente."
+    },
+    {
+      "id": 11,
+      "pregunta": "¿En qué versión del marketing el enfoque principal era el producto, priorizando su fabricación y distribución masiva?",
+      "opciones": {
+        "A": "Marketing 1.0",
+        "B": "Marketing 2.0",
+        "C": "Marketing 3.0",
+        "D": "Marketing inbound"
+      },
+      "respuesta_correcta": "A",
+      "explicacion": "El marketing 1.0 corresponde a la era industrial, donde el foco estaba en el producto: fabricarlo de manera eficiente y distribuirlo de forma masiva. El marketing 2.0 se centra en el consumidor y sus necesidades; el 3.0, en los valores y en el ser humano completo; y el inbound marketing es una metodología que atrae al cliente con contenido de valor."
+    },
+    {
+      "id": 12,
+      "pregunta": "¿Qué caracteriza al marketing 2.0 respecto al marketing 1.0?",
+      "opciones": {
+        "A": "Se centra exclusivamente en el producto y su fabricación eficiente",
+        "B": "Trata al consumidor como un ser humano completo con mente, corazón y espíritu",
+        "C": "Se orienta al consumidor, identificando y satisfaciendo sus necesidades y deseos",
+        "D": "Utiliza únicamente canales digitales para llegar al cliente"
+      },
+      "respuesta_correcta": "C",
+      "explicacion": "El marketing 2.0 supuso un giro desde el producto hacia el consumidor: las empresas comenzaron a identificar y satisfacer las necesidades y deseos de los clientes. La opción A describe el marketing 1.0; la opción B describe el marketing 3.0; y la opción D no es una característica definitoria de ninguna versión del marketing."
+    },
+    {
+      "id": 13,
+      "pregunta": "¿Cuál de los siguientes canales pertenece al marketing digital?",
+      "opciones": {
+        "A": "La televisión",
+        "B": "La radio",
+        "C": "El email marketing",
+        "D": "Las vallas publicitarias"
+      },
+      "respuesta_correcta": "C",
+      "explicacion": "El email marketing es un canal propio del marketing digital, ya que se realiza a través de plataformas digitales y permite personalizar los mensajes. La televisión, la radio y las vallas publicitarias son canales del marketing tradicional u offline."
+    },
+    {
+      "id": 14,
+      "pregunta": "¿Cuál de los siguientes NO es un canal del marketing tradicional?",
+      "opciones": {
+        "A": "La prensa escrita",
+        "B": "El SEO",
+        "C": "La televisión",
+        "D": "La radio"
+      },
+      "respuesta_correcta": "B",
+      "explicacion": "El SEO (Search Engine Optimization) es una técnica del marketing digital que busca mejorar el posicionamiento de un sitio web en los motores de búsqueda. La prensa escrita, la televisión y la radio son canales del marketing tradicional u offline."
+    },
+    {
+      "id": 15,
+      "pregunta": "¿Qué tipo de marketing vincula la imagen de una empresa a una causa social o medioambiental con el fin de generar un impacto positivo y mejorar su reputación?",
+      "opciones": {
+        "A": "Marketing de contenidos",
+        "B": "Marketing con causa",
+        "C": "Marketing de guerrillas",
+        "D": "Marketing inbound"
+      },
+      "respuesta_correcta": "B",
+      "explicacion": "El marketing con causa asocia la marca o empresa a una causa social, solidaria o medioambiental, con el objetivo de generar un impacto positivo en la sociedad y mejorar la imagen y reputación de la empresa. El marketing de contenidos crea contenido de valor; el de guerrillas busca impacto creativo con bajo presupuesto; y el inbound marketing atrae clientes mediante contenido relevante."
+    },
+    {
+      "id": 16,
+      "pregunta": "¿Qué diferencia principal existe entre el marketing outbound y el marketing inbound?",
+      "opciones": {
+        "A": "El outbound atrae al cliente con contenido de valor, mientras el inbound interrumpe al cliente con publicidad",
+        "B": "El outbound interrumpe al cliente con publicidad masiva, mientras el inbound atrae al cliente con contenido relevante",
+        "C": "El outbound utiliza solo canales digitales, mientras el inbound utiliza solo canales tradicionales",
+        "D": "El outbound se centra en el producto y el inbound, en los valores de la empresa"
+      },
+      "respuesta_correcta": "B",
+      "explicacion": "El marketing outbound es el marketing tradicional que interrumpe al consumidor con mensajes publicitarios (anuncios de televisión, radio, llamadas en frío), mientras que el marketing inbound atrae al cliente de forma no intrusiva mediante contenido relevante y de valor (blogs, redes sociales, SEO). Las opciones A y C invierten o distorsionan la definición; la D confunde el concepto con la evolución del marketing."
+    },
+    {
+      "id": 17,
+      "pregunta": "¿Cuál de las siguientes herramientas del Departamento de Comunicación se realiza a través de medios pagados y tiene como objetivo dar a conocer el producto a una gran audiencia?",
+      "opciones": {
+        "A": "Relaciones públicas",
+        "B": "Marketing directo",
+        "C": "Publicidad",
+        "D": "Promoción de ventas"
+      },
+      "respuesta_correcta": "C",
+      "explicacion": "La publicidad es una herramienta de comunicación pagada que utiliza medios masivos (televisión, radio, prensa, internet) para dar a conocer un producto, servicio o marca a una gran audiencia. Las relaciones públicas buscan crear relaciones estables y duraderas; el marketing directo es una comunicación personalizada; y la promoción de ventas incentiva la compra a corto plazo."
+    },
+    {
+      "id": 18,
+      "pregunta": "¿Cuál de los siguientes es un ejemplo de marketing directo?",
+      "opciones": {
+        "A": "Un anuncio televisivo en horario de máxima audiencia",
+        "B": "Una rueda de prensa convocada por la empresa",
+        "C": "El envío de un catálogo personalizado por correo postal a clientes seleccionados",
+        "D": "Un descuento del 20 % durante una semana en todos los productos"
+      },
+      "respuesta_correcta": "C",
+      "explicacion": "El marketing directo consiste en comunicarse de forma personalizada y directa con clientes o clientes potenciales seleccionados, como el envío de catálogos, correos postales o emails personalizados. El anuncio televisivo es publicidad masiva; la rueda de prensa es una herramienta de relaciones públicas; y el descuento por tiempo limitado es una técnica de promoción de ventas."
+    },
+    {
+      "id": 19,
+      "pregunta": "¿Cuál de las siguientes ventajas está directamente relacionada con el marketing de contenidos?",
+      "opciones": {
+        "A": "Mejora del posicionamiento en buscadores (SEO)",
+        "B": "Reducción del precio del producto",
+        "C": "Acceso a financiación externa",
+        "D": "Contratación de influencers de forma gratuita"
+      },
+      "respuesta_correcta": "A",
+      "explicacion": "Una de las ventajas reconocidas del marketing de contenidos es la mejora del SEO, ya que publicar contenido de calidad y relevante de forma regular ayuda a mejorar el posicionamiento del sitio web en los motores de búsqueda. Las demás opciones no son ventajas del marketing de contenidos."
+    },
+    {
+      "id": 20,
+      "pregunta": "¿Cuál de las siguientes afirmaciones sobre el plan de marketing es INCORRECTA?",
+      "opciones": {
+        "A": "El plan de marketing debe ser flexible para adaptarse a los cambios del entorno",
+        "B": "El plan de marketing establece objetivos y estrategias para un período determinado",
+        "C": "El plan de marketing es un documento estático que no debe modificarse una vez aprobado",
+        "D": "El plan de marketing incluye el análisis de la situación actual de la empresa"
+      },
+      "respuesta_correcta": "C",
+      "explicacion": "El plan de marketing NO es un documento estático; al contrario, una de sus características fundamentales es que debe ser flexible y adaptable para poder modificarse ante cambios imprevistos del mercado o del entorno. Las demás afirmaciones son correctas: debe ser flexible, establece objetivos y estrategias, e incluye el análisis de la situación."
+    },
+    {
+      "id": 21,
+      "pregunta": "¿Qué estrategia de marketing busca generar confianza y autoridad en el público objetivo a través de la creación y distribución de contenido útil y relevante?",
+      "opciones": {
+        "A": "Promoción de ventas",
+        "B": "Marketing de contenidos",
+        "C": "Publicidad outbound",
+        "D": "Street marketing"
+      },
+      "respuesta_correcta": "B",
+      "explicacion": "El marketing de contenidos busca atraer, educar y fidelizar al público objetivo mediante la creación y distribución de contenido útil, relevante y de calidad, lo que genera confianza y autoridad de marca. La promoción de ventas incentiva la compra a corto plazo; la publicidad outbound interrumpe al consumidor; y el street marketing realiza acciones en espacios públicos."
+    },
+    {
+      "id": 22,
+      "pregunta": "¿Cuál de los siguientes canales digitales tiene como objetivo principal mejorar la visibilidad de un sitio web en los resultados orgánicos de los motores de búsqueda?",
+      "opciones": {
+        "A": "Email marketing",
+        "B": "Redes sociales",
+        "C": "SEO",
+        "D": "Publicidad online de pago"
+      },
+      "respuesta_correcta": "C",
+      "explicacion": "El SEO (Search Engine Optimization u optimización para motores de búsqueda) es el conjunto de técnicas que buscan mejorar la visibilidad y el posicionamiento de un sitio web en los resultados orgánicos (no pagados) de los motores de búsqueda como Google. El email marketing se dirige por correo electrónico; las redes sociales, por plataformas sociales; y la publicidad online de pago (SEM) utiliza anuncios pagados."
+    },
+    {
+      "id": 23,
+      "pregunta": "¿Cuál de las siguientes NO es una característica del plan de marketing?",
+      "opciones": {
+        "A": "Flexible",
+        "B": "Medible",
+        "C": "Adaptable",
+        "D": "Improvisado"
+      },
+      "respuesta_correcta": "D",
+      "explicacion": "Un plan de marketing nunca es improvisado; es un documento organizado y estructurado que requiere análisis previo, definición de objetivos y estrategias. Sus características clave son ser flexible (adaptable a cambios), medible (con indicadores de seguimiento) y adaptable (a distintas circunstancias del mercado). La improvisación va en contra de la esencia de la planificación."
+    },
+    {
+      "id": 24,
+      "pregunta": "¿Qué aspecto clave del marketing hace referencia a la capacidad de una empresa para distinguir su oferta de la de sus competidores mediante atributos únicos?",
+      "opciones": {
+        "A": "Posicionamiento",
+        "B": "Diferenciación",
+        "C": "Segmentación",
+        "D": "Mejora de reputación"
+      },
+      "respuesta_correcta": "B",
+      "explicacion": "La diferenciación es el aspecto del marketing que permite a una empresa destacar su producto o servicio mediante atributos únicos y valorados por el cliente que la distinguen de la competencia. El posicionamiento es la percepción que tiene el consumidor de la marca; la segmentación es dividir el mercado en grupos; y la mejora de reputación es la imagen pública de la empresa."
+    },
+    {
+      "id": 25,
+      "pregunta": "¿Cuál de las siguientes afirmaciones describe correctamente el marketing en redes sociales?",
+      "opciones": {
+        "A": "Consiste en publicar anuncios pagados únicamente en televisión y radio",
+        "B": "Utiliza plataformas como Instagram, Facebook o TikTok para conectar con el público objetivo y generar comunidad",
+        "C": "Se basa exclusivamente en el envío de correos electrónicos masivos",
+        "D": "Es una técnica que solo utilizan grandes empresas con alto presupuesto"
+      },
+      "respuesta_correcta": "B",
+      "explicacion": "El marketing en redes sociales utiliza plataformas digitales como Instagram, Facebook, TikTok, LinkedIn o Twitter para crear comunidad, interactuar con el público objetivo, difundir contenido y promocionar productos o servicios. No se limita a televisión y radio (eso es marketing tradicional), ni al correo electrónico, ni está restringido a grandes empresas."
+    },
+    {
+      "id": 26,
+      "pregunta": "¿Cuál de los siguientes elementos NO forma parte de la estructura habitual de un plan de marketing?",
+      "opciones": {
+        "A": "Análisis de la situación actual (DAFO)",
+        "B": "Definición de objetivos",
+        "C": "Plan de producción industrial",
+        "D": "Estrategias y tácticas de marketing"
+      },
+      "respuesta_correcta": "C",
+      "explicacion": "El plan de producción industrial corresponde al área de operaciones de la empresa y no forma parte del plan de marketing. La estructura habitual del plan de marketing incluye el análisis de la situación (como el análisis DAFO), la definición de objetivos, las estrategias y tácticas de marketing, el presupuesto y el seguimiento y control."
+    },
+    {
+      "id": 27,
+      "pregunta": "¿Qué tipo de estrategia de marketing se considera más intrusiva porque interrumpe al consumidor durante su actividad cotidiana?",
+      "opciones": {
+        "A": "Marketing inbound",
+        "B": "Marketing de contenidos",
+        "C": "Marketing outbound",
+        "D": "Marketing con causa"
+      },
+      "respuesta_correcta": "C",
+      "explicacion": "El marketing outbound es considerado más intrusivo porque interrumpe al consumidor durante su actividad (por ejemplo, con anuncios de televisión, llamadas telefónicas no solicitadas o banners emergentes). El marketing inbound y el de contenidos, en cambio, atraen al cliente de forma no intrusiva ofreciendo contenido relevante y de valor."
+    },
+    {
+      "id": 28,
+      "pregunta": "¿Cuál de los siguientes ejemplos corresponde a una acción de relaciones públicas?",
+      "opciones": {
+        "A": "Ofrecer un cupón de descuento del 10 % en la próxima compra",
+        "B": "Enviar un catálogo personalizado por correo a una lista de clientes",
+        "C": "Organizar un evento de presentación de un nuevo producto al que se invita a periodistas",
+        "D": "Publicar un anuncio pagado en una revista especializada"
+      },
+      "respuesta_correcta": "C",
+      "explicacion": "Organizar un evento de presentación al que se invita a periodistas y medios es una acción típica de relaciones públicas, ya que busca crear y mantener relaciones estables con los públicos de interés (medios de comunicación, clientes, sociedad). El cupón de descuento es promoción de ventas; el catálogo personalizado es marketing directo; y el anuncio pagado en revista es publicidad."
+    },
+    {
+      "id": 29,
+      "pregunta": "¿Cuál de las siguientes opciones describe mejor la mejora de la reputación como aspecto clave del marketing?",
+      "opciones": {
+        "A": "Aumentar el número de unidades producidas por la empresa",
+        "B": "Conseguir que la marca sea percibida de forma positiva por sus públicos de interés",
+        "C": "Reducir los costes de distribución del producto",
+        "D": "Incrementar el precio del producto para asociarlo a mayor calidad"
+      },
+      "respuesta_correcta": "B",
+      "explicacion": "La mejora de la reputación como aspecto clave del marketing consiste en gestionar la imagen y la percepción que tienen los distintos públicos de interés (clientes, proveedores, sociedad) sobre la empresa o la marca, logrando que esa percepción sea positiva. Las demás opciones hacen referencia a aspectos de producción, logística o política de precios, no a la reputación."
+    },
+    {
+      "id": 30,
+      "pregunta": "¿Cuál de las siguientes afirmaciones sobre el marketing digital frente al marketing tradicional es CORRECTA?",
+      "opciones": {
+        "A": "El marketing digital no permite medir con precisión los resultados de las campañas",
+        "B": "El marketing tradicional permite una mayor segmentación del público objetivo que el digital",
+        "C": "El marketing digital permite una mayor segmentación, medición e interacción con el público que el tradicional",
+        "D": "El marketing digital es siempre más costoso que el marketing tradicional"
+      },
+      "respuesta_correcta": "C",
+      "explicacion": "Una de las principales ventajas del marketing digital frente al tradicional es que permite segmentar con mayor precisión al público objetivo, medir en tiempo real los resultados de las campañas e interactuar de forma bidireccional con los usuarios. El marketing tradicional (televisión, radio, prensa) tiene menor capacidad de segmentación y medición, y en general implica mayor inversión económica."
+    }
+  ]
+}

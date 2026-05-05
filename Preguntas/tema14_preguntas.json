@@ -1,0 +1,366 @@
+{
+  "tema": 14,
+  "titulo": "Viabilidad del Proyecto. Inversión y Financiación",
+  "preguntas": [
+    {
+      "id": 1,
+      "pregunta": "¿Cuál de los siguientes elementos forma parte del análisis de viabilidad de un proyecto empresarial?",
+      "opciones": {
+        "A": "El color del logotipo de la empresa",
+        "B": "El estudio de la competencia y las barreras de entrada al mercado",
+        "C": "El número de empleados del sector público",
+        "D": "La fecha de fundación de las empresas competidoras"
+      },
+      "respuesta_correcta": "B",
+      "explicacion": "El análisis de viabilidad incluye estudiar la competencia, las barreras de entrada, los costes, la financiación y la capacidad de adaptación al mercado. El color del logotipo, el número de empleados del sector público o la fecha de fundación de competidores no son elementos centrales del análisis de viabilidad."
+    },
+    {
+      "id": 2,
+      "pregunta": "Los costes que permanecen constantes independientemente del nivel de producción de la empresa se denominan:",
+      "opciones": {
+        "A": "Costes variables",
+        "B": "Costes de oportunidad",
+        "C": "Costes fijos",
+        "D": "Costes marginales"
+      },
+      "respuesta_correcta": "C",
+      "explicacion": "Los costes fijos son aquellos que no varían con el volumen de producción, como el alquiler del local, los seguros o los salarios del personal fijo. Los costes variables, en cambio, sí dependen del nivel de producción. Los costes de oportunidad representan el valor de la mejor alternativa desechada y los costes marginales son el coste de producir una unidad adicional."
+    },
+    {
+      "id": 3,
+      "pregunta": "¿Cuál de las siguientes opciones describe correctamente los costes variables?",
+      "opciones": {
+        "A": "Son costes que se mantienen estables sin importar cuánto se produce",
+        "B": "Son costes que aumentan o disminuyen en función del volumen de producción",
+        "C": "Son costes que solo se pagan una vez al inicio de la actividad",
+        "D": "Son costes asociados exclusivamente al personal directivo"
+      },
+      "respuesta_correcta": "B",
+      "explicacion": "Los costes variables cambian en función de la cantidad producida o vendida. Por ejemplo, las materias primas o las comisiones de ventas aumentan cuando se produce más y disminuyen cuando se produce menos. Los costes fijos son los que permanecen estables, y no existen costes que solo se pagan una vez o que sean exclusivos del personal directivo como categoría de coste variable."
+    },
+    {
+      "id": 4,
+      "pregunta": "¿Qué nombre recibe la cantidad mínima de ventas necesaria para que los ingresos igualen a los costes totales, sin obtener ni beneficio ni pérdida?",
+      "opciones": {
+        "A": "Margen de beneficio bruto",
+        "B": "Umbral de rentabilidad o punto muerto",
+        "C": "Capital de trabajo",
+        "D": "Tasa interna de retorno"
+      },
+      "respuesta_correcta": "B",
+      "explicacion": "El umbral de rentabilidad, también llamado punto muerto o punto de equilibrio, es el nivel de ventas en el que los ingresos totales son exactamente iguales a los costes totales (fijos más variables), resultando en un beneficio nulo. Por encima de ese nivel se obtienen beneficios; por debajo, pérdidas. El margen bruto, el capital de trabajo y la TIR son conceptos financieros distintos."
+    },
+    {
+      "id": 5,
+      "pregunta": "¿Cuál de las siguientes NO es una fuente de financiación propia?",
+      "opciones": {
+        "A": "Capital aportado por los socios",
+        "B": "Reservas generadas por beneficios no distribuidos",
+        "C": "Autofinanciación mediante la reinversión de beneficios",
+        "D": "Préstamo concedido por una entidad bancaria"
+      },
+      "respuesta_correcta": "D",
+      "explicacion": "La financiación propia es la que proviene de los propios recursos de la empresa o de sus propietarios: capital aportado por los socios, reservas acumuladas y autofinanciación (reinversión de beneficios). El préstamo bancario es financiación ajena o externa, ya que procede de un tercero y debe devolverse con intereses."
+    },
+    {
+      "id": 6,
+      "pregunta": "El leasing o arrendamiento financiero se caracteriza porque:",
+      "opciones": {
+        "A": "Al final del contrato no existe ninguna opción de adquirir el bien",
+        "B": "La empresa paga cuotas por el uso de un bien y al final del contrato puede ejercer una opción de compra",
+        "C": "Es un tipo de financiación pública sin coste para la empresa",
+        "D": "Consiste en ceder las facturas pendientes de cobro a una entidad financiera"
+      },
+      "respuesta_correcta": "B",
+      "explicacion": "El leasing es un contrato de arrendamiento financiero en el que la empresa utiliza un bien (maquinaria, vehículo, etc.) a cambio de cuotas periódicas y, al finalizar el contrato, tiene la opción de comprarlo por un valor residual previamente pactado. La ausencia de opción de compra caracteriza al renting, no al leasing. La cesión de facturas corresponde al factoring."
+    },
+    {
+      "id": 7,
+      "pregunta": "¿Qué instrumento financiero consiste en que una empresa cede a una entidad financiera el derecho de cobro de sus facturas pendientes a cambio de liquidez inmediata?",
+      "opciones": {
+        "A": "Confirming",
+        "B": "Renting",
+        "C": "Factoring",
+        "D": "Leasing"
+      },
+      "respuesta_correcta": "C",
+      "explicacion": "El factoring es un servicio financiero mediante el cual la empresa cede sus cuentas a cobrar (facturas emitidas pendientes de pago) a una entidad financiera (factor), que anticipa el importe menos una comisión, asumiendo el riesgo de impago. El confirming gestiona los pagos a proveedores, el renting es arrendamiento sin opción de compra y el leasing es arrendamiento con opción de compra."
+    },
+    {
+      "id": 8,
+      "pregunta": "El confirming es un servicio financiero orientado principalmente a:",
+      "opciones": {
+        "A": "Obtener financiación mediante la emisión de acciones en bolsa",
+        "B": "Gestionar y garantizar el pago de las facturas de los proveedores de una empresa",
+        "C": "Financiar la investigación y el desarrollo de nuevos productos",
+        "D": "Ceder al banco las facturas que la empresa tiene pendientes de cobrar"
+      },
+      "respuesta_correcta": "B",
+      "explicacion": "El confirming es un servicio de gestión de pagos a proveedores: la empresa contratante encarga a una entidad financiera el pago de sus facturas a proveedores en la fecha de vencimiento, ofreciendo al proveedor la posibilidad de cobrar anticipadamente. No se trata de emisión de acciones, de financiar I+D ni de ceder facturas a cobrar (eso es el factoring)."
+    },
+    {
+      "id": 9,
+      "pregunta": "¿Qué tipo de financiación obtiene una empresa cuando emite bonos u obligaciones?",
+      "opciones": {
+        "A": "Financiación propia mediante ampliación de capital",
+        "B": "Financiación ajena mediante emisión de deuda",
+        "C": "Financiación pública a través de subvenciones",
+        "D": "Autofinanciación mediante reservas"
+      },
+      "respuesta_correcta": "B",
+      "explicacion": "La emisión de bonos, obligaciones o pagarés es una forma de financiación ajena (deuda) en la que la empresa se compromete a devolver el principal más los intereses pactados en un plazo determinado. Los inversores que compran esos títulos prestan dinero a la empresa. No es financiación propia, pública ni autofinanciación."
+    },
+    {
+      "id": 10,
+      "pregunta": "¿Cuál de las siguientes opciones describe mejor al business angel?",
+      "opciones": {
+        "A": "Una entidad pública que concede subvenciones a nuevas empresas",
+        "B": "Un inversor privado que aporta capital y experiencia a empresas en etapas iniciales a cambio de participación",
+        "C": "Una plataforma digital que recauda pequeñas aportaciones de muchas personas",
+        "D": "Un banco especializado en préstamos a largo plazo para grandes empresas"
+      },
+      "respuesta_correcta": "B",
+      "explicacion": "Los business angels son inversores particulares, habitualmente con experiencia empresarial, que invierten su propio capital en startups o empresas en fases tempranas a cambio de una participación en el capital. Además del dinero, suelen aportar conocimiento, contactos y asesoramiento. Las plataformas de aportaciones masivas son crowdfunding; las entidades públicas que dan subvenciones son organismos gubernamentales."
+    },
+    {
+      "id": 11,
+      "pregunta": "¿Qué es el crowdfunding?",
+      "opciones": {
+        "A": "Un préstamo concedido por un banco a una gran empresa multinacional",
+        "B": "Un método de financiación colectiva en el que muchas personas aportan pequeñas cantidades a través de una plataforma digital",
+        "C": "Un tipo de arrendamiento de maquinaria industrial sin opción de compra",
+        "D": "Un fondo de inversión gestionado por el Estado para apoyar a empresas públicas"
+      },
+      "respuesta_correcta": "B",
+      "explicacion": "El crowdfunding (financiación colectiva o participativa) consiste en recaudar fondos para un proyecto a través de plataformas digitales, donde numerosas personas realizan pequeñas aportaciones. Existen modalidades de donación, recompensa, préstamo (crowdlending) y participación en capital (equity crowdfunding). No tiene relación con préstamos bancarios, arrendamientos ni fondos estatales."
+    },
+    {
+      "id": 12,
+      "pregunta": "El capital riesgo o venture capital se caracteriza porque:",
+      "opciones": {
+        "A": "Consiste en préstamos sin interés concedidos por organismos públicos",
+        "B": "Son fondos que invierten en empresas con alto potencial de crecimiento a cambio de una participación en su capital",
+        "C": "Es una línea de crédito bancaria reservada para empresas con pérdidas",
+        "D": "Se trata de donaciones privadas sin contraprestación económica"
+      },
+      "respuesta_correcta": "B",
+      "explicacion": "El capital riesgo (venture capital) son fondos de inversión especializados en financiar empresas innovadoras o de alto crecimiento en fases tempranas o de expansión, a cambio de una participación en el capital. Asumen un riesgo elevado esperando una rentabilidad alta al desinvertir. No son préstamos públicos, líneas de crédito para empresas en pérdidas ni donaciones."
+    },
+    {
+      "id": 13,
+      "pregunta": "Las subvenciones y ayudas públicas a empresas emprendedoras se clasifican como:",
+      "opciones": {
+        "A": "Financiación ajena reembolsable con intereses",
+        "B": "Financiación propia procedente de los socios",
+        "C": "Recursos externos que, en muchos casos, no se deben devolver",
+        "D": "Instrumentos de deuda similares a los bonos"
+      },
+      "respuesta_correcta": "C",
+      "explicacion": "Las subvenciones son aportaciones económicas realizadas por organismos públicos que, generalmente, no deben devolverse (son a fondo perdido), siempre que se cumplan las condiciones establecidas. A diferencia de los préstamos, no generan intereses ni obligación de reembolso en condiciones normales. No son financiación propia ni instrumentos de deuda."
+    },
+    {
+      "id": 14,
+      "pregunta": "¿Cuál de las siguientes afirmaciones sobre el plan de amortización de un préstamo es correcta?",
+      "opciones": {
+        "A": "Recoge únicamente los gastos en activos fijos de la empresa",
+        "B": "Establece el calendario de devolución del principal y el pago de los intereses a lo largo del tiempo",
+        "C": "Es un documento que describe la pérdida de valor de los activos materiales",
+        "D": "Solo lo utilizan las grandes empresas cotizadas en bolsa"
+      },
+      "respuesta_correcta": "B",
+      "explicacion": "El plan de amortización de un préstamo es el cuadro que detalla cómo se devuelve la deuda: el importe de cada cuota, qué parte corresponde a amortización del principal y qué parte a intereses, y en qué fechas se realizan los pagos. No debe confundirse con la amortización contable de activos fijos (pérdida de valor por uso u obsolescencia), que es un concepto distinto."
+    },
+    {
+      "id": 15,
+      "pregunta": "¿Qué se entiende por autofinanciación en una empresa?",
+      "opciones": {
+        "A": "La financiación obtenida mediante la emisión de nuevas acciones entre inversores externos",
+        "B": "El uso de los beneficios generados por la propia empresa para financiar su actividad o crecimiento",
+        "C": "La obtención de préstamos a través de plataformas de crowdlending",
+        "D": "La financiación procedente de las aportaciones de los business angels"
+      },
+      "respuesta_correcta": "B",
+      "explicacion": "La autofinanciación consiste en que la empresa utiliza sus propios beneficios (reservas, amortizaciones acumuladas) para financiarse, sin necesidad de recurrir a fuentes externas. Es una forma de financiación propia. La emisión de acciones a inversores externos, el crowdlending y los business angels son fuentes de financiación externas o ajenas."
+    },
+    {
+      "id": 16,
+      "pregunta": "Una empresa desea adquirir una flota de vehículos de reparto y paga mensualmente por su uso durante 4 años, sin posibilidad de quedarse con los vehículos al finalizar el contrato. ¿Qué tipo de financiación está utilizando?",
+      "opciones": {
+        "A": "Leasing financiero",
+        "B": "Factoring",
+        "C": "Renting",
+        "D": "Confirming"
+      },
+      "respuesta_correcta": "C",
+      "explicacion": "El renting es un contrato de arrendamiento operativo en el que la empresa paga cuotas periódicas por el uso de un bien pero al finalizar el contrato NO tiene opción de compra. Suele incluir mantenimiento y seguro. El leasing sí incluye opción de compra. El factoring es la cesión de facturas a cobrar y el confirming gestiona pagos a proveedores."
+    },
+    {
+      "id": 17,
+      "pregunta": "¿Cuál de las siguientes es una inversión en activos fijos?",
+      "opciones": {
+        "A": "El pago de las nóminas de los trabajadores del mes en curso",
+        "B": "La compra de materias primas para la producción",
+        "C": "La adquisición de maquinaria para la fábrica",
+        "D": "El pago de la factura de electricidad del trimestre"
+      },
+      "respuesta_correcta": "C",
+      "explicacion": "Los activos fijos (o inmovilizado) son bienes de larga duración que la empresa adquiere para utilizarlos en su actividad productiva y no están destinados a la venta, como maquinaria, equipos, instalaciones o vehículos. Las nóminas, las materias primas y las facturas de suministros son gastos corrientes o costes operativos, no inversiones en activo fijo."
+    },
+    {
+      "id": 18,
+      "pregunta": "¿Qué se entiende por capital de trabajo o fondo de maniobra en el contexto de las inversiones empresariales?",
+      "opciones": {
+        "A": "El dinero necesario para adquirir los locales y las instalaciones de la empresa",
+        "B": "Los recursos financieros disponibles para cubrir las operaciones diarias y el ciclo de explotación a corto plazo",
+        "C": "La cantidad total de deuda a largo plazo de la empresa",
+        "D": "El importe de las subvenciones recibidas del Estado"
+      },
+      "respuesta_correcta": "B",
+      "explicacion": "El capital de trabajo (o fondo de maniobra) es el conjunto de recursos necesarios para financiar el ciclo productivo diario de la empresa: pago a proveedores, existencias, gastos corrientes y deudas a corto plazo. Se calcula como activo corriente menos pasivo corriente. No incluye la adquisición de activos fijos ni deuda a largo plazo."
+    },
+    {
+      "id": 19,
+      "pregunta": "¿Cuál de las siguientes opciones NO se considera un tipo de inversión empresarial?",
+      "opciones": {
+        "A": "Inversión en tecnología e infraestructura digital",
+        "B": "Inversión en marketing y publicidad",
+        "C": "Inversión en investigación y desarrollo (I+D)",
+        "D": "Devolución del principal de un préstamo bancario"
+      },
+      "respuesta_correcta": "D",
+      "explicacion": "La devolución del principal de un préstamo es una obligación financiera (pago de deuda), no una inversión. Las inversiones implican destinar recursos con la expectativa de obtener rendimientos futuros. La tecnología, el marketing y la I+D son tipos de inversión porque incrementan la capacidad productiva, la visibilidad o la competitividad de la empresa."
+    },
+    {
+      "id": 20,
+      "pregunta": "La capacidad de adaptación de una empresa al entorno se considera un factor de viabilidad porque:",
+      "opciones": {
+        "A": "Permite a la empresa ignorar a los competidores sin consecuencias negativas",
+        "B": "Garantiza que la empresa nunca tendrá pérdidas económicas",
+        "C": "Facilita que la empresa responda a los cambios del mercado, la tecnología o la regulación, manteniendo su competitividad",
+        "D": "Elimina completamente el riesgo empresarial"
+      },
+      "respuesta_correcta": "C",
+      "explicacion": "La capacidad de adaptación es la habilidad de la empresa para modificar su estrategia, productos o procesos ante cambios en el entorno (nuevas tecnologías, cambios legales, variaciones en la demanda). Esto es crucial para la viabilidad a largo plazo. Ninguna empresa puede ignorar a los competidores sin riesgo, ni existe garantía de ausencia de pérdidas, ni se elimina completamente el riesgo empresarial."
+    },
+    {
+      "id": 21,
+      "pregunta": "¿Cuál de las siguientes fuentes de financiación se asocia especialmente con valores éticos, sociales y medioambientales?",
+      "opciones": {
+        "A": "Los bonos basura de alto rendimiento",
+        "B": "La banca ética y las microfinanzas",
+        "C": "Las líneas de crédito de banca convencional",
+        "D": "El capital riesgo orientado a sectores contaminantes"
+      },
+      "respuesta_correcta": "B",
+      "explicacion": "La financiación ética y sostenible incluye instrumentos como las microfinanzas (pequeños préstamos a emprendedores con escasos recursos) y la banca ética, que orienta sus inversiones hacia proyectos social y medioambientalmente responsables. Los bonos basura priorizan la rentabilidad asumiendo alto riesgo, y el capital riesgo convencional y la banca comercial no tienen necesariamente criterios éticos como eje central."
+    },
+    {
+      "id": 22,
+      "pregunta": "Una empresa tiene costes fijos mensuales de 10.000 € y un margen de contribución unitario de 5 € por producto. ¿Cuántas unidades debe vender al mes para alcanzar el punto de equilibrio?",
+      "opciones": {
+        "A": "500 unidades",
+        "B": "5.000 unidades",
+        "C": "2.000 unidades",
+        "D": "50.000 unidades"
+      },
+      "respuesta_correcta": "C",
+      "explicacion": "El punto de equilibrio se calcula dividiendo los costes fijos entre el margen de contribución unitario (precio de venta menos coste variable unitario). En este caso: 10.000 € ÷ 5 € = 2.000 unidades. Por debajo de esa cifra la empresa tiene pérdidas; por encima, beneficios."
+    },
+    {
+      "id": 23,
+      "pregunta": "¿Qué documento recoge de forma detallada todos los desembolsos necesarios para poner en marcha un proyecto empresarial, incluyendo activos fijos, capital de trabajo y gastos iniciales?",
+      "opciones": {
+        "A": "El plan de amortización",
+        "B": "La cuenta de pérdidas y ganancias",
+        "C": "El presupuesto de inversión",
+        "D": "El balance de situación inicial"
+      },
+      "respuesta_correcta": "C",
+      "explicacion": "El presupuesto de inversión es el documento que detalla todos los costes necesarios para iniciar la actividad empresarial: adquisición de activos fijos (locales, maquinaria), capital de trabajo necesario para las operaciones iniciales y gastos de constitución o puesta en marcha. El plan de amortización se refiere a la devolución de préstamos, la cuenta de pérdidas y ganancias recoge ingresos y gastos, y el balance refleja la situación patrimonial."
+    },
+    {
+      "id": 24,
+      "pregunta": "¿Cuál es la principal diferencia entre el leasing y el renting?",
+      "opciones": {
+        "A": "El leasing es siempre más barato que el renting",
+        "B": "El leasing incluye opción de compra al finalizar el contrato, mientras que el renting no",
+        "C": "El renting solo está disponible para empresas grandes; el leasing, para cualquier empresa",
+        "D": "El leasing se usa para bienes inmuebles y el renting exclusivamente para vehículos"
+      },
+      "respuesta_correcta": "B",
+      "explicacion": "La diferencia fundamental entre ambos contratos es la existencia o no de opción de compra: en el leasing (arrendamiento financiero), al finalizar el contrato la empresa puede adquirir el bien por un valor residual pactado; en el renting (arrendamiento operativo), el bien se devuelve al arrendador sin posibilidad de compra. El precio, el tamaño de empresa o el tipo de bien no definen la distinción principal."
+    },
+    {
+      "id": 25,
+      "pregunta": "¿Cuál de las siguientes afirmaciones sobre el riesgo empresarial y la viabilidad del proyecto es correcta?",
+      "opciones": {
+        "A": "Un mayor riesgo siempre implica mayor fracaso, por lo que debe evitarse completamente",
+        "B": "Identificar y gestionar el riesgo forma parte del análisis de viabilidad del proyecto",
+        "C": "El riesgo empresarial solo afecta a las grandes corporaciones multinacionales",
+        "D": "Si el plan de negocio es sólido, el riesgo empresarial desaparece por completo"
+      },
+      "respuesta_correcta": "B",
+      "explicacion": "Identificar, evaluar y planificar cómo gestionar los riesgos (de mercado, financiero, operativo, legal, etc.) es una parte esencial del análisis de viabilidad. El riesgo no puede eliminarse por completo, afecta a empresas de todos los tamaños y un plan sólido lo mitiga pero no lo hace desaparecer. Asumir riesgos calculados es inherente al emprendimiento."
+    },
+    {
+      "id": 26,
+      "pregunta": "Una empresa solicita a su banco una facilidad de crédito que le permite disponer de fondos según sus necesidades hasta un importe máximo acordado, pagando intereses solo por el dinero utilizado. ¿De qué instrumento financiero se trata?",
+      "opciones": {
+        "A": "Préstamo a largo plazo",
+        "B": "Línea de crédito",
+        "C": "Emisión de pagarés",
+        "D": "Factoring"
+      },
+      "respuesta_correcta": "B",
+      "explicacion": "La línea de crédito es un instrumento que permite a la empresa disponer de fondos hasta un límite máximo establecido por la entidad financiera, durante un período determinado. Solo se pagan intereses por el importe efectivamente utilizado, lo que la convierte en una herramienta flexible para gestionar la tesorería. El préstamo entrega la totalidad del importe de una vez; los pagarés son títulos de deuda y el factoring cede facturas a cobrar."
+    },
+    {
+      "id": 27,
+      "pregunta": "¿Cuál de las siguientes inversiones se clasificaría como inversión en expansión?",
+      "opciones": {
+        "A": "La compra de un software de contabilidad para el departamento financiero",
+        "B": "La apertura de una nueva sucursal en otra ciudad para ampliar el mercado",
+        "C": "La adquisición de una patente para proteger un invento ya desarrollado",
+        "D": "La formación del personal en técnicas de ventas"
+      },
+      "respuesta_correcta": "B",
+      "explicacion": "La inversión en expansión tiene como objetivo ampliar la capacidad productiva o la presencia geográfica de la empresa, como abrir nuevas sucursales, entrar en nuevos mercados o incrementar la capacidad de producción. La compra de software es inversión tecnológica, la adquisición de patentes puede ser I+D o inversión en intangibles, y la formación del personal es inversión en capital humano."
+    },
+    {
+      "id": 28,
+      "pregunta": "¿Por qué las barreras de entrada al mercado dificultan la viabilidad de un nuevo proyecto empresarial?",
+      "opciones": {
+        "A": "Porque obligan a la nueva empresa a reducir su precio por debajo del coste de producción",
+        "B": "Porque representan obstáculos como altos costes iniciales, regulaciones, economías de escala de los competidores o fidelización de clientes que el nuevo emprendedor debe superar",
+        "C": "Porque son requisitos legales que solo afectan a empresas extranjeras",
+        "D": "Porque impiden que la empresa obtenga financiación bancaria en sus primeros años"
+      },
+      "respuesta_correcta": "B",
+      "explicacion": "Las barreras de entrada son los obstáculos que dificultan la incorporación de nuevos competidores a un mercado. Pueden ser económicas (grandes inversiones iniciales, economías de escala de empresas ya establecidas), legales (licencias, regulaciones), tecnológicas (acceso a tecnología específica) o comerciales (lealtad de los clientes a marcas consolidadas). No se limitan a empresas extranjeras ni bloquean directamente el acceso a financiación."
+    },
+    {
+      "id": 29,
+      "pregunta": "¿Cuál de las siguientes afirmaciones sobre las microfinanzas es INCORRECTA?",
+      "opciones": {
+        "A": "Están orientadas a personas y emprendedores con dificultades para acceder a la banca tradicional",
+        "B": "Suelen implicar préstamos de pequeña cuantía",
+        "C": "Se consideran una forma de financiación ética y sostenible",
+        "D": "Solo pueden solicitarlas grandes empresas con más de 500 empleados"
+      },
+      "respuesta_correcta": "D",
+      "explicacion": "Las microfinanzas son pequeños préstamos y servicios financieros dirigidos precisamente a personas y microemprendedores con escasos recursos o sin acceso a la banca convencional. Su finalidad es fomentar la inclusión financiera y el desarrollo económico de colectivos vulnerables. Por tanto, la afirmación de que solo pueden solicitarlas grandes empresas es completamente incorrecta."
+    },
+    {
+      "id": 30,
+      "pregunta": "Si una empresa invierte 50.000 € en un proyecto y obtiene un beneficio neto anual de 10.000 €, ¿cuántos años tardará en recuperar la inversión inicial según el criterio del período de recuperación (payback)?",
+      "opciones": {
+        "A": "2 años",
+        "B": "10 años",
+        "C": "5 años",
+        "D": "50 años"
+      },
+      "respuesta_correcta": "C",
+      "explicacion": "El período de recuperación o payback indica el tiempo necesario para recuperar la inversión inicial con los flujos de caja generados. Se calcula dividiendo la inversión entre el beneficio anual neto: 50.000 € ÷ 10.000 €/año = 5 años. Este indicador está relacionado con el concepto de ROI (retorno de la inversión): cuanto menor sea el período de recuperación, más atractiva es la inversión."
+    }
+  ]
+}

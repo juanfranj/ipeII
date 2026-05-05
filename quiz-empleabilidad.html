@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiz - Itinerario Personal para la Empleabilidad</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Source+Sans+Pro:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Source Sans Pro', sans-serif; background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%); min-height: 100vh; color: #e8e8e8; padding: 20px; }
+        .container { max-width: 900px; margin: 0 auto; }
+        header { text-align: center; padding: 40px 20px; margin-bottom: 30px; }
+        h1 { font-family: 'Playfair Display', serif; font-size: 2.5rem; background: linear-gradient(135deg, #f4d03f 0%, #e94560 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; margin-bottom: 10px; }
+        .subtitle { color: #a0a0a0; font-size: 1.1rem; }
+        .theme-nav { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-bottom: 30px; }
+        .theme-btn { background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.1); padding: 15px 20px; border-radius: 12px; color: #e8e8e8; font-family: 'Source Sans Pro', sans-serif; font-size: 0.95rem; cursor: pointer; transition: all 0.3s ease; text-align: left; backdrop-filter: blur(10px); }
+        .theme-btn:hover { background: rgba(233, 69, 96, 0.2); border-color: #e94560; transform: translateY(-2px); }
+        .theme-btn.active { background: linear-gradient(135deg, rgba(233, 69, 96, 0.3), rgba(244, 208, 63, 0.2)); border-color: #e94560; box-shadow: 0 4px 20px rgba(233, 69, 96, 0.3); }
+        .theme-btn span { display: block; font-size: 0.8rem; color: #888; margin-top: 5px; }
+        .quiz-container { background: rgba(255, 255, 255, 0.03); border-radius: 20px; padding: 30px; border: 1px solid rgba(255, 255, 255, 0.08); backdrop-filter: blur(10px); }
+        .quiz-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 25px; padding-bottom: 20px; border-bottom: 1px solid rgba(255, 255, 255, 0.1); flex-wrap: wrap; gap: 15px; }
+        .quiz-title { font-family: 'Playfair Display', serif; font-size: 1.4rem; color: #f4d03f; }
+        .progress-info { text-align: right; }
+        .progress-text { font-size: 0.9rem; color: #888; margin-bottom: 8px; }
+        .progress-bar { width: 200px; height: 8px; background: rgba(255, 255, 255, 0.1); border-radius: 10px; overflow: hidden; }
+        .progress-fill { height: 100%; background: linear-gradient(90deg, #e94560, #f4d03f); border-radius: 10px; transition: width 0.5s ease; }
+        .question-card { background: rgba(255, 255, 255, 0.02); border-radius: 15px; padding: 25px; margin-bottom: 20px; border: 1px solid rgba(255, 255, 255, 0.05); animation: fadeIn 0.4s ease; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+        .question-number { font-size: 0.85rem; color: #e94560; margin-bottom: 10px; font-weight: 600; }
+        .question-text { font-size: 1.1rem; line-height: 1.6; margin-bottom: 20px; color: #fff; }
+        .options { display: flex; flex-direction: column; gap: 10px; }
+        .option-btn { background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.1); padding: 15px 20px; border-radius: 10px; color: #e8e8e8; font-family: 'Source Sans Pro', sans-serif; font-size: 1rem; cursor: pointer; transition: all 0.3s ease; text-align: left; }
+        .option-btn:hover:not(:disabled) { background: rgba(255, 255, 255, 0.1); border-color: rgba(255, 255, 255, 0.2); }
+        .option-btn:disabled { cursor: not-allowed; }
+        .option-btn.correct { background: rgba(0, 217, 165, 0.2); border-color: #00d9a5; color: #00d9a5; }
+        .option-btn.incorrect { background: rgba(233, 69, 96, 0.2); border-color: #e94560; color: #e94560; }
+        .option-btn.show-correct { background: rgba(0, 217, 165, 0.15); border-color: #00d9a5; color: #00d9a5; }
+        .feedback { margin-top: 15px; padding: 15px; border-radius: 10px; font-size: 0.95rem; animation: fadeIn 0.3s ease; }
+        .feedback.correct { background: rgba(0, 217, 165, 0.1); border: 1px solid rgba(0, 217, 165, 0.3); color: #00d9a5; }
+        .feedback.incorrect { background: rgba(233, 69, 96, 0.1); border: 1px solid rgba(233, 69, 96, 0.3); color: #e94560; }
+        .score-section { text-align: center; padding: 40px; animation: fadeIn 0.5s ease; }
+        .score-title { font-family: 'Playfair Display', serif; font-size: 2rem; margin-bottom: 20px; color: #f4d03f; }
+        .score-value { font-size: 4rem; font-weight: 700; background: linear-gradient(135deg, #00d9a5, #f4d03f); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; margin-bottom: 10px; }
+        .score-details { color: #888; margin-bottom: 30px; }
+        .restart-btn { background: linear-gradient(135deg, #e94560, #f4d03f); border: none; padding: 15px 40px; border-radius: 30px; color: #1a1a2e; font-family: 'Source Sans Pro', sans-serif; font-size: 1.1rem; font-weight: 600; cursor: pointer; transition: all 0.3s ease; }
+        .restart-btn:hover { transform: scale(1.05); box-shadow: 0 10px 30px rgba(233, 69, 96, 0.4); }
+        .placeholder { text-align: center; padding: 60px 20px; color: #666; }
+        .placeholder-icon { font-size: 4rem; margin-bottom: 20px; }
+        @media (max-width: 600px) { h1 { font-size: 1.8rem; } .theme-nav { grid-template-columns: 1fr; } .progress-bar { width: 100%; } }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header><h1>Quiz de Empleabilidad</h1><p class="subtitle">Itinerario Personal para la Empleabilidad I y II</p></header>
+        <div class="theme-nav" id="themeNav"></div>
+        <div class="quiz-container" id="quizContainer"><div class="placeholder"><div class="placeholder-icon">📚</div><p>Selecciona un tema para comenzar el quiz</p></div></div>
+    </div>
+    <script>
+        const quizData = {
+            1: {
+                title: "El Mercado de Trabajo y la Búsqueda de Empleo",
+                questions: [
+                    { q: "¿Qué es el mercado de trabajo?", options: ["Un lugar físico donde se venden productos", "Espacio donde convergen oferentes y demandantes para negociar empleo", "Una bolsa de valores de RRHH", "El conjunto de oficinas de empleo"], correct: 1 },
+                    { q: "¿Qué organismo elabora la EPA?", options: ["El SEPE", "El Ministerio de Trabajo", "El INE", "La Seguridad Social"], correct: 2 },
+                    { q: "¿Con qué periodicidad se elabora la EPA?", options: ["Mensual", "Trimestral", "Semestral", "Anual"], correct: 1 },
+                    { q: "¿Qué es la empleabilidad?", options: ["Cantidad de empleos disponibles", "Capacidad de obtener y mantener empleo adecuado", "El salario medio", "Contratos firmados al año"], correct: 1 },
+                    { q: "¿Qué incluye el concepto de empleabilidad?", options: ["Solo habilidades técnicas", "Solo títulos académicos", "Habilidades técnicas, soft skills y actitud de aprendizaje", "Solo experiencia laboral"], correct: 2 },
+                    { q: "¿Cuál NO es característica del mercado laboral actual?", options: ["Inestabilidad", "Tecnología", "Globalización", "Estabilidad permanente"], correct: 3 },
+                    { q: "¿Qué significa SEPE?", options: ["Sistema Estatal de Protección", "Servicio Público de Empleo Estatal", "Secretaría de Empleo", "Servicio Privado de Empleo"], correct: 1 },
+                    { q: "¿Cuántas estrategias de búsqueda de empleo existen?", options: ["2", "3", "4", "5"], correct: 2 },
+                    { q: "¿Cuál es la primera estrategia de búsqueda de empleo?", options: ["Elaboración del CV", "Preparación entrevista", "Autoconocimiento", "Análisis de puestos"], correct: 2 },
+                    { q: "¿Qué significan las siglas FSE?", options: ["Fondo Social Español", "Formación Superior", "Fondo Social Europeo", "Fundación Sistema Educativo"], correct: 2 },
+                    { q: "¿Qué es el análisis DAFO?", options: ["Un contrato laboral", "Herramienta que analiza Debilidades, Amenazas, Fortalezas y Oportunidades", "Software de búsqueda", "Certificado de formación"], correct: 1 },
+                    { q: "¿Qué son las ETT?", options: ["Empresas Transporte", "Entidades Trabajo Temporal", "Empresas de Trabajo Temporal", "Escuelas Técnicos"], correct: 2 },
+                    { q: "¿Cuál es ventaja de la función pública?", options: ["Mayores salarios", "Estabilidad laboral", "Horarios flexibles siempre", "No requiere formación"], correct: 1 },
+                    { q: "¿Qué es el autoempleo?", options: ["Trabajar en varias empresas", "Crear tu propia empresa o ser autónomo", "Contrato temporal", "Trabajar en sector público"], correct: 1 },
+                    { q: "¿Qué analizar en un puesto de trabajo?", options: ["Solo el salario", "Experiencia, estudios, competencias, funciones, actitudes", "Solo ubicación", "Solo horario"], correct: 1 },
+                    { q: "¿Quién tiene responsabilidad de política laboral?", options: ["La UE directamente", "Los gobiernos nacionales", "Las empresas privadas", "Los sindicatos"], correct: 1 },
+                    { q: "¿Qué es el networking?", options: ["Un contrato laboral", "Red de contactos profesionales", "Software de gestión", "Técnica de entrevista"], correct: 1 },
+                    { q: "¿Cuál NO es fuente de búsqueda de empleo?", options: ["Portales de empleo", "LinkedIn", "El libro de familia", "Webs de empresas"], correct: 2 },
+                    { q: "¿Qué impacto tuvo el COVID-19 en el mercado?", options: ["Ningún impacto", "Aceleró digitalización y teletrabajo", "Eliminó el desempleo", "Redujo necesidad de formación"], correct: 1 },
+                    { q: "¿Qué requisitos necesita el autoempleo exitoso?", options: ["Solo dinero", "Conocimientos técnicos, empresariales, habilidades y planificación", "Solo un local", "Solo contactos"], correct: 1 }
+                ]
+            },
+            2: {
+                title: "Técnicas de Selección de Personal",
+                questions: [
+                    { q: "¿Cuál es el objetivo de la selección de personal?", options: ["Encontrar al mejor del mercado", "Encontrar al candidato más adecuado para puesto, equipo y cultura", "Contratar al más barato", "Contratar al que tiene más títulos"], correct: 1 },
+                    { q: "¿Cuántas fases tiene el proceso de selección?", options: ["3", "4", "5", "6"], correct: 2 },
+                    { q: "¿Cuál es la primera fase de selección?", options: ["Reclutamiento", "Oferta de empleo", "Análisis de necesidades", "Entrevista"], correct: 2 },
+                    { q: "¿Qué se busca primero: fuentes internas o externas?", options: ["Externas", "Internas", "Ambas a la vez", "Solo externas"], correct: 1 },
+                    { q: "¿Por qué buscar primero en fuentes internas?", options: ["Es obligatorio", "Es más rápido, económico y mejora clima laboral", "Los externos no están cualificados", "No hay diferencia"], correct: 1 },
+                    { q: "¿Cuántos apartados tiene una oferta de empleo?", options: ["2", "3", "4", "5"], correct: 2 },
+                    { q: "¿Cuáles son los apartados de una oferta?", options: ["Empresa, perfil, condiciones, contacto", "Salario, ubicación, horario, vacaciones", "Título, descripción, requisitos", "Nombre, dirección, teléfono"], correct: 0 },
+                    { q: "¿Qué es la criba curricular?", options: ["Un tipo de entrevista", "Primer filtro para analizar CVs y descartar no aptos", "Una prueba de aptitud", "El contrato final"], correct: 1 },
+                    { q: "¿Diferencia entre requisitos imprescindibles y deseados?", options: ["No hay diferencia", "Imprescindibles son excluyentes, deseados diferencian perfiles", "Deseados más importantes", "Imprescindibles opcionales"], correct: 1 },
+                    { q: "¿Qué tipo de entrevista se usa actualmente?", options: ["Directa con guion fijo", "Por competencias con ejemplos concretos", "Solo telefónica", "Grupal siempre"], correct: 1 },
+                    { q: "¿Qué busca la entrevista por competencias?", options: ["Verificar títulos", "Ejemplos concretos de experiencias pasadas", "Conocer hobbies", "Negociar salario"], correct: 1 },
+                    { q: "¿Qué es el onboarding?", options: ["Proceso de despido", "Proceso de incorporación y adaptación del empleado", "La firma del contrato", "La entrevista final"], correct: 1 },
+                    { q: "¿Cuándo termina el proceso de selección?", options: ["Con la firma del contrato", "Con la primera entrevista", "Después del onboarding y adaptación", "Con la publicación de la oferta"], correct: 2 },
+                    { q: "¿Qué elemento del onboarding es fundamental?", options: ["El uniforme", "Asignar un mentor con experiencia", "El lugar del parking", "El horario de cafetería"], correct: 1 },
+                    { q: "¿Qué evalúa la entrevista por competencias?", options: ["Solo conocimientos técnicos", "Habilidades técnicas, soft skills, liderazgo, resolución problemas", "Solo apariencia física", "Solo experiencia previa"], correct: 1 },
+                    { q: "¿Cuál es el modelo actual de selección?", options: ["Basado solo en títulos", "Basado en competencias", "Basado solo en experiencia", "Basado en recomendaciones"], correct: 1 },
+                    { q: "¿Qué es un organigrama?", options: ["Un contrato", "Representación gráfica de la estructura de empresa", "Una técnica de entrevista", "Un software de RRHH"], correct: 1 },
+                    { q: "¿Qué incluye la Fase I - Análisis?", options: ["Publicar ofertas", "Estudiar organigrama y funciones del puesto", "Realizar entrevistas", "Firmar contratos"], correct: 1 },
+                    { q: "¿Qué consecuencia tiene mal onboarding?", options: ["Mayor productividad", "Rotación temprana del empleado", "Mejor clima laboral", "Aumento de salarios"], correct: 1 },
+                    { q: "¿Diferencia entre entrevista directa y por competencias?", options: ["No hay diferencia", "Directa tiene guion fijo, competencias pide ejemplos pasados", "Competencias es más corta", "Directa es más moderna"], correct: 1 }
+                ]
+            },
+            3: {
+                title: "Autoorientación Profesional y Creación del CV",
+                questions: [
+                    { q: "¿Qué es la autoorientación profesional?", options: ["Recibir orientación de experto", "Dirigir y gestionar tu carrera de forma autónoma", "Un curso online", "Un tipo de contrato"], correct: 1 },
+                    { q: "¿Cuál es el punto de partida de la orientación?", options: ["El CV", "La entrevista", "El autoconocimiento", "El salario deseado"], correct: 2 },
+                    { q: "¿Cuántos elementos se analizan en autoconocimiento?", options: ["2", "3", "4", "5"], correct: 2 },
+                    { q: "¿Cuáles son los 4 elementos del autoconocimiento?", options: ["Edad, género, ubicación, salario", "Formación, características personales, capacidades, intereses", "CV, carta, entrevista, contrato", "Estudios, idiomas, informática, experiencia"], correct: 1 },
+                    { q: "¿Qué significa DAFO?", options: ["Desarrollo, Actitud, Formación, Objetivos", "Debilidades, Amenazas, Fortalezas, Oportunidades", "Datos, Análisis, Funciones, Organización", "Decisión, Acción, Fuerza, Orientación"], correct: 1 },
+                    { q: "¿Diferencia entre Debilidades y Amenazas?", options: ["No hay diferencia", "Debilidades internas, Amenazas externas", "Amenazas más graves", "Debilidades externas"], correct: 1 },
+                    { q: "¿Qué son las soft skills?", options: ["Habilidades técnicas", "Habilidades blandas como comunicación y trabajo en equipo", "Conocimientos de software", "Certificaciones profesionales"], correct: 1 },
+                    { q: "¿Qué metodología se usa para metas profesionales?", options: ["DAFO", "SMART", "PDCA", "AGILE"], correct: 1 },
+                    { q: "¿Qué significa SMART en metas?", options: ["Simple, Medible, Amplia, Rápida, Temporal", "Específico, Medible, Alcanzable, Relevante, Temporal", "Seguro, Motivador, Activo, Real, Técnico", "Social, Moderno, Atractivo, Rentable, Tangible"], correct: 1 },
+                    { q: "¿Cuántas cualificaciones tiene el Catálogo Nacional?", options: ["500", "656", "756", "856"], correct: 2 },
+                    { q: "¿En cuántas familias profesionales se organizan?", options: ["20", "24", "26", "30"], correct: 2 },
+                    { q: "¿Cuál es el tipo de CV más utilizado?", options: ["Funcional", "Cronológico inverso", "Mixto", "Creativo"], correct: 1 },
+                    { q: "¿Por qué el CV cronológico inverso es el más usado?", options: ["Es más bonito", "Ofrece la visión más reciente primero", "Es obligatorio", "Es más corto"], correct: 1 },
+                    { q: "¿Cuáles son los 3 apartados mínimos del CV?", options: ["Foto, aficiones, referencias", "Datos contacto, formación, experiencia", "Idiomas, informática, carnet", "Objetivo, resumen, habilidades"], correct: 1 },
+                    { q: "¿Cuál es la regla de oro del CV?", options: ["Usar muchos colores", "NUNCA mentir", "Incluir foto siempre", "Escribir más de 3 páginas"], correct: 1 },
+                    { q: "¿Qué es un ATS?", options: ["Un contrato", "Software que filtra CVs automáticamente", "Una técnica de entrevista", "Un certificado"], correct: 1 },
+                    { q: "¿Cuántas funciones tiene el CV respecto a la entrevista?", options: ["1", "2", "3", "4"], correct: 2 },
+                    { q: "¿Cuáles son las 3 funciones del CV?", options: ["Antes, durante y después de la entrevista", "Inicio, desarrollo, cierre", "Presentación, análisis, conclusión", "Entrada, proceso, salida"], correct: 0 },
+                    { q: "¿Qué CV agrupa info por actividades/funciones?", options: ["Cronológico", "Funcional", "Mixto", "Europeo"], correct: 1 },
+                    { q: "¿Por qué adaptar el CV a cada oferta?", options: ["Para gastar más papel", "Para incluir palabras clave y pasar filtros ATS", "No es necesario", "Para que sea más largo"], correct: 1 }
+                ]
+            },
+            4: {
+                title: "Desarrollo de la Marca Personal",
+                questions: [
+                    { q: "¿Qué es la marca personal?", options: ["Solo un logotipo", "Identidad profesional única: habilidades, experiencia, valores, personalidad, logros", "Una cuenta en redes", "El nombre de tu empresa"], correct: 1 },
+                    { q: "¿Cuántos aspectos tiene la marca personal?", options: ["3", "4", "5", "6"], correct: 2 },
+                    { q: "¿Cuáles son los aspectos de la marca personal?", options: ["Foto, nombre, dirección", "Identidad, diferenciación, presencia online, red contactos, comunicación", "Solo redes sociales", "CV, carta, referencias"], correct: 1 },
+                    { q: "¿Qué es la marca personal digital?", options: ["Tu foto de perfil", "Representación online: identidad, reputación, percepción pública", "Tu email profesional", "Tu página web únicamente"], correct: 1 },
+                    { q: "¿Qué es el valor de marca?", options: ["El dinero que ganas", "Percepción y reputación basada en confianza y credibilidad", "El número de seguidores", "Tu salario deseado"], correct: 1 },
+                    { q: "¿Cuáles son los 3 momentos para crear marca personal?", options: ["Mañana, tarde, noche", "Autoconocimiento, estrategia, visibilidad", "Inicio, desarrollo, fin", "Planificación, ejecución, evaluación"], correct: 1 },
+                    { q: "¿Qué es la PUV?", options: ["Propuesta Única de Venta", "Propuesta de Valor Única - lo que te hace memorable", "Plan Único de Valoración", "Programa Universal de Visibilidad"], correct: 1 },
+                    { q: "¿Cuántos pasos tiene la estrategia de marca personal?", options: ["5", "6", "7", "8"], correct: 2 },
+                    { q: "¿Cuál es el primer paso de la estrategia?", options: ["Crear redes sociales", "Autoevaluación y establecer objetivos", "Publicar contenido", "Hacer networking"], correct: 1 },
+                    { q: "¿Qué red social es más importante para marca profesional?", options: ["Instagram", "TikTok", "LinkedIn", "Facebook"], correct: 2 },
+                    { q: "¿Qué es el networking?", options: ["Navegar por internet", "Red de contactos que amplía oportunidades", "Un tipo de cable", "Una app de mensajería"], correct: 1 },
+                    { q: "¿Qué significa consistencia en marca personal?", options: ["Publicar mucho contenido", "Mantener imagen y mensaje coherentes en todas plataformas", "Cambiar frecuentemente de estilo", "Usar siempre la misma foto"], correct: 1 },
+                    { q: "¿Qué es la diferenciación?", options: ["Ser igual a los demás", "Identificar qué te hace único frente a otros profesionales", "Tener más títulos", "Ganar más dinero"], correct: 1 },
+                    { q: "¿Qué es el engagement?", options: ["Un contrato", "Interacción y compromiso de la audiencia con tu contenido", "El número de publicaciones", "La cantidad de amigos"], correct: 1 },
+                    { q: "¿La marca personal es solo para emprendedores?", options: ["Sí, solo emprendedores", "No, es para TODOS los profesionales", "Solo para directivos", "Solo para freelancers"], correct: 1 },
+                    { q: "¿Qué incluye el valor de marca?", options: ["Solo el salario", "Reputación, diferenciación, consistencia, visibilidad, impacto", "Solo los seguidores", "Solo la experiencia"], correct: 1 },
+                    { q: "¿Cuál NO es consejo para promocionar marca?", options: ["Crear contenido de valor", "Participar en redes", "Evitar el networking", "Mantener imagen profesional"], correct: 2 },
+                    { q: "¿Qué es la mentoría en marca personal?", options: ["Recibir clases particulares", "Compartir experiencia con profesionales menos experimentados", "Un curso online", "Un tipo de red social"], correct: 1 },
+                    { q: "¿Por qué importa la presencia online?", options: ["No es importante", "Los reclutadores buscan información online", "Solo sirve para entretenimiento", "Es opcional"], correct: 1 },
+                    { q: "¿Qué papel juega la marca personal en mercado competitivo?", options: ["Ninguno", "Puede ser el elemento decisivo para que te elijan", "Solo importa el CV", "Solo importa experiencia"], correct: 1 }
+                ]
+            },
+            5: {
+                title: "Emprendimiento, Competencias e Inteligencia Emocional",
+                questions: [
+                    { q: "¿Qué es el emprendimiento?", options: ["Solo crear empresas", "Proceso de identificar y llevar a cabo ideas para crear valor", "Un tipo de contrato", "Trabajar por cuenta ajena"], correct: 1 },
+                    { q: "¿Qué son las habilidades sociales (softskills)?", options: ["Conocimientos técnicos", "Capacidad de interactuar efectivamente con otras personas", "Títulos universitarios", "Certificaciones profesionales"], correct: 1 },
+                    { q: "¿Cuántos aspectos tiene la relación emprendimiento-habilidades sociales?", options: ["2", "3", "4", "5"], correct: 1 },
+                    { q: "¿Diferencia entre problema y conflicto?", options: ["No hay diferencia", "Problema es objetivo; conflicto es subjetivo entre partes", "Conflicto más grave", "Problema es entre personas"], correct: 1 },
+                    { q: "¿Diferencia entre eficiencia y efectividad?", options: ["Son lo mismo", "Eficiencia = menos recursos; Efectividad = conseguir resultados", "Efectividad más importante", "Eficiencia más cara"], correct: 1 },
+                    { q: "¿Diferencia entre planificar y organizar?", options: ["Son sinónimos", "Planificar = QUÉ hacer; Organizar = CÓMO hacerlo", "Organizar viene antes", "No hay relación"], correct: 1 },
+                    { q: "¿Qué es el Ciclo de Deming?", options: ["Un tipo de liderazgo", "Metodología: Planificar, Hacer, Verificar, Actuar (PDCA)", "Una técnica de ventas", "Un modelo de negocio"], correct: 1 },
+                    { q: "¿Cuáles son las 4 fases del PDCA?", options: ["Pensar, Decidir, Crear, Analizar", "Planificar, Hacer, Verificar, Actuar", "Preparar, Diseñar, Construir, Aplicar", "Proponer, Desarrollar, Comprobar, Ajustar"], correct: 1 },
+                    { q: "¿Qué es la resistencia al cambio?", options: ["Una habilidad positiva", "Tendencia a oponerse a nuevas ideas por temor", "Capacidad de adaptación", "Un tipo de liderazgo"], correct: 1 },
+                    { q: "¿Qué es la zona de confort?", options: ["Un lugar de trabajo cómodo", "Estado de seguridad que impide el avance", "Una técnica de relajación", "Un beneficio laboral"], correct: 1 },
+                    { q: "¿La zona de confort es positiva?", options: ["Sí, siempre", "No, impide el avance y desarrollo", "Depende del sector", "Solo para emprendedores"], correct: 1 },
+                    { q: "¿Qué es la inteligencia emocional?", options: ["Tener muchos estudios", "Capacidad de reconocer y gestionar emociones propias y ajenas", "Ser muy inteligente", "Tener mucha experiencia"], correct: 1 },
+                    { q: "¿Cuántos componentes tiene la inteligencia emocional?", options: ["2", "3", "4", "5"], correct: 2 },
+                    { q: "¿Cuáles son los 4 componentes de IE?", options: ["Alegría, tristeza, miedo, ira", "Autoconciencia, autocontrol, empatía, resiliencia", "Liderazgo, comunicación, equipo, creatividad", "Planificación, organización, dirección, control"], correct: 1 },
+                    { q: "¿Qué es la empatía?", options: ["Simpatía hacia los demás", "Capacidad de entender emociones y perspectivas de otros", "Ser amable siempre", "Evitar conflictos"], correct: 1 },
+                    { q: "¿Qué es la resiliencia?", options: ["Resistirse a cambios", "Mantenerse fuerte ante adversidad y aprender de fracasos", "Ser flexible físicamente", "Cambiar de opinión fácilmente"], correct: 1 },
+                    { q: "¿Qué es el autocontrol emocional?", options: ["Controlar a los demás", "Controlar propias emociones ante estrés y frustración", "No mostrar emociones", "Ser frío y distante"], correct: 1 },
+                    { q: "¿Cuál NO es característica del emprendedor?", options: ["Pasión", "Miedo constante al fracaso", "Creatividad e innovación", "Liderazgo"], correct: 1 },
+                    { q: "¿Por qué son fundamentales las habilidades sociales?", options: ["No son importantes", "Permiten interactuar, construir relaciones y trabajar en equipo", "Solo sirven para vender", "Son opcionales"], correct: 1 },
+                    { q: "¿Qué es la autoconciencia emocional?", options: ["Pensar mucho en uno mismo", "Ser consciente de propias emociones, fortalezas y debilidades", "Hablar de uno mismo", "Ignorar las emociones"], correct: 1 }
+                ]
+            },
+            6: {
+                title: "Liderazgo y Trabajo en Equipo",
+                questions: [
+                    { q: "¿Qué es la comunicación?", options: ["Solo hablar", "Proceso de intercambio de información, ideas y sentimientos", "Enviar emails", "Usar el teléfono"], correct: 1 },
+                    { q: "¿Cuántos tipos de comunicación existen?", options: ["2", "3", "4", "5"], correct: 1 },
+                    { q: "¿Cuáles son los 3 tipos de comunicación?", options: ["Oral, escrita, visual", "Verbal, no verbal, paralingüística", "Formal, informal, técnica", "Interna, externa, mixta"], correct: 1 },
+                    { q: "¿Qué es la comunicación paralingüística?", options: ["Comunicación escrita", "Tono, ritmo, entonación - CÓMO se dice", "Comunicación con gestos", "Comunicación por señas"], correct: 1 },
+                    { q: "¿Cuántos componentes tiene el proceso comunicativo?", options: ["5", "6", "7", "8"], correct: 3 },
+                    { q: "¿Cuáles son los componentes del proceso comunicativo?", options: ["Emisor, receptor, mensaje, canal", "Emisor, receptor, código, canal, mensaje, contexto, feedback, ruido", "Hablante, oyente, medio, contenido", "Origen, destino, vía, datos"], correct: 1 },
+                    { q: "¿Qué es el feedback en comunicación?", options: ["El mensaje original", "Respuesta del receptor indicando comprensión", "El ruido", "El canal usado"], correct: 1 },
+                    { q: "¿Qué ocurre sin feedback?", options: ["Mejora la comunicación", "NO hay comunicación efectiva", "Es más rápida", "No pasa nada"], correct: 1 },
+                    { q: "¿Qué es la escucha activa?", options: ["Oír sin prestar atención", "Prestar atención completa mostrando interés y empatía", "Escuchar música trabajando", "Oír varias conversaciones"], correct: 1 },
+                    { q: "¿Diferencia entre grupo y equipo de trabajo?", options: ["Son lo mismo", "Grupo sin objetivo común; equipo con objetivos compartidos e interdependencia", "Grupo más grande", "Equipo es temporal"], correct: 1 },
+                    { q: "¿Qué caracteriza al equipo de trabajo?", options: ["Éxito individual", "Organización clara, objetivos compartidos, roles definidos, éxito colectivo", "Sin estructura", "Trabajo individual"], correct: 1 },
+                    { q: "¿Cuál es ventaja del trabajo en equipo?", options: ["Decisiones más rápidas siempre", "Diversidad de habilidades y mayor creatividad", "Menor comunicación necesaria", "Más autonomía individual"], correct: 1 },
+                    { q: "¿Cuál es desventaja del trabajo en equipo?", options: ["Mayor creatividad", "Conflictos interpersonales y decisiones más lentas", "Más eficiencia siempre", "Mejor comunicación"], correct: 1 },
+                    { q: "¿Qué es el liderazgo?", options: ["Dar órdenes", "Capacidad de guiar a otros hacia un objetivo común", "Tener el cargo más alto", "Ganar más dinero"], correct: 1 },
+                    { q: "¿Diferencia entre liderazgo autocrático y democrático?", options: ["No hay diferencia", "Autocrático decide sin consultar; democrático el equipo interviene", "Autocrático mejor", "Democrático más lento siempre"], correct: 1 },
+                    { q: "Según Watzlawick, ¿es posible no comunicar?", options: ["Sí, guardando silencio", "No, la comunicación es INEVITABLE", "Depende del contexto", "Solo con desconocidos"], correct: 1 },
+                    { q: "¿Cuántos consejos para liderazgo en emprendimiento?", options: ["3", "4", "5", "6"], correct: 2 },
+                    { q: "¿Cuáles son los consejos para liderazgo?", options: ["Mandar, controlar, supervisar, evaluar, despedir", "Comunicación, inspirar, colaboración, desarrollo equipo, ser modelo", "Autoritarismo, rigidez, control, orden, disciplina", "Solo dar órdenes"], correct: 1 },
+                    { q: "¿Qué enfoque de liderazgo es más efectivo?", options: ["Autocrático siempre", "Colaborativo y participativo", "Dejar hacer sin intervenir", "Muy controlador"], correct: 1 },
+                    { q: "¿Qué es el ruido en comunicación?", options: ["El sonido del mensaje", "Interferencia que distorsiona transmisión o recepción", "El volumen de voz", "El eco"], correct: 1 }
+                ]
+            },
+            7: {
+                title: "La Gestión del Tiempo",
+                questions: [
+                    { q: "¿Cuántas razones tiene la gestión del tiempo?", options: ["3", "4", "5", "6"], correct: 2 },
+                    { q: "¿Cuáles son las razones de la gestión del tiempo?", options: ["Ganar más, trabajar menos", "Eficiencia, plazos, reducción estrés, priorización, equilibrio", "Solo reducir estrés", "Solo cumplir plazos"], correct: 1 },
+                    { q: "¿Qué es la procrastinación?", options: ["Trabajar eficientemente", "Posponer tareas SIN establecer cuándo se harán", "Planificar con antelación", "Delegar tareas"], correct: 1 },
+                    { q: "¿Qué característica define la procrastinación?", options: ["Posponer con fecha", "Posponer SIN establecer cuándo", "Hacer tareas rápido", "Delegar responsabilidades"], correct: 1 },
+                    { q: "¿Qué es la matriz de Eisenhower?", options: ["Un organigrama", "Herramienta para clasificar tareas por importancia y urgencia", "Un software", "Una técnica de entrevista"], correct: 1 },
+                    { q: "¿Cuántos cuadrantes tiene la matriz de Eisenhower?", options: ["2", "3", "4", "5"], correct: 2 },
+                    { q: "¿Qué hacer con tareas importantes y urgentes?", options: ["Delegar", "HACER ya, de inmediato", "Eliminar", "Planificar para después"], correct: 1 },
+                    { q: "¿Qué hacer con tareas importantes pero NO urgentes?", options: ["Hacer inmediatamente", "PLANIFICAR para hacerlas", "Eliminar", "Delegar"], correct: 1 },
+                    { q: "¿Qué hacer con tareas urgentes pero NO importantes?", options: ["Hacer inmediatamente", "Planificar", "DELEGAR", "Eliminar"], correct: 2 },
+                    { q: "¿Qué hacer con tareas ni importantes ni urgentes?", options: ["Hacer inmediatamente", "Planificar", "Delegar", "ELIMINAR"], correct: 3 },
+                    { q: "¿Qué es la metodología Agile?", options: ["Un método de contabilidad", "Enfoque flexible centrado en adaptabilidad y entregas incrementales", "Un tipo de contrato", "Una técnica de ventas"], correct: 1 },
+                    { q: "¿Cuántas características tiene Agile?", options: ["4", "5", "6", "7"], correct: 2 },
+                    { q: "¿Qué son los sprints?", options: ["Carreras de velocidad", "Ciclos cortos donde se planifica, desarrolla, prueba y entrega", "Reuniones largas", "Descansos programados"], correct: 1 },
+                    { q: "¿Cuántos requisitos hay para implementar Agile?", options: ["3", "4", "5", "6"], correct: 2 },
+                    { q: "¿Cuál es el tamaño máximo recomendado del equipo Agile?", options: ["5 personas", "8 personas", "12 personas", "20 personas"], correct: 2 },
+                    { q: "¿Qué es Scrum?", options: ["Un deporte", "Marco de trabajo Agile con sprints de 2-4 semanas", "Un tipo de reunión", "Metodología tradicional"], correct: 1 },
+                    { q: "¿Cuántos roles tiene Scrum?", options: ["2", "3", "4", "5"], correct: 1 },
+                    { q: "¿Cuáles son los 3 roles de Scrum?", options: ["Jefe, empleado, cliente", "Product Owner, Scrum Master, Equipo desarrollo", "Director, manager, trabajador", "Líder, seguidor, observador"], correct: 1 },
+                    { q: "¿Qué es la retrospectiva del sprint?", options: ["Reunión para despedir empleados", "Reunión para reflexionar sobre qué mejorar", "Una fiesta de fin de proyecto", "Un informe escrito"], correct: 1 },
+                    { q: "¿Qué es el Daily Scrum?", options: ["Reunión semanal larga", "Reunión breve diaria de progreso", "Una reunión mensual", "Técnica de relajación"], correct: 1 }
+                ]
+            },
+            8: {
+                title: "El Emprendimiento y Formas Jurídicas",
+                questions: [
+                    { q: "¿Qué es la cultura emprendedora?", options: ["Solo crear empresas", "Valores, actitudes y prácticas que promueven el espíritu emprendedor", "Un curso de formación", "Un tipo de empresa"], correct: 1 },
+                    { q: "¿Cuántos tipos de emprendimiento existen?", options: ["3", "4", "5", "6"], correct: 2 },
+                    { q: "¿Cuáles son los 5 tipos de emprendimiento?", options: ["Grande, mediano, pequeño, micro, nano", "Por oportunidad, necesidad, social, escalable, tecnológico", "Individual, colectivo, público, privado, mixto", "Local, regional, nacional, europeo, global"], correct: 1 },
+                    { q: "¿Qué es el intraemprendimiento?", options: ["Emprender fuera de la empresa", "Innovar DENTRO de una organización establecida", "Crear una empresa nueva", "Trabajar para el gobierno"], correct: 1 },
+                    { q: "¿Por qué es crucial el intraemprendimiento?", options: ["No es importante", "Aprovecha conocimiento interno y fomenta innovación", "Solo reduce costes", "Solo aumenta ventas"], correct: 1 },
+                    { q: "¿Qué categorías de factores influyen en emprendimiento?", options: ["Legales y económicos", "Personales y económicos", "Técnicos y humanos", "Internos y externos"], correct: 1 },
+                    { q: "¿Qué es la personalidad jurídica?", options: ["La personalidad del empresario", "Reconocimiento legal como entidad INDEPENDIENTE", "Un tipo de carácter", "Una característica personal"], correct: 1 },
+                    { q: "¿Qué responsabilidad tiene un autónomo?", options: ["Limitada", "ILIMITADA", "Mixta", "Ninguna"], correct: 1 },
+                    { q: "¿Cuáles son empresas SIN personalidad jurídica?", options: ["S.L. y S.A.", "Autónomo, Comunidad Bienes, Sociedad Civil", "Cooperativas y Laborales", "Solo el autónomo"], correct: 1 },
+                    { q: "¿Por qué impuesto tributan las sin personalidad jurídica?", options: ["Impuesto Sociedades", "IRPF", "IVA solamente", "Ninguno"], correct: 1 },
+                    { q: "¿Cuál es el capital mínimo para S.L.?", options: ["3.000€", "60.000€", "1€", "No hay mínimo"], correct: 2 },
+                    { q: "¿Cuál es el capital mínimo para S.A.?", options: ["1€", "3.000€", "60.000€", "100.000€"], correct: 2 },
+                    { q: "¿Diferencia entre participaciones y acciones?", options: ["Son lo mismo", "Participaciones (S.L.) necesitan permiso; Acciones (S.A.) libres", "Acciones más caras", "Participaciones para cooperativas"], correct: 1 },
+                    { q: "¿Cuántos socios mínimo para Sociedad Laboral?", options: ["1", "2", "3", "5"], correct: 2 },
+                    { q: "¿Cuántos socios mínimo para Cooperativa?", options: ["1", "2", "3", "5"], correct: 2 },
+                    { q: "¿Por qué impuesto tributan S.L. y S.A.?", options: ["IRPF", "Impuesto de Sociedades", "IVA", "Ninguno"], correct: 1 },
+                    { q: "¿Cuál es la forma jurídica más utilizada en España?", options: ["Autónomo", "S.A.", "S.L. (Sociedad Limitada)", "Cooperativa"], correct: 2 },
+                    { q: "¿Qué es el RETA?", options: ["Un contrato", "Régimen Especial de Trabajadores Autónomos", "Un impuesto", "Un certificado"], correct: 1 },
+                    { q: "¿Cuántos pasos tiene la constitución de persona jurídica?", options: ["5", "6", "7", "8"], correct: 3 },
+                    { q: "¿Cuándo se necesita licencia de obra?", options: ["Siempre", "Cuando se realiza una reforma en el local", "Nunca", "Solo para grandes empresas"], correct: 1 }
+                ]
+            },
+            9: {
+                title: "Emprendimiento y Sostenibilidad",
+                questions: [
+                    { q: "¿Qué es la innovación social?", options: ["Crear redes sociales", "Soluciones creativas y sostenibles para desafíos sociales y ambientales", "Un tipo de marketing", "Solo ayudar a los pobres"], correct: 1 },
+                    { q: "¿Cuáles son los 3 pilares del emprendimiento sostenible?", options: ["Economía, política, sociedad", "Innovación social, justicia social, sostenibilidad", "Dinero, tiempo, recursos", "Local, nacional, global"], correct: 1 },
+                    { q: "¿Qué es la Economía del Bien Común (EBC)?", options: ["Comunismo", "Modelo basado en valores éticos, no solo crecimiento financiero", "Capitalismo extremo", "Solo ayudas del gobierno"], correct: 1 },
+                    { q: "¿Quién propuso la EBC?", options: ["Adam Smith", "Christian Felber", "Karl Marx", "Eric Ries"], correct: 1 },
+                    { q: "¿Cuántos principios tiene la EBC?", options: ["3", "4", "5", "6"], correct: 2 },
+                    { q: "¿Diferencia entre economía lineal y circular?", options: ["Son lo mismo", "Lineal: extraer-consumir-desechar; Circular: reducir-reutilizar-reciclar", "Circular más antigua", "Lineal más sostenible"], correct: 1 },
+                    { q: "¿Qué es la Agenda 2030?", options: ["Un calendario", "Programa de la ONU (2015) con 17 ODS", "Una agenda personal", "Un plan de empresa"], correct: 1 },
+                    { q: "¿Cuántos ODS tiene la Agenda 2030?", options: ["10", "15", "17", "20"], correct: 2 },
+                    { q: "¿Qué significa ODS?", options: ["Organización de Desarrollo Social", "Objetivos de Desarrollo Sostenible", "Oficina de Desarrollo Sustentable", "Orden de Desarrollo Social"], correct: 1 },
+                    { q: "¿Qué es la transformación digital?", options: ["Comprar ordenadores", "Integrar tecnologías digitales en todos los aspectos", "Crear una web", "Usar redes sociales"], correct: 1 },
+                    { q: "¿Cuántos desafíos tienen las PYMES para transformación digital?", options: ["2", "3", "4", "5"], correct: 2 },
+                    { q: "¿Cuáles son los desafíos de PYMES?", options: ["Solo falta de dinero", "Cultura innovación, soluciones, recursos, capacitación", "Solo falta de tiempo", "Solo falta de personal"], correct: 1 },
+                    { q: "¿Qué es el Canvas de triple capa?", options: ["Un lienzo de pintura", "Adaptación del Canvas para impacto social/ambiental", "Un tipo de pastel", "Una técnica de ventas"], correct: 1 },
+                    { q: "¿Cuáles son las 3 capas del Canvas triple capa?", options: ["Entrada, proceso, salida", "Propuesta Valor Social, Lógica Impacto, Modelo Negocio", "Inicio, desarrollo, fin", "Planificar, hacer, verificar"], correct: 1 },
+                    { q: "¿Qué es el modelo Lean Startup?", options: ["Una dieta", "Metodología para crear empresas rápida y eficientemente", "Un tipo de empresa", "Un contrato laboral"], correct: 1 },
+                    { q: "¿Quién desarrolló Lean Startup?", options: ["Christian Felber", "Alexander Osterwalder", "Eric Ries", "Steve Jobs"], correct: 2 },
+                    { q: "¿Qué es un MVP?", options: ["Mejor Vendedor del País", "Producto Mínimo Viable para validar hipótesis", "Marca de Valor Premium", "Modelo de Ventas Perfectas"], correct: 1 },
+                    { q: "¿Qué ciclo sigue Lean Startup?", options: ["Planificar, Hacer, Verificar, Actuar", "Construir, Medir, Aprender", "Diseñar, Producir, Vender", "Crear, Probar, Lanzar"], correct: 1 },
+                    { q: "¿Qué significa CRM?", options: ["Control de Recursos Materiales", "Customer Relationship Management", "Centro de Recursos", "Certificado Responsabilidad"], correct: 1 },
+                    { q: "¿La sostenibilidad incluye solo el aspecto ambiental?", options: ["Verdadero", "Falso - incluye ambiental, social y económico", "Solo ambiental y económico", "Solo social"], correct: 1 }
+                ]
+            },
+            10: {
+                title: "Emprendimiento e Innovación",
+                questions: [
+                    { q: "¿Qué es la innovación?", options: ["Solo inventar cosas nuevas", "Introducir novedades que generan valor", "Copiar a la competencia", "Usar tecnología antigua"], correct: 1 },
+                    { q: "¿Diferencia entre innovación incremental y disruptiva?", options: ["Son lo mismo", "Incremental: pequeñas mejoras; Disruptiva: cambios radicales", "Disruptiva más barata", "Incremental más arriesgada"], correct: 1 },
+                    { q: "¿Cuántos factores impulsan la innovación?", options: ["2", "3", "4", "5"], correct: 2 },
+                    { q: "¿Cuáles son los factores que impulsan la innovación?", options: ["Solo el dinero", "Cultura organizacional, I+D, colaboración, gestión conocimiento", "Solo la tecnología", "Solo el talento"], correct: 1 },
+                    { q: "¿Qué es el Manual de Oslo?", options: ["Un manual de instrucciones", "Guía de la OCDE para medición de la innovación", "Un libro de viajes", "Una normativa europea"], correct: 1 },
+                    { q: "¿Qué organización desarrolló el Manual de Oslo?", options: ["ONU", "UE", "OCDE", "FMI"], correct: 2 },
+                    { q: "¿Tipos fundamentales de innovación según Manual de Oslo?", options: ["Grande y pequeña", "Innovación de productos y de proceso", "Cara y barata", "Rápida y lenta"], correct: 1 },
+                    { q: "¿Qué es la innovación de producto?", options: ["Cambiar el precio", "Introducir bien o servicio nuevo o mejorado", "Cambiar el envase", "Cambiar el nombre"], correct: 1 },
+                    { q: "¿Qué es la innovación de proceso?", options: ["Cambiar empleados", "Implementar proceso de negocio nuevo o mejorado", "Cambiar de oficina", "Cambiar el horario"], correct: 1 },
+                    { q: "¿Cuántas etapas tiene el modelo de gestión de innovación?", options: ["4", "5", "6", "7"], correct: 2 },
+                    { q: "¿Cuáles son las 6 etapas de gestión de innovación?", options: ["Idea, diseño, producción, venta, evaluación, cierre", "Identificar, generar ideas, evaluar, desarrollar, implementar, seguimiento", "Inicio, planificación, ejecución, control, cierre, evaluación", "Crear, probar, lanzar, vender, medir, mejorar"], correct: 1 },
+                    { q: "¿Qué significa I+D+I?", options: ["Investigación + Diseño + Implementación", "Investigación + Desarrollo + Innovación", "Ideas + Dinero + Inversión", "Inicio + Desarrollo + Inicio"], correct: 1 },
+                    { q: "¿La inversión en I+D+I garantiza éxito inmediato?", options: ["Sí, siempre", "No, es inversión a largo plazo con riesgo", "Solo si se invierte mucho", "Depende del sector"], correct: 1 },
+                    { q: "¿Qué es un agente de innovación?", options: ["Un espía industrial", "Persona que impulsa cambio y mejora continua", "Un vendedor de tecnología", "Un consultor externo siempre"], correct: 1 },
+                    { q: "¿Cuántos roles tiene el agente de innovación?", options: ["2", "3", "4", "5"], correct: 1 },
+                    { q: "¿Cuáles son los 3 roles del agente de innovación?", options: ["Jefe, empleado, cliente", "Líder, facilitador, defensor del cambio", "Director, gerente, trabajador", "Creador, productor, vendedor"], correct: 1 },
+                    { q: "¿Cuántos estilos de liderazgo identificó García Manjón?", options: ["3", "4", "5", "6"], correct: 2 },
+                    { q: "¿Cuáles son los 5 estilos de liderazgo según García Manjón?", options: ["Autocrático, democrático, laissez-faire, situacional, transformacional", "Administrativo, participativo, transaccional, interactivo, carismático", "Directivo, coach, afiliativo, visionario, ejemplar", "Duro, blando, mixto, flexible, rígido"], correct: 1 },
+                    { q: "¿Qué caracteriza al liderazgo administrativo?", options: ["Mucho riesgo", "Reglas claras, estabilidad, mejora incremental", "Caos y desorden", "Sin estructura"], correct: 1 },
+                    { q: "¿Qué caracteriza al liderazgo carismático/transformacional?", options: ["Solo dar órdenes", "Inspira y motiva, empodera al equipo", "Control estricto", "Evitar el cambio"], correct: 1 }
+                ]
+            }
+        };
+
+        let currentTheme = null;
+        let answers = {};
+
+        function init() {
+            renderThemeNav();
+        }
+
+        function renderThemeNav() {
+            const nav = document.getElementById('themeNav');
+            nav.innerHTML = '';
+            for (let i = 1; i <= 10; i++) {
+                const btn = document.createElement('button');
+                btn.className = 'theme-btn' + (currentTheme === i ? ' active' : '');
+                btn.innerHTML = `Tema ${i}<span>${quizData[i].title}</span>`;
+                btn.onclick = () => selectTheme(i);
+                nav.appendChild(btn);
+            }
+        }
+
+        function selectTheme(theme) {
+            currentTheme = theme;
+            if (!answers[theme]) answers[theme] = {};
+            renderThemeNav();
+            renderQuiz();
+        }
+
+        function renderQuiz() {
+            const container = document.getElementById('quizContainer');
+            const data = quizData[currentTheme];
+            const themeAnswers = answers[currentTheme];
+            const answeredCount = Object.keys(themeAnswers).length;
+            const correctCount = Object.values(themeAnswers).filter(a => a.correct).length;
+            const progress = (answeredCount / 20) * 100;
+            
+            let html = `<div class="quiz-header"><h2 class="quiz-title">Tema ${currentTheme}: ${data.title}</h2><div class="progress-info"><div class="progress-text">${answeredCount}/20 preguntas · ${correctCount} correctas</div><div class="progress-bar"><div class="progress-fill" style="width: ${progress}%"></div></div></div></div>`;
+            
+            if (answeredCount === 20) {
+                const percentage = Math.round((correctCount / 20) * 100);
+                html += `<div class="score-section"><h3 class="score-title">¡Quiz completado!</h3><div class="score-value">${percentage}%</div><p class="score-details">${correctCount} de 20 respuestas correctas</p><button class="restart-btn" onclick="restartTheme()">Reiniciar este tema</button></div>`;
+            } else {
+                data.questions.forEach((q, idx) => {
+                    const answered = themeAnswers[idx];
+                    html += `<div class="question-card"><div class="question-number">Pregunta ${idx + 1}</div><div class="question-text">${q.q}</div><div class="options">`;
+                    q.options.forEach((opt, optIdx) => {
+                        let btnClass = 'option-btn';
+                        let disabled = '';
+                        if (answered !== undefined) {
+                            disabled = 'disabled';
+                            if (optIdx === q.correct) btnClass += answered.selected === optIdx ? ' correct' : ' show-correct';
+                            else if (optIdx === answered.selected && !answered.correct) btnClass += ' incorrect';
+                        }
+                        html += `<button class="${btnClass}" ${disabled} onclick="selectAnswer(${idx}, ${optIdx})">${opt}</button>`;
+                    });
+                    html += '</div>';
+                    if (answered !== undefined) {
+                        if (answered.correct) html += `<div class="feedback correct">✓ ¡Correcto!</div>`;
+                        else html += `<div class="feedback incorrect">✗ Incorrecto. La respuesta correcta es: ${q.options[q.correct]}</div>`;
+                    }
+                    html += '</div>';
+                });
+            }
+            container.innerHTML = html;
+        }
+
+        function selectAnswer(questionIdx, optionIdx) {
+            const data = quizData[currentTheme];
+            const correct = data.questions[questionIdx].correct === optionIdx;
+            answers[currentTheme][questionIdx] = { selected: optionIdx, correct: correct };
+            renderQuiz();
+        }
+
+        function restartTheme() {
+            answers[currentTheme] = {};
+            renderQuiz();
+        }
+
+        init();
+    </script>
+</body>
+</html>

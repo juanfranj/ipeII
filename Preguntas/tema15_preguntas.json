@@ -1,0 +1,366 @@
+{
+  "tema": 15,
+  "titulo": "Estructura Económico-Financiera. Contabilidad y Gestión Fiscal y Administrativa",
+  "preguntas": [
+    {
+      "id": 1,
+      "pregunta": "¿Qué ecuación fundamental resume el balance de situación de una empresa?",
+      "opciones": {
+        "A": "Activo = Pasivo + Patrimonio Neto",
+        "B": "Activo = Ingresos + Gastos",
+        "C": "Patrimonio Neto = Activo + Pasivo",
+        "D": "Pasivo = Activo - Ingresos"
+      },
+      "respuesta_correcta": "A",
+      "explicacion": "La ecuación fundamental de la contabilidad establece que Activo = Pasivo + Patrimonio Neto. Esto refleja que los bienes y derechos de la empresa (activo) se financian mediante deudas con terceros (pasivo) y fondos propios (patrimonio neto). Las demás opciones no representan ninguna ecuación contable válida."
+    },
+    {
+      "id": 2,
+      "pregunta": "¿Cuál de los siguientes elementos se clasifica como activo no corriente?",
+      "opciones": {
+        "A": "Las existencias de mercancías en el almacén",
+        "B": "El dinero depositado en la cuenta bancaria de la empresa",
+        "C": "La maquinaria utilizada en la producción",
+        "D": "Los derechos de cobro a clientes a menos de un año"
+      },
+      "respuesta_correcta": "C",
+      "explicacion": "La maquinaria es un activo no corriente porque su uso se extiende más allá de un ejercicio económico. Las existencias y los derechos de cobro a corto plazo son activos corrientes. El dinero en cuenta bancaria también es activo corriente porque está disponible de forma inmediata."
+    },
+    {
+      "id": 3,
+      "pregunta": "¿Qué tipo de activo representa una patente registrada por una empresa?",
+      "opciones": {
+        "A": "Activo corriente tangible",
+        "B": "Activo corriente intangible",
+        "C": "Activo no corriente tangible",
+        "D": "Activo no corriente intangible"
+      },
+      "respuesta_correcta": "D",
+      "explicacion": "Una patente es un activo no corriente intangible: no corriente porque su vida útil supera el ejercicio económico, e intangible porque carece de forma física. Los activos tangibles son aquellos que tienen existencia física, como maquinaria o edificios."
+    },
+    {
+      "id": 4,
+      "pregunta": "¿Cómo se clasifica una deuda con un proveedor que debe pagarse en los próximos 6 meses?",
+      "opciones": {
+        "A": "Pasivo corriente",
+        "B": "Pasivo no corriente",
+        "C": "Patrimonio neto",
+        "D": "Activo corriente"
+      },
+      "respuesta_correcta": "A",
+      "explicacion": "Una deuda con vencimiento inferior a un año se clasifica como pasivo corriente (también llamado pasivo a corto plazo). El pasivo no corriente recoge las deudas con vencimiento superior a un año. El patrimonio neto son los fondos propios, no deudas."
+    },
+    {
+      "id": 5,
+      "pregunta": "¿Cuál de los siguientes forma parte del patrimonio neto de una empresa?",
+      "opciones": {
+        "A": "Un préstamo bancario a largo plazo",
+        "B": "Las facturas pendientes de pago a proveedores",
+        "C": "Los derechos de cobro sobre clientes",
+        "D": "El capital social aportado por los socios"
+      },
+      "respuesta_correcta": "D",
+      "explicacion": "El capital social es la aportación de los socios o accionistas y forma parte del patrimonio neto, que representa los fondos propios de la empresa. Los préstamos y facturas a pagar son pasivo. Los derechos de cobro son activo."
+    },
+    {
+      "id": 6,
+      "pregunta": "Si una empresa tiene un activo total de 200.000 € y un pasivo total de 120.000 €, ¿cuál es su patrimonio neto?",
+      "opciones": {
+        "A": "320.000 €",
+        "B": "200.000 €",
+        "C": "120.000 €",
+        "D": "80.000 €"
+      },
+      "respuesta_correcta": "D",
+      "explicacion": "Aplicando la ecuación fundamental: Patrimonio Neto = Activo – Pasivo = 200.000 € – 120.000 € = 80.000 €. El patrimonio neto es la diferencia entre lo que la empresa tiene (activo) y lo que debe a terceros (pasivo)."
+    },
+    {
+      "id": 7,
+      "pregunta": "¿Qué mide el ratio de liquidez de una empresa?",
+      "opciones": {
+        "A": "La rentabilidad obtenida sobre el capital invertido",
+        "B": "La calidad de los activos no corrientes de la empresa",
+        "C": "La proporción de deuda frente a los fondos propios",
+        "D": "La capacidad de la empresa para afrontar sus deudas a corto plazo con sus activos corrientes"
+      },
+      "respuesta_correcta": "D",
+      "explicacion": "El ratio de liquidez se calcula dividiendo el activo corriente entre el pasivo corriente, y mide la capacidad de la empresa para hacer frente a sus obligaciones a corto plazo con los recursos a corto plazo disponibles. Un valor superior a 1 indica que la empresa puede cubrir sus deudas corrientes."
+    },
+    {
+      "id": 8,
+      "pregunta": "¿Cómo se calcula el ratio de tesorería?",
+      "opciones": {
+        "A": "Activo total / Pasivo total",
+        "B": "(Disponible + Realizable) / Pasivo corriente",
+        "C": "Pasivo corriente / Activo corriente",
+        "D": "Patrimonio neto / Activo total"
+      },
+      "respuesta_correcta": "B",
+      "explicacion": "El ratio de tesorería se calcula dividiendo la suma del disponible (dinero en caja y bancos) y el realizable (derechos de cobro a corto plazo) entre el pasivo corriente. Es más restrictivo que el ratio de liquidez porque excluye las existencias, que son menos líquidas."
+    },
+    {
+      "id": 9,
+      "pregunta": "Una empresa tiene un ratio de endeudamiento de 0,7. ¿Cómo se puede interpretar este resultado?",
+      "opciones": {
+        "A": "La empresa está excesivamente endeudada, ya que supera el valor máximo recomendado de 0,6",
+        "B": "La empresa se encuentra dentro del rango óptimo recomendado",
+        "C": "La empresa tiene muy poca deuda y debería endeudarse más",
+        "D": "El ratio de endeudamiento no tiene valores de referencia orientativos"
+      },
+      "respuesta_correcta": "A",
+      "explicacion": "El rango óptimo del ratio de endeudamiento (Pasivo / (Patrimonio Neto + Pasivo)) se sitúa entre 0,4 y 0,6. Un valor de 0,7 supera el límite superior recomendado, lo que indica que la empresa está excesivamente endeudada y depende demasiado de financiación ajena, lo que puede suponer un riesgo financiero."
+    },
+    {
+      "id": 10,
+      "pregunta": "¿Qué indica el ratio de calidad de la deuda de una empresa?",
+      "opciones": {
+        "A": "Si la empresa tiene más deuda a corto plazo que a largo plazo",
+        "B": "Si los activos de la empresa son de buena calidad",
+        "C": "La proporción entre el pasivo total y el activo total",
+        "D": "Si la empresa genera suficientes beneficios para pagar sus deudas"
+      },
+      "respuesta_correcta": "A",
+      "explicacion": "El ratio de calidad de la deuda se obtiene dividiendo el pasivo corriente (deuda a corto plazo) entre el pasivo total. Cuanto mayor es este ratio, peor es la calidad de la deuda, ya que significa que una mayor proporción de las deudas vence en el corto plazo, lo que puede generar tensiones de liquidez."
+    },
+    {
+      "id": 11,
+      "pregunta": "¿Cuál de los siguientes conceptos forma parte de los ingresos operativos de una empresa?",
+      "opciones": {
+        "A": "Los intereses cobrados por tener dinero depositado en el banco",
+        "B": "Los ingresos obtenidos por la venta de los productos o servicios que comercializa la empresa",
+        "C": "Las subvenciones recibidas de organismos públicos",
+        "D": "Los beneficios obtenidos por la venta de un inmueble que no era el negocio principal"
+      },
+      "respuesta_correcta": "B",
+      "explicacion": "Los ingresos operativos son los que provienen directamente de la actividad principal del negocio: la venta de los productos o servicios que la empresa comercializa. Los intereses bancarios, la venta de inmuebles ajenos al negocio y las subvenciones son ejemplos de ingresos no operativos."
+    },
+    {
+      "id": 12,
+      "pregunta": "¿Qué son los gastos financieros en la cuenta de resultados?",
+      "opciones": {
+        "A": "Los intereses y comisiones pagados por la financiación ajena obtenida",
+        "B": "Los salarios y sueldos pagados a los empleados de la empresa",
+        "C": "Los costes derivados de la publicidad y el marketing",
+        "D": "El coste de adquisición de las materias primas"
+      },
+      "respuesta_correcta": "A",
+      "explicacion": "Los gastos financieros son los costes asociados a la obtención de financiación externa, principalmente los intereses de préstamos y líneas de crédito, así como las comisiones bancarias. Los salarios son gastos operativos, la publicidad es también un gasto operativo, y el coste de materias primas forma parte del coste de ventas."
+    },
+    {
+      "id": 13,
+      "pregunta": "¿Cómo se obtiene el resultado neto o beneficio neto en la cuenta de resultados?",
+      "opciones": {
+        "A": "Ingresos operativos – Costes de ventas",
+        "B": "Ingresos no operativos + Ingresos operativos",
+        "C": "Ingresos totales – Gastos totales (incluyendo impuestos)",
+        "D": "Ingresos operativos – Gastos operativos"
+      },
+      "respuesta_correcta": "C",
+      "explicacion": "El beneficio neto es el resultado final de la cuenta de pérdidas y ganancias y se obtiene restando todos los gastos (operativos, financieros, no operativos e impuestos) de la totalidad de los ingresos. La opción A da el margen bruto, y la D da el resultado operativo (EBIT)."
+    },
+    {
+      "id": 14,
+      "pregunta": "¿Cuál de las siguientes afirmaciones sobre el ciclo económico de la empresa es correcta?",
+      "opciones": {
+        "A": "El ciclo económico solo comprende las fases de producción y venta",
+        "B": "El ciclo económico describe el proceso completo desde la adquisición de recursos hasta el cobro de las ventas",
+        "C": "El ciclo económico equivale al ejercicio fiscal anual de la empresa",
+        "D": "El ciclo económico se refiere únicamente a la evolución macroeconómica que afecta a la empresa"
+      },
+      "respuesta_correcta": "B",
+      "explicacion": "El ciclo económico de la empresa (también llamado ciclo de explotación o ciclo de maduración) describe el proceso completo que va desde que la empresa adquiere los recursos (materias primas, etc.) hasta que cobra el importe de las ventas realizadas. No se limita solo a producción y venta, ni coincide necesariamente con el año fiscal."
+    },
+    {
+      "id": 15,
+      "pregunta": "El Impuesto de Sociedades (IS) es un impuesto:",
+      "opciones": {
+        "A": "Indirecto, porque grava el consumo de bienes y servicios",
+        "B": "Indirecto, porque se repercute en el precio de venta de los productos",
+        "C": "Directo, porque grava el patrimonio de las personas físicas",
+        "D": "Directo, porque grava la renta obtenida por las sociedades mercantiles"
+      },
+      "respuesta_correcta": "D",
+      "explicacion": "El Impuesto de Sociedades (IS) es un impuesto directo que grava la renta (beneficios) obtenida por las personas jurídicas (sociedades mercantiles). Se considera directo porque recae directamente sobre la capacidad económica del sujeto pasivo, a diferencia de los impuestos indirectos que gravan el consumo."
+    },
+    {
+      "id": 16,
+      "pregunta": "¿Cuál de los siguientes es un impuesto directo?",
+      "opciones": {
+        "A": "El Impuesto sobre el Patrimonio (IP)",
+        "B": "El Impuesto sobre el Valor Añadido (IVA)",
+        "C": "Los impuestos especiales sobre el tabaco",
+        "D": "El Impuesto sobre Transmisiones Patrimoniales (ITP)"
+      },
+      "respuesta_correcta": "A",
+      "explicacion": "El Impuesto sobre el Patrimonio (IP) es un impuesto directo porque grava directamente la riqueza acumulada de las personas físicas. El IVA, el ITP y los impuestos especiales son impuestos indirectos porque recaen sobre el consumo o las transacciones, no sobre la renta o el patrimonio directamente."
+    },
+    {
+      "id": 17,
+      "pregunta": "¿Cuál de los siguientes NO es un impuesto indirecto según los contenidos estudiados?",
+      "opciones": {
+        "A": "El IVA",
+        "B": "El impuesto especial sobre el alcohol",
+        "C": "El Impuesto sobre Transmisiones Patrimoniales y Actos Jurídicos Documentados (ITP y AJD)",
+        "D": "El Impuesto sobre la Renta de las Personas Físicas (IRPF)"
+      },
+      "respuesta_correcta": "D",
+      "explicacion": "El IRPF es un impuesto directo, ya que grava directamente la renta obtenida por las personas físicas. El IVA, los impuestos especiales (tabaco, alcohol, hidrocarburos) y el ITP y AJD son todos impuestos indirectos porque gravan el consumo o la realización de determinadas operaciones."
+    },
+    {
+      "id": 18,
+      "pregunta": "¿Qué impuesto grava la renta de las personas físicas en España?",
+      "opciones": {
+        "A": "IS (Impuesto de Sociedades)",
+        "B": "IRPF (Impuesto sobre la Renta de las Personas Físicas)",
+        "C": "IP (Impuesto sobre el Patrimonio)",
+        "D": "IVA (Impuesto sobre el Valor Añadido)"
+      },
+      "respuesta_correcta": "B",
+      "explicacion": "El IRPF es el impuesto que grava la renta obtenida por las personas físicas residentes en España, incluyendo rendimientos del trabajo, actividades económicas, capital mobiliario e inmobiliario, entre otros. El IS grava las rentas de las sociedades; el IVA grava el consumo; y el IP grava la riqueza acumulada de las personas físicas."
+    },
+    {
+      "id": 19,
+      "pregunta": "Los impuestos especiales sobre el tabaco, el alcohol y los hidrocarburos se clasifican como:",
+      "opciones": {
+        "A": "Impuestos sobre el patrimonio",
+        "B": "Tributos locales directos",
+        "C": "Impuestos indirectos",
+        "D": "Impuestos directos sobre el consumo"
+      },
+      "respuesta_correcta": "C",
+      "explicacion": "Los impuestos especiales (tabaco, alcohol, hidrocarburos) son impuestos indirectos porque gravan el consumo de determinados productos específicos. Se añaden al precio de venta de estos productos, por lo que quien los soporta en última instancia es el consumidor final, sin que recaigan directamente sobre su renta o patrimonio."
+    },
+    {
+      "id": 20,
+      "pregunta": "¿Cuál de los siguientes NO es un beneficio de la gestión documental correctamente realizada en una empresa?",
+      "opciones": {
+        "A": "Mayor eficiencia y productividad en los procesos administrativos",
+        "B": "Incremento automático de los ingresos por ventas de la empresa",
+        "C": "Mejora en la toma de decisiones gracias al acceso rápido a la información",
+        "D": "Reducción de costes asociados al almacenamiento y búsqueda de documentos"
+      },
+      "respuesta_correcta": "B",
+      "explicacion": "La gestión documental no genera directamente ingresos por ventas. Sus beneficios son de carácter organizativo y operativo: mayor eficiencia y productividad, mejora en la toma de decisiones, reducción de costes, mejora del cumplimiento normativo y mayor seguridad en el manejo de la información."
+    },
+    {
+      "id": 21,
+      "pregunta": "¿Cuál de los siguientes documentos se clasifica como documento legal en la gestión documental de una empresa?",
+      "opciones": {
+        "A": "Una escritura de constitución de la sociedad",
+        "B": "Una nómina de empleado",
+        "C": "Un registro de asistencia de los trabajadores",
+        "D": "Un balance de situación trimestral"
+      },
+      "respuesta_correcta": "A",
+      "explicacion": "La escritura de constitución es un documento legal porque establece jurídicamente la existencia de la empresa. Las nóminas y los registros de asistencia son documentos de recursos humanos. El balance de situación es un documento financiero."
+    },
+    {
+      "id": 22,
+      "pregunta": "¿Cuál de los siguientes es un ejemplo de documento financiero en la clasificación de documentos empresariales?",
+      "opciones": {
+        "A": "El plan de marketing anual de la empresa",
+        "B": "El contrato de trabajo firmado con un empleado",
+        "C": "La cuenta de resultados (Pérdidas y Ganancias) del ejercicio",
+        "D": "El registro de evaluación de desempeño de un trabajador"
+      },
+      "respuesta_correcta": "C",
+      "explicacion": "La cuenta de resultados (Pérdidas y Ganancias) es un documento financiero porque refleja la situación económica de la empresa a lo largo de un período. Los contratos de trabajo y las evaluaciones de desempeño son documentos de recursos humanos. El plan de marketing es un documento de marketing."
+    },
+    {
+      "id": 23,
+      "pregunta": "¿Cuál de los siguientes documentos pertenece a la categoría de documentos de recursos humanos?",
+      "opciones": {
+        "A": "El registro de asistencia de los trabajadores",
+        "B": "El presupuesto anual de tesorería",
+        "C": "El estatuto social de la empresa",
+        "D": "Una factura emitida a un cliente"
+      },
+      "respuesta_correcta": "A",
+      "explicacion": "El registro de asistencia de los trabajadores es un documento de recursos humanos, al igual que las nóminas, los contratos laborales y las evaluaciones de desempeño. Las facturas son documentos financieros o comerciales, el estatuto social es un documento legal, y el presupuesto de tesorería es un documento financiero."
+    },
+    {
+      "id": 24,
+      "pregunta": "¿Qué tipo de activo representan las existencias de mercancías que una empresa tiene en su almacén?",
+      "opciones": {
+        "A": "Activo no corriente tangible",
+        "B": "Activo corriente",
+        "C": "Activo no corriente intangible",
+        "D": "Pasivo corriente"
+      },
+      "respuesta_correcta": "B",
+      "explicacion": "Las existencias (mercancías en el almacén) son un activo corriente porque están destinadas a convertirse en dinero o a consumirse dentro del ciclo normal de explotación de la empresa, que generalmente es inferior a un año. No son activo no corriente porque no tienen una vida útil superior al ejercicio económico."
+    },
+    {
+      "id": 25,
+      "pregunta": "Una empresa tiene activos corrientes por valor de 50.000 € y pasivos corrientes por valor de 40.000 €. ¿Cuál es su ratio de liquidez?",
+      "opciones": {
+        "A": "0,8",
+        "B": "1,25",
+        "C": "90.000",
+        "D": "10.000"
+      },
+      "respuesta_correcta": "B",
+      "explicacion": "El ratio de liquidez se calcula dividiendo el activo corriente entre el pasivo corriente: 50.000 / 40.000 = 1,25. Un valor superior a 1 indica que la empresa tiene más activos a corto plazo que deudas a corto plazo, lo que refleja una buena capacidad para atender sus obligaciones inmediatas."
+    },
+    {
+      "id": 26,
+      "pregunta": "¿Cuál de las siguientes afirmaciones sobre el balance de situación es correcta?",
+      "opciones": {
+        "A": "El balance y la cuenta de resultados son el mismo documento contable",
+        "B": "El balance recoge los ingresos y gastos del ejercicio económico",
+        "C": "El balance muestra la situación patrimonial de la empresa en un momento determinado",
+        "D": "El balance solo incluye los activos de la empresa, sin recoger las deudas"
+      },
+      "respuesta_correcta": "C",
+      "explicacion": "El balance de situación es un documento estático que muestra la situación patrimonial de la empresa en una fecha concreta, recogiendo sus activos, pasivos y patrimonio neto. La cuenta de resultados (Pérdidas y Ganancias) es el documento que recoge los ingresos y gastos del período. Son documentos diferentes con finalidades distintas."
+    },
+    {
+      "id": 27,
+      "pregunta": "¿Cuál de los siguientes es un ejemplo de gasto operativo en la cuenta de resultados?",
+      "opciones": {
+        "A": "Los dividendos distribuidos entre los socios",
+        "B": "El alquiler de las oficinas donde desarrolla su actividad la empresa",
+        "C": "Los intereses pagados por un préstamo bancario",
+        "D": "Las pérdidas por la venta de un vehículo de la empresa"
+      },
+      "respuesta_correcta": "B",
+      "explicacion": "El alquiler de las oficinas es un gasto operativo porque está directamente relacionado con el desarrollo de la actividad principal de la empresa. Los intereses de préstamos son gastos financieros, las pérdidas por venta de activos son gastos no operativos, y los dividendos son una distribución de beneficios, no un gasto de la cuenta de resultados."
+    },
+    {
+      "id": 28,
+      "pregunta": "¿Cuál de los siguientes beneficios de la gestión documental está relacionado con el cumplimiento de las normas legales y regulatorias?",
+      "opciones": {
+        "A": "Reducción de costes operativos",
+        "B": "Aumento de los ingresos por ventas",
+        "C": "Mejora del cumplimiento normativo",
+        "D": "Mayor eficiencia y productividad"
+      },
+      "respuesta_correcta": "C",
+      "explicacion": "La mejora del cumplimiento normativo es el beneficio de la gestión documental directamente vinculado con el respeto a las normas legales y regulatorias, ya que una correcta organización documental permite a la empresa disponer de la documentación necesaria para acreditar el cumplimiento de sus obligaciones legales, fiscales y laborales."
+    },
+    {
+      "id": 29,
+      "pregunta": "¿Cuál de las siguientes opciones describe correctamente la diferencia entre pasivo corriente y pasivo no corriente?",
+      "opciones": {
+        "A": "El pasivo corriente incluye las deudas con los socios y el no corriente las deudas con terceros",
+        "B": "El pasivo corriente son las deudas con vencimiento inferior a un año y el no corriente las de vencimiento superior a un año",
+        "C": "El pasivo corriente son las deudas garantizadas con avales y el no corriente las no garantizadas",
+        "D": "El pasivo corriente son las deudas con bancos y el no corriente las deudas con proveedores"
+      },
+      "respuesta_correcta": "B",
+      "explicacion": "La distinción entre pasivo corriente y no corriente se basa en el plazo de vencimiento: el pasivo corriente (a corto plazo) recoge las deudas que deben liquidarse en un plazo inferior a un año, mientras que el pasivo no corriente (a largo plazo) incluye las deudas cuyo vencimiento supera el año. El criterio no es el tipo de acreedor ni la existencia de garantías."
+    },
+    {
+      "id": 30,
+      "pregunta": "¿Cuál de las siguientes afirmaciones sobre el IVA es correcta?",
+      "opciones": {
+        "A": "El IVA es un impuesto directo que grava la renta de las empresas",
+        "B": "El IVA solo se aplica a productos de lujo y no a los de primera necesidad",
+        "C": "El IVA es un impuesto indirecto que grava el consumo final de bienes y servicios",
+        "D": "El IVA lo paga únicamente la empresa fabricante del producto"
+      },
+      "respuesta_correcta": "C",
+      "explicacion": "El IVA (Impuesto sobre el Valor Añadido) es un impuesto indirecto que grava el consumo final de bienes y servicios. Aunque se recauda en cada fase de la cadena productiva y comercial, el coste final recae sobre el consumidor. Es indirecto porque no grava directamente la renta o el patrimonio del sujeto, sino el acto de consumir. Existen distintos tipos de IVA según el producto o servicio, incluidos tipos reducidos para ciertos bienes de primera necesidad."
+    }
+  ]
+}

@@ -1,0 +1,927 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tema 7: La Gestión del Tiempo</title>
+    <style>
+        @media print {
+            body { margin: 0; }
+            .no-print { display: none; }
+            .page-break { page-break-before: always; }
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            max-width: 210mm;
+            margin: 0 auto;
+            padding: 20px;
+            background: #f5f5f5;
+        }
+        
+        .container {
+            background: white;
+            padding: 40px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+        
+        h1 {
+            color: #2c3e50;
+            border-bottom: 4px solid #3498db;
+            padding-bottom: 10px;
+            margin-top: 0;
+        }
+        
+        h2 {
+            color: #2980b9;
+            margin-top: 30px;
+            padding-left: 10px;
+            border-left: 5px solid #3498db;
+        }
+        
+        h3 {
+            color: #34495e;
+            margin-top: 20px;
+        }
+        
+        .key-concepts {
+            background: #ebf5fb;
+            border-left: 5px solid #3498db;
+            padding: 15px;
+            margin: 20px 0;
+        }
+        
+        .important {
+            background: #fff3cd;
+            border-left: 5px solid #f39c12;
+            padding: 15px;
+            margin: 20px 0;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            font-size: 14px;
+        }
+        
+        th {
+            background: #3498db;
+            color: white;
+            padding: 12px;
+            text-align: left;
+        }
+        
+        td {
+            border: 1px solid #ddd;
+            padding: 10px;
+        }
+        
+        tr:nth-child(even) {
+            background: #f9f9f9;
+        }
+        
+        .concept-box {
+            background: #ebf5fb;
+            border: 2px solid #2980b9;
+            border-radius: 8px;
+            padding: 15px;
+            margin: 15px 0;
+        }
+        
+        .concept-box h4 {
+            margin-top: 0;
+            color: #2980b9;
+        }
+        
+        ul {
+            margin: 10px 0;
+        }
+        
+        li {
+            margin: 5px 0;
+        }
+        
+        .checklist {
+            list-style: none;
+            padding-left: 0;
+        }
+        
+        .checklist li:before {
+            content: "✓ ";
+            color: #3498db;
+            font-weight: bold;
+            margin-right: 5px;
+        }
+        
+        .example-box {
+            background: #fef9e7;
+            border-left: 5px solid #f39c12;
+            padding: 15px;
+            margin: 20px 0;
+        }
+        
+        .tip-box {
+            background: #ebf5fb;
+            border: 2px dashed #2980b9;
+            border-radius: 8px;
+            padding: 15px;
+            margin: 20px 0;
+        }
+        
+        .flow-diagram {
+            text-align: center;
+            font-family: monospace;
+            background: #f8f9fa;
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 5px;
+            border: 2px solid #3498db;
+        }
+        
+        .glossary-term {
+            font-weight: bold;
+            color: #2980b9;
+        }
+        
+        .page-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        
+        .comparison-table {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin: 20px 0;
+        }
+        
+        .comparison-column {
+            padding: 15px;
+            border-radius: 8px;
+        }
+        
+        .comparison-left {
+            background: #fef5e7;
+            border: 2px solid #f39c12;
+        }
+        
+        .comparison-right {
+            background: #ebf5fb;
+            border: 2px solid #3498db;
+        }
+        
+        .warning-box {
+            background: #fadbd8;
+            border-left: 5px solid #e74c3c;
+            padding: 15px;
+            margin: 20px 0;
+        }
+        
+        .warning-box h4 {
+            color: #e74c3c;
+            margin-top: 0;
+        }
+        
+        .success-box {
+            background: #d5f4e6;
+            border-left: 5px solid #27ae60;
+            padding: 15px;
+            margin: 20px 0;
+        }
+        
+        .success-box h4 {
+            color: #27ae60;
+            margin-top: 0;
+        }
+        
+        .matrix-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin: 20px 0;
+        }
+        
+        .matrix-cell {
+            padding: 15px;
+            border-radius: 8px;
+            text-align: center;
+        }
+        
+        .matrix-urgent-important {
+            background: #e74c3c;
+            color: white;
+        }
+        
+        .matrix-important {
+            background: #3498db;
+            color: white;
+        }
+        
+        .matrix-urgent {
+            background: #f39c12;
+            color: white;
+        }
+        
+        .matrix-neither {
+            background: #95a5a6;
+            color: white;
+        }
+        
+        .sprint-flow {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin: 20px 0;
+        }
+        
+        .sprint-step {
+            background: #3498db;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 25px;
+            font-weight: bold;
+        }
+        
+        .sprint-arrow {
+            font-size: 24px;
+            color: #3498db;
+        }
+
+        .agile-box {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+        }
+
+        .agile-box h4 {
+            margin-top: 0;
+        }
+
+        .scrum-roles {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+            margin: 20px 0;
+        }
+
+        .scrum-role {
+            padding: 15px;
+            border-radius: 8px;
+            text-align: center;
+        }
+
+        .role-product-owner {
+            background: #e74c3c;
+            color: white;
+        }
+
+        .role-scrum-master {
+            background: #3498db;
+            color: white;
+        }
+
+        .role-team {
+            background: #27ae60;
+            color: white;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="page-header">
+            <h1>📋 TEMA 7: LA GESTIÓN DEL TIEMPO</h1>
+            <p><strong>Itinerario Personal para la Empleabilidad II</strong></p>
+            <p>Resumen optimizado para estudio y examen</p>
+        </div>
+
+        <!-- OBJETIVOS -->
+        <div class="key-concepts">
+            <h3>🎯 OBJETIVOS DEL TEMA</h3>
+            <ul class="checklist">
+                <li>Comprender los conceptos básicos relativos a la gestión del tiempo en el ámbito del empleo</li>
+                <li>Aplicar técnicas y estrategias para la gestión del tiempo disponible</li>
+                <li>Entender las ventajas de una gestión eficaz del tiempo</li>
+                <li>Desarrollar estrategias para la programación de actividades atendiendo a criterios de organización eficiente</li>
+                <li>Conocer los beneficios de la metodología Agile para gestionar proyectos de manera eficaz</li>
+            </ul>
+        </div>
+
+        <!-- SECCIÓN 1: GESTIÓN DEL TIEMPO -->
+        <h2>⏰ 1. GESTIÓN DEL TIEMPO</h2>
+        
+        <div class="concept-box">
+            <h4>📌 ¿Por qué es crucial la gestión del tiempo?</h4>
+            <p>La gestión del tiempo permite <strong>maximizar la productividad</strong>, priorizando tareas y minimizando el desperdicio de recursos. Es especialmente importante en entornos laborales donde los plazos son ajustados y las demandas son altas.</p>
+        </div>
+
+        <h3>5 Razones clave de la gestión del tiempo:</h3>
+        <table>
+            <thead>
+                <tr>
+                    <th>Razón</th>
+                    <th>Descripción</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>1. Eficiencia</strong></td>
+                    <td>Permite utilizar el tiempo de manera óptima, <strong>maximizando la productividad</strong> y minimizando el desperdicio de recursos</td>
+                </tr>
+                <tr>
+                    <td><strong>2. Cumplimiento de plazos</strong></td>
+                    <td>Ayuda a completar tareas y proyectos dentro de los plazos establecidos, manteniendo <strong>reputación y confianza</strong></td>
+                </tr>
+                <tr>
+                    <td><strong>3. Reducción del estrés</strong></td>
+                    <td>Reduce la sensación de estar abrumado, <strong>disminuye el estrés</strong> y aumenta la satisfacción laboral</td>
+                </tr>
+                <tr>
+                    <td><strong>4. Priorización</strong></td>
+                    <td>Permite identificar y priorizar las tareas <strong>más importantes y urgentes</strong></td>
+                </tr>
+                <tr>
+                    <td><strong>5. Equilibrio trabajo-vida</strong></td>
+                    <td>Ayuda a equilibrar responsabilidades laborales con tiempo personal, familia y <strong>autocuidado</strong></td>
+                </tr>
+            </tbody>
+        </table>
+
+        <div class="page-break"></div>
+
+        <!-- SECCIÓN 2: PROCRASTINACIÓN -->
+        <h2>😴 2. PROCRASTINACIÓN</h2>
+
+        <div class="warning-box">
+            <h4>⚠️ DEFINICIÓN CLAVE</h4>
+            <p><strong>Procrastinación:</strong> Acto de <strong>posponer o retrasar</strong> tareas o responsabilidades, generalmente optando por actividades menos importantes o más placenteras.</p>
+            <p><strong>Característica distintiva:</strong> La persona que procrastina <strong>NO establece un tiempo</strong> para el aplazamiento, no determina cuándo va a resolver la cuestión.</p>
+        </div>
+
+        <h3>❌ Desventajas de la procrastinación:</h3>
+        <ul>
+            <li><strong>Aumento del estrés</strong></li>
+            <li><strong>Disminución de la productividad</strong> y calidad del trabajo</li>
+            <li><strong>Acumulación de tareas</strong> pendientes</li>
+            <li>Provoca <strong>malestar y desmotivación</strong></li>
+            <li>Hace que los <strong>objetivos sean más difíciles</strong> de alcanzar</li>
+        </ul>
+
+        <div class="success-box">
+            <h4>✅ Cómo EVITAR la procrastinación:</h4>
+            <ul class="checklist">
+                <li>Establecer <strong>metas claras</strong></li>
+                <li><strong>Dividir las tareas</strong> en pasos más pequeños</li>
+                <li>Mantenerse <strong>organizado</strong></li>
+                <li>Establecer <strong>plazos realistas</strong></li>
+                <li><strong>Eliminar distracciones</strong></li>
+                <li>Desarrollar <strong>hábitos de trabajo consistentes</strong></li>
+            </ul>
+        </div>
+
+        <!-- SECCIÓN 3: ESTABLECER PRIORIDADES -->
+        <h2>🎯 3. ESTABLECER PRIORIDADES</h2>
+
+        <div class="concept-box">
+            <h4>📌 ¿Por qué establecer prioridades?</h4>
+            <p>Establecer prioridades es crucial para <strong>maximizar la eficiencia y la efectividad</strong> en el uso del tiempo y los recursos disponibles. Permite enfocar la atención y los esfuerzos en las tareas <strong>más importantes y urgentes</strong>.</p>
+        </div>
+
+        <h3>📊 LA MATRIZ DE PRIORIDADES (Matriz de Eisenhower)</h3>
+        
+        <div class="important">
+            <p><strong>Definición:</strong> Herramienta de gestión del tiempo que ayuda a <strong>clasificar las tareas</strong> según su <strong>importancia y urgencia</strong>.</p>
+        </div>
+
+        <h4>Los 4 cuadrantes:</h4>
+        <div class="matrix-grid">
+            <div class="matrix-cell matrix-urgent-important">
+                <strong>CUADRANTE 1</strong><br>
+                <strong>IMPORTANTES Y URGENTES</strong><br><br>
+                ⚡ Tareas CRÍTICAS<br>
+                Requieren atención INMEDIATA<br>
+                <strong>NO se pueden posponer</strong><br>
+                Son PRIORITARIAS
+            </div>
+            <div class="matrix-cell matrix-important">
+                <strong>CUADRANTE 2</strong><br>
+                <strong>IMPORTANTES, NO URGENTES</strong><br><br>
+                📅 Fundamentales para objetivos a LARGO PLAZO<br>
+                Requieren PLANIFICACIÓN<br>
+                <strong>Evitar que se vuelvan urgentes</strong>
+            </div>
+            <div class="matrix-cell matrix-urgent">
+                <strong>CUADRANTE 3</strong><br>
+                <strong>NO IMPORTANTES, URGENTES</strong><br><br>
+                👥 Requieren atención inmediata<br>
+                NO contribuyen significativamente<br>
+                <strong>Pueden ser DELEGADAS</strong><br>
+                o eliminadas
+            </div>
+            <div class="matrix-cell matrix-neither">
+                <strong>CUADRANTE 4</strong><br>
+                <strong>NO IMPORTANTES, NO URGENTES</strong><br><br>
+                ⏸️ MENOR prioridad<br>
+                <strong>Pueden ser POSPUESTAS</strong><br>
+                o ELIMINADAS<br>
+                Consumen tiempo innecesario
+            </div>
+        </div>
+
+        <div class="tip-box">
+            <h4>💡 Cómo usar la matriz:</h4>
+            <ol>
+                <li><strong>Elaborar una lista</strong> con las tareas/acciones para alcanzar los objetivos</li>
+                <li><strong>Valorar cada tarea</strong> con las preguntas: "¿Para qué?" y "¿Cuándo?"</li>
+                <li><strong>Establecer el nivel</strong> de importancia y urgencia</li>
+                <li><strong>Tomar decisiones</strong> sobre qué tareas pueden o no posponerse</li>
+            </ol>
+        </div>
+
+        <div class="page-break"></div>
+
+        <!-- SECCIÓN 4: METODOLOGÍA AGILE -->
+        <h2>🚀 4. LA METODOLOGÍA AGILE</h2>
+
+        <div class="agile-box">
+            <h4>📌 ¿Qué es la metodología Agile?</h4>
+            <p>Enfoque para el desarrollo de proyectos que se centra en la <strong>adaptabilidad</strong>, la <strong>colaboración</strong> y la <strong>entrega de resultados poco a poco</strong>.</p>
+            <p>Surgió como <strong>alternativa</strong> a los enfoques tradicionales como el modelo en cascada (lineal y secuencial).</p>
+        </div>
+
+        <div class="comparison-table">
+            <div class="comparison-column comparison-left">
+                <h4>❌ Modelo en CASCADA</h4>
+                <ul>
+                    <li>Enfoque <strong>lineal y secuencial</strong></li>
+                    <li>Cada fase debe completarse antes de pasar a la siguiente</li>
+                    <li><strong>NO se puede volver atrás</strong> fácilmente</li>
+                    <li>Rigidez que dificulta la adaptación a cambios</li>
+                </ul>
+            </div>
+            <div class="comparison-column comparison-right">
+                <h4>✅ Metodología AGILE</h4>
+                <ul>
+                    <li>Enfoque <strong>flexible y adaptable</strong></li>
+                    <li>Proyectos divididos en <strong>pequeñas unidades</strong></li>
+                    <li>Entregadas en <strong>periodos cortos</strong> (pocas semanas)</li>
+                    <li>Se adapta a cambios en los requisitos</li>
+                </ul>
+            </div>
+        </div>
+
+        <h3>📋 6 Características principales de Agile:</h3>
+        <table>
+            <thead>
+                <tr>
+                    <th>Característica</th>
+                    <th>Descripción</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>1. Adaptabilidad</strong></td>
+                    <td>Prioriza la capacidad de <strong>respuesta a los cambios</strong> en los requisitos durante todo el proceso</td>
+                </tr>
+                <tr>
+                    <td><strong>2. Colaboración</strong></td>
+                    <td>Fomenta la <strong>colaboración continua</strong> entre miembros del equipo, promoviendo comunicación abierta y retroalimentación constante</td>
+                </tr>
+                <tr>
+                    <td><strong>3. Entrega incremental</strong></td>
+                    <td>Divide el proyecto en partes más pequeñas (<strong>iteraciones o sprints</strong>) para entregar valor de manera incremental</td>
+                </tr>
+                <tr>
+                    <td><strong>4. Enfoque centrado en el cliente</strong></td>
+                    <td>Énfasis en comprender y satisfacer las <strong>necesidades del cliente</strong>, involucrándolo activamente</td>
+                </tr>
+                <tr>
+                    <td><strong>5. Flexibilidad</strong></td>
+                    <td>Permite <strong>ajustes continuos</strong> en función de la retroalimentación y cambios en el entorno</td>
+                </tr>
+                <tr>
+                    <td><strong>6. Enfoque iterativo</strong></td>
+                    <td>Utiliza <strong>ciclos de desarrollo cortos y repetitivos</strong> para mejora continua y rápida adaptación</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <div class="important">
+            <h4>💡 DATO IMPORTANTE</h4>
+            <p>La metodología Agile comenzó a desarrollarse en el ámbito del <strong>software</strong>, pero actualmente se usa en diferentes áreas: <strong>marketing, recursos humanos, desarrollo de productos y gestión de proyectos</strong>.</p>
+        </div>
+
+        <div class="page-break"></div>
+
+        <!-- SECCIÓN 5: EQUIPOS Y SPRINTS -->
+        <h2>👥 5. EL EQUIPO Y LOS SPRINTS EN AGILE</h2>
+
+        <div class="concept-box">
+            <h4>📌 Equipos en Agile</h4>
+            <p>Uso de <strong>equipos multidisciplinares</strong> con alto grado de <strong>motivación y autonomía</strong>, pero que <strong>colaboran estrechamente</strong> durante todo el proceso.</p>
+        </div>
+
+        <h3>✅ 2 Ventajas fundamentales:</h3>
+        <div class="success-box">
+            <ol>
+                <li><strong>Correcciones rápidas:</strong> Al fragmentar el trabajo en partes más pequeñas, los contratiempos afectan solo a una parte del conjunto</li>
+                <li><strong>Fluidez y dinamismo:</strong> La colaboración entre equipos agiliza el proceso. Las contribuciones de todos enriquecen el resultado final</li>
+            </ol>
+        </div>
+
+        <h3>🔄 ¿Qué son los SPRINTS?</h3>
+        <div class="important">
+            <p><strong>Sprints:</strong> Ciclos de carácter <strong>corto y reiterado</strong> en los que se <strong>planifican, desarrollan, prueban y entregan</strong> pequeños incrementos de funcionalidad de manera regular.</p>
+        </div>
+
+        <h4>Secuencia básica de un Sprint:</h4>
+        <div class="sprint-flow">
+            <div class="sprint-step">1. Planificación del sprint</div>
+            <span class="sprint-arrow">→</span>
+            <div class="sprint-step">2. Desarrollo</div>
+            <span class="sprint-arrow">→</span>
+            <div class="sprint-step">3. Revisión</div>
+            <span class="sprint-arrow">→</span>
+            <div class="sprint-step">4. Retrospectiva</div>
+            <span class="sprint-arrow">→</span>
+            <div class="sprint-step">5. Entrega</div>
+        </div>
+
+        <div class="tip-box">
+            <h4>📚 Marcos de trabajo Agile más populares:</h4>
+            <ul>
+                <li><strong>Scrum</strong> - Marco estructurado con roles definidos</li>
+                <li><strong>Kanban</strong> - Visualización del flujo de trabajo</li>
+                <li><strong>XP (Extreme Programming)</strong> - Enfocado en prácticas de desarrollo</li>
+            </ul>
+        </div>
+
+        <div class="key-concepts">
+            <h4>💡 Manifiesto Ágil - Principios guía:</h4>
+            <ul class="checklist">
+                <li><strong>Satisfacción del cliente</strong></li>
+                <li><strong>Entrega continua</strong></li>
+                <li><strong>Colaboración</strong> entre individuos y equipos</li>
+                <li>Capacidad de <strong>responder de manera flexible</strong> a los cambios</li>
+            </ul>
+        </div>
+
+        <div class="page-break"></div>
+
+        <!-- SECCIÓN 6: REQUISITOS PARA IMPLEMENTAR AGILE -->
+        <h2>📝 6. REQUISITOS PARA IMPLEMENTAR AGILE</h2>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Requisito</th>
+                    <th>Descripción</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>1. Liderazgo y cambio cultural</strong></td>
+                    <td>Saber <strong>comunicarse efectivamente</strong> y <strong>motivar</strong> a los equipos para superar la resistencia al cambio. Lograr su compromiso con el nuevo modelo</td>
+                </tr>
+                <tr>
+                    <td><strong>2. Fragmentación y temporalización</strong></td>
+                    <td>División de proyectos en <strong>hitos o tareas</strong> con 3 estados posibles: <strong>pendiente, en proceso o completada</strong>. Tiempo de ejecución <strong>corto</strong> (pocas horas a pocos días). Se abordan <strong>de una en una</strong></td>
+                </tr>
+                <tr>
+                    <td><strong>3. Reuniones diarias</strong></td>
+                    <td>Encuentros <strong>breves al comienzo del día</strong>. Los miembros informan sobre el <strong>estado de sus tareas</strong>. Fortalecen el vínculo del equipo</td>
+                </tr>
+                <tr>
+                    <td><strong>4. Herramientas</strong></td>
+                    <td>Requiere herramientas <strong>visuales y específicas</strong> de gestión de proyectos (ej: Jira, Trello, Wrike, Asana)</td>
+                </tr>
+                <tr>
+                    <td><strong>5. El equipo</strong></td>
+                    <td>Fundamental <strong>motivar al equipo</strong> celebrando pequeños hitos. Se recomienda que los equipos <strong>NO superen las 12 personas</strong></td>
+                </tr>
+            </tbody>
+        </table>
+
+        <div class="warning-box">
+            <h4>⚠️ Recuerda:</h4>
+            <p>Solo se necesita: un <strong>proyecto</strong>, alguien capaz de <strong>implementarlo</strong> y, sobre todo, el <strong>compromiso</strong> con los principios de <strong>iteración, revisión, adaptación y mejora continua</strong>.</p>
+        </div>
+
+        <div class="page-break"></div>
+
+        <!-- SECCIÓN 7: MARCO SCRUM -->
+        <h2>🏃 7. EL MARCO SCRUM EN AGILE</h2>
+
+        <div class="concept-box">
+            <h4>📌 ¿Qué es Scrum?</h4>
+            <p>Marco de trabajo dentro de la metodología Agile utilizado principalmente para <strong>gestionar proyectos complejos</strong> de desarrollo de software (aunque puede aplicarse a otros proyectos).</p>
+            <p>Se basa en principios <strong>empíricos</strong> que permiten a los equipos <strong>adaptarse de manera flexible</strong> a los cambios y entregar valor de manera <strong>iterativa e incremental</strong>.</p>
+        </div>
+
+        <h3>⏱️ Características de los Sprints en Scrum:</h3>
+        <ul>
+            <li><strong>Duración:</strong> Generalmente de <strong>2 a 4 semanas</strong></li>
+            <li><strong>Backlog del sprint:</strong> Conjunto de elementos de trabajo prioritarios a completar</li>
+            <li><strong>Product backlog:</strong> Lista priorizada de TODAS las funcionalidades, mejoras o tareas pendientes</li>
+        </ul>
+
+        <h3>👥 3 Roles principales en Scrum:</h3>
+        <div class="scrum-roles">
+            <div class="scrum-role role-product-owner">
+                <strong>📋 PRODUCT OWNER</strong><br><br>
+                Responsable de <strong>tomar decisiones</strong> sobre el producto
+            </div>
+            <div class="scrum-role role-scrum-master">
+                <strong>🎯 SCRUM MASTER</strong><br><br>
+                <strong>Facilita</strong> el proceso y <strong>elimina obstáculos</strong>
+            </div>
+            <div class="scrum-role role-team">
+                <strong>👥 EQUIPO DE DESARROLLO</strong><br><br>
+                Colabora estrechamente para <strong>entregar incrementos</strong> de funcionalidad
+            </div>
+        </div>
+
+        <h3>📅 Reuniones y eventos en Scrum:</h3>
+        <table>
+            <thead>
+                <tr>
+                    <th>Evento</th>
+                    <th>Descripción</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>Daily Scrum / Stand-up</strong></td>
+                    <td>Reunión <strong>breve DIARIA</strong> donde cada miembro comparte: progreso realizado, próximos pasos, impedimentos</td>
+                </tr>
+                <tr>
+                    <td><strong>Revisión del sprint</strong></td>
+                    <td>Al finalizar el sprint, el equipo <strong>demuestra las funcionalidades completadas</strong> al Product Owner y stakeholders. Se recibe <strong>retroalimentación</strong></td>
+                </tr>
+                <tr>
+                    <td><strong>Retrospectiva del sprint</strong></td>
+                    <td>El equipo reflexiona sobre: <strong>¿Qué salió bien? ¿Qué se puede mejorar? ¿Cómo adaptar el proceso?</strong></td>
+                </tr>
+            </tbody>
+        </table>
+
+        <div class="flow-diagram">
+            <h4>🔄 Ciclo Scrum</h4>
+            <pre>
+    Planificación y preparación
+              ↓
+    Planificación del sprint
+              ↓
+         Sprint (2-4 semanas)
+              ↓
+      Reuniones diarias
+              ↓
+    Revisión del sprint
+              ↓
+   Retrospectiva del sprint
+              ↓
+        (Se repite)
+            </pre>
+        </div>
+
+        <div class="important">
+            <h4>💡 Clave del éxito en Scrum:</h4>
+            <p>La <strong>comunicación y la colaboración</strong> entre los 3 roles (Product Owner, Scrum Master y Equipo de desarrollo) son <strong>fundamentales</strong> para el éxito de la implementación.</p>
+        </div>
+
+        <div class="page-break"></div>
+
+        <!-- RESUMEN VISUAL -->
+        <h2>📊 ESQUEMA RESUMEN DEL TEMA</h2>
+
+        <div class="flow-diagram">
+            <pre>
+LA GESTIÓN DEL TIEMPO - METODOLOGÍA AGILE
+                    │
+    ┌───────────────┼───────────────┐
+    │               │               │
+    ▼               ▼               ▼
+GESTIÓN DEL     PRIORIDADES      AGILE
+  TIEMPO            │               │
+    │               │               │
+    ├─ Eficiencia   │           ┌───┴───────────────┐
+    ├─ Plazos       │           │                   │
+    ├─ Estrés ↓     ▼       Características    Implementación
+    ├─ Priorización MATRIZ        │               │
+    └─ Equilibrio  EISENHOWER     ├─ Adaptabilidad├─ Liderazgo
+                       │          ├─ Colaboración ├─ Fragmentación
+                  ┌────┴────┐     ├─ Incremental  ├─ Reuniones diarias
+                  │         │     ├─ Cliente      ├─ Herramientas
+           URGENTE│    NO   │     ├─ Flexibilidad └─ Equipo (&lt;12)
+                  │ URGENTE │     └─ Iterativo
+    ┌─────────────┼─────────┤            │
+    │  IMPORTANTE │         │            ▼
+    │    ↓        │    ↓    │        SPRINTS
+    │  HACER YA   │PLANIFICAR│     ┌────┴────┐
+    ├─────────────┼─────────┤     │         │
+    │NO IMPORTANTE│         │   SCRUM    KANBAN
+    │    ↓        │    ↓    │     │
+    │  DELEGAR    │ ELIMINAR│     ├─ Product Owner
+    └─────────────┴─────────┘     ├─ Scrum Master
+                                  └─ Equipo desarrollo
+    
+    PROCRASTINACIÓN = ❌ ENEMIGO
+    • Posponer sin fecha
+    • Aumenta estrés
+    • ↓ Productividad
+    • Solución: Metas claras + Dividir tareas + Organización
+            </pre>
+        </div>
+
+        <div class="page-break"></div>
+
+        <!-- AUTOEVALUACIÓN -->
+        <h2>📝 AUTOEVALUACIÓN</h2>
+        
+        <div class="example-box">
+            <h3>❓ Preguntas de repaso:</h3>
+            <ol>
+                <li>¿Cuáles son las 5 razones de la importancia de la gestión del tiempo?</li>
+                <li>¿Qué es la procrastinación y cómo evitarla?</li>
+                <li>¿Qué es la matriz de Eisenhower y cuáles son sus 4 cuadrantes?</li>
+                <li>¿Qué es la metodología Agile?</li>
+                <li>¿Cuáles son las 6 características principales de Agile?</li>
+                <li>¿Qué son los sprints?</li>
+                <li>¿Cuáles son los 5 requisitos para implementar Agile?</li>
+                <li>¿Qué es Scrum?</li>
+                <li>¿Cuáles son los 3 roles principales en Scrum?</li>
+                <li>¿Qué es la retrospectiva del sprint?</li>
+            </ol>
+        </div>
+
+        <h3>👉 Respuestas:</h3>
+        <ol>
+            <li>Eficiencia, Cumplimiento de plazos, Reducción del estrés, Priorización, Equilibrio trabajo-vida personal</li>
+            <li>Acto de posponer tareas sin establecer cuándo se resolverán. Evitar con: metas claras, dividir tareas, organización, plazos realistas, eliminar distracciones, hábitos consistentes</li>
+            <li>Herramienta para clasificar tareas según importancia y urgencia. 4 cuadrantes: Importantes/Urgentes (hacer ya), Importantes/No urgentes (planificar), No importantes/Urgentes (delegar), No importantes/No urgentes (eliminar)</li>
+            <li>Enfoque para desarrollo de proyectos centrado en adaptabilidad, colaboración y entrega de resultados poco a poco</li>
+            <li>Adaptabilidad, Colaboración, Entrega incremental, Enfoque centrado en el cliente, Flexibilidad, Enfoque iterativo</li>
+            <li>Ciclos cortos y reiterados donde se planifican, desarrollan, prueban y entregan pequeños incrementos de funcionalidad</li>
+            <li>Liderazgo y cambio cultural, Fragmentación y temporalización, Reuniones diarias, Herramientas específicas, Equipo motivado (&lt;12 personas)</li>
+            <li>Marco de trabajo Agile para gestionar proyectos complejos de forma iterativa e incremental con sprints de 2-4 semanas</li>
+            <li>Product Owner (decisiones sobre el producto), Scrum Master (facilita y elimina obstáculos), Equipo de desarrollo (entrega incrementos)</li>
+            <li>Reunión donde el equipo reflexiona sobre qué salió bien, qué mejorar y cómo adaptar el proceso para el próximo sprint</li>
+        </ol>
+
+        <div class="page-break"></div>
+
+        <!-- GLOSARIO -->
+        <h2>📚 GLOSARIO MÍNIMO</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th>Término</th>
+                    <th>Definición rápida</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td class="glossary-term">Gestión del tiempo</td>
+                    <td>Habilidad para utilizar el tiempo de forma óptima, maximizando productividad y minimizando desperdicio de recursos</td>
+                </tr>
+                <tr>
+                    <td class="glossary-term">Procrastinación</td>
+                    <td>Posponer tareas SIN establecer cuándo se resolverán, optando por actividades menos importantes</td>
+                </tr>
+                <tr>
+                    <td class="glossary-term">Matriz de Eisenhower</td>
+                    <td>Herramienta que clasifica tareas según su importancia y urgencia en 4 cuadrantes</td>
+                </tr>
+                <tr>
+                    <td class="glossary-term">Metodología Agile</td>
+                    <td>Enfoque flexible para desarrollo de proyectos centrado en adaptabilidad, colaboración y entregas incrementales</td>
+                </tr>
+                <tr>
+                    <td class="glossary-term">Modelo en cascada</td>
+                    <td>Enfoque tradicional lineal y secuencial donde cada fase debe completarse antes de pasar a la siguiente</td>
+                </tr>
+                <tr>
+                    <td class="glossary-term">Sprint</td>
+                    <td>Ciclo corto y reiterado donde se planifica, desarrolla, prueba y entrega un incremento de funcionalidad</td>
+                </tr>
+                <tr>
+                    <td class="glossary-term">Stakeholders</td>
+                    <td>Partes interesadas o guías del proyecto</td>
+                </tr>
+                <tr>
+                    <td class="glossary-term">Manifiesto Ágil</td>
+                    <td>Documento con principios y valores que guían la metodología Agile</td>
+                </tr>
+                <tr>
+                    <td class="glossary-term">Scrum</td>
+                    <td>Marco de trabajo Agile estructurado para gestionar proyectos complejos con sprints de 2-4 semanas</td>
+                </tr>
+                <tr>
+                    <td class="glossary-term">Product Owner</td>
+                    <td>Rol en Scrum responsable de tomar decisiones sobre el producto</td>
+                </tr>
+                <tr>
+                    <td class="glossary-term">Scrum Master</td>
+                    <td>Rol en Scrum que facilita el proceso y elimina obstáculos</td>
+                </tr>
+                <tr>
+                    <td class="glossary-term">Daily Scrum / Stand-up</td>
+                    <td>Reunión breve diaria donde el equipo comparte progreso, próximos pasos e impedimentos</td>
+                </tr>
+                <tr>
+                    <td class="glossary-term">Backlog</td>
+                    <td>Lista priorizada de funcionalidades, mejoras o tareas pendientes del proyecto</td>
+                </tr>
+                <tr>
+                    <td class="glossary-term">Retrospectiva</td>
+                    <td>Reunión al final del sprint para reflexionar sobre mejoras en el proceso</td>
+                </tr>
+                <tr>
+                    <td class="glossary-term">Kanban</td>
+                    <td>Marco de trabajo Agile basado en visualización del flujo de trabajo</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <!-- TIPS PARA EXAMEN -->
+        <h2>🎓 TIPS PARA EL EXAMEN</h2>
+        
+        <div class="tip-box">
+            <h3>Si te preguntan por:</h3>
+            <ul>
+                <li><strong>Gestión del tiempo:</strong> 5 razones = Eficiencia + Plazos + Estrés↓ + Priorización + Equilibrio</li>
+                <li><strong>Procrastinación:</strong> Posponer SIN FECHA. Enemigo de la gestión del tiempo</li>
+                <li><strong>Matriz de Eisenhower:</strong> 4 cuadrantes según IMPORTANCIA y URGENCIA</li>
+                <li><strong>Agile:</strong> Adaptabilidad + Colaboración + Entregas incrementales + Cliente</li>
+                <li><strong>Sprints:</strong> Ciclos CORTOS y REPETITIVOS con entrega de valor</li>
+                <li><strong>Requisitos Agile:</strong> Liderazgo + Fragmentación + Reuniones diarias + Herramientas + Equipo</li>
+                <li><strong>Scrum:</strong> Marco Agile + Sprints 2-4 semanas + 3 roles</li>
+                <li><strong>3 roles Scrum:</strong> Product Owner + Scrum Master + Equipo desarrollo</li>
+            </ul>
+            
+            <h3>Errores típicos a evitar:</h3>
+            <ul>
+                <li>❌ Confundir Agile con Scrum → ✅ Agile = metodología general | Scrum = marco de trabajo dentro de Agile</li>
+                <li>❌ Olvidar que procrastinación = sin fecha → ✅ La clave es NO establecer cuándo se hará</li>
+                <li>❌ Confundir los 4 cuadrantes → ✅ Urgente+Importante = HACER YA | Solo Importante = PLANIFICAR</li>
+                <li>❌ Mezclar los 3 roles de Scrum → ✅ Product Owner = decisiones | Scrum Master = facilita | Equipo = ejecuta</li>
+                <li>❌ Olvidar límite del equipo → ✅ Máximo 12 personas recomendado</li>
+            </ul>
+        </div>
+
+        <div class="warning-box">
+            <h4>⚠️ MUY IMPORTANTE RECORDAR</h4>
+            <ul>
+                <li>Procrastinación = posponer <strong>SIN establecer cuándo</strong></li>
+                <li>Matriz de Eisenhower = <strong>IMPORTANCIA + URGENCIA</strong></li>
+                <li>Agile = <strong>Flexible, Adaptable, Incremental</strong></li>
+                <li>Sprint = ciclo <strong>CORTO</strong> (pocas semanas)</li>
+                <li>Reuniones diarias = <strong>IMPRESCINDIBLES</strong> en Agile</li>
+                <li>Equipo Agile = máximo <strong>12 PERSONAS</strong></li>
+                <li>Scrum tiene <strong>3 ROLES</strong>: Product Owner, Scrum Master, Equipo desarrollo</li>
+                <li>Retrospectiva = reflexionar sobre <strong>MEJORAS</strong></li>
+            </ul>
+        </div>
+
+        <div class="success-box">
+            <h4>✅ ESQUEMA MENTAL RÁPIDO</h4>
+            <pre>
+GESTIÓN DEL TIEMPO Y METODOLOGÍA AGILE
+    │
+    ├─ GESTIÓN DEL TIEMPO
+    │   ├─ 5 Razones: Eficiencia, Plazos, Estrés↓, Priorización, Equilibrio
+    │   └─ Enemigo: PROCRASTINACIÓN (posponer SIN fecha)
+    │
+    ├─ ESTABLECER PRIORIDADES
+    │   └─ Matriz de Eisenhower (4 cuadrantes)
+    │       ├─ Importante+Urgente → HACER YA
+    │       ├─ Importante → PLANIFICAR
+    │       ├─ Urgente → DELEGAR
+    │       └─ Ninguno → ELIMINAR
+    │
+    └─ METODOLOGÍA AGILE
+        ├─ 6 Características: Adaptabilidad, Colaboración, Incremental,
+        │                     Cliente, Flexibilidad, Iterativo
+        ├─ SPRINTS = ciclos cortos (planificar→desarrollar→revisar→entregar)
+        ├─ 5 Requisitos: Liderazgo, Fragmentación, Reuniones diarias,
+        │                Herramientas, Equipo motivado (&lt;12)
+        └─ SCRUM
+            ├─ Sprints de 2-4 semanas
+            ├─ 3 Roles: Product Owner + Scrum Master + Equipo desarrollo
+            └─ Eventos: Daily Scrum, Revisión, Retrospectiva
+            </pre>
+        </div>
+
+        <div style="text-align: center; margin-top: 40px; padding: 20px; background: #ecf0f1; border-radius: 8px;">
+            <h3>✨ ¡Mucha suerte en tu examen! ✨</h3>
+            <p><strong>Recuerda:</strong> La gestión del tiempo, establecer prioridades y usar metodologías ágiles son claves para el éxito profesional</p>
+            <p style="color: #3498db; font-weight: bold;">💡 "Sin buena gestión del tiempo no hay productividad, y sin Agile no hay adaptación al cambio"</p>
+        </div>
+    </div>
+</body>
+</html>

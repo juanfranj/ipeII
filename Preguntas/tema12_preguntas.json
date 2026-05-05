@@ -1,0 +1,366 @@
+{
+  "tema": 12,
+  "titulo": "El Plan de Empresa",
+  "preguntas": [
+    {
+      "id": 1,
+      "pregunta": "¿Cuál de las siguientes afirmaciones describe mejor la finalidad principal del plan de empresa?",
+      "opciones": {
+        "A": "Registrar legalmente la sociedad ante el Registro Mercantil",
+        "B": "Planificar, evaluar la viabilidad y estructurar la idea de negocio del emprendedor",
+        "C": "Establecer los contratos laborales de los trabajadores",
+        "D": "Solicitar subvenciones a la administración pública"
+      },
+      "respuesta_correcta": "B",
+      "explicacion": "El plan de empresa es un documento que permite al emprendedor planificar todas las acciones necesarias, evaluar la viabilidad del proyecto y estructurar su idea de negocio. No es un trámite de registro legal (A), ni un documento de contratación laboral (C), ni exclusivamente una solicitud de ayudas (D), aunque pueda usarse como base para solicitarlas."
+    },
+    {
+      "id": 2,
+      "pregunta": "¿Cuál de los siguientes elementos NO forma parte de las partes mínimas de un plan de empresa?",
+      "opciones": {
+        "A": "Plan de marketing",
+        "B": "Aspectos jurídicos",
+        "C": "Historial académico del emprendedor",
+        "D": "Plan de financiación"
+      },
+      "respuesta_correcta": "C",
+      "explicacion": "Las partes mínimas de un plan de empresa incluyen la presentación, misión/visión/valores, análisis del entorno y mercado, plan de producción, plan de marketing, plan de recursos humanos, aspectos jurídicos y plan de financiación. El historial académico del emprendedor no es una sección estándar del plan de empresa."
+    },
+    {
+      "id": 3,
+      "pregunta": "La declaración que expresa el propósito fundamental de una empresa, respondiendo a la pregunta '¿para qué existe la empresa?', se denomina:",
+      "opciones": {
+        "A": "Visión",
+        "B": "Valores",
+        "C": "Misión",
+        "D": "Objetivo estratégico"
+      },
+      "respuesta_correcta": "C",
+      "explicacion": "La misión es la razón de ser de la empresa, responde a '¿para qué existe?' y define su actividad principal y a quién va dirigida. La visión (A) describe a dónde quiere llegar la empresa en el futuro. Los valores (B) son los principios éticos que guían su comportamiento. El objetivo estratégico (D) es una meta concreta a alcanzar."
+    },
+    {
+      "id": 4,
+      "pregunta": "La proyección a largo plazo de lo que la empresa quiere llegar a ser en el futuro se conoce como:",
+      "opciones": {
+        "A": "Misión",
+        "B": "Visión",
+        "C": "Estrategia",
+        "D": "Táctica"
+      },
+      "respuesta_correcta": "B",
+      "explicacion": "La visión es la imagen futura que la empresa desea alcanzar a largo plazo, respondiendo a '¿qué queremos ser?'. La misión (A) define el propósito actual. La estrategia (C) es el plan para alcanzar los objetivos. La táctica (D) son las acciones concretas a corto plazo."
+    },
+    {
+      "id": 5,
+      "pregunta": "Los principios éticos y creencias que guían el comportamiento y la cultura de una empresa son sus:",
+      "opciones": {
+        "A": "Objetivos",
+        "B": "Estrategias",
+        "C": "Valores",
+        "D": "Misiones"
+      },
+      "respuesta_correcta": "C",
+      "explicacion": "Los valores son los principios éticos, creencias y normas de conducta que orientan cómo actúa la empresa y su equipo humano. No son metas (objetivos, A), planes de acción (estrategias, B) ni el propósito de existencia (misión, D)."
+    },
+    {
+      "id": 6,
+      "pregunta": "¿Qué factor del análisis PESTEL hace referencia a la estabilidad del gobierno, las políticas fiscales y la regulación del comercio exterior?",
+      "opciones": {
+        "A": "Económico",
+        "B": "Legal",
+        "C": "Político",
+        "D": "Social"
+      },
+      "respuesta_correcta": "C",
+      "explicacion": "El factor Político del análisis PESTEL recoge aspectos como la estabilidad gubernamental, las políticas fiscales, los aranceles y la regulación del comercio. El factor Económico (A) analiza el PIB, el desempleo o la inflación. El Legal (B) se refiere a la legislación vigente. El Social (D) analiza tendencias culturales y demográficas."
+    },
+    {
+      "id": 7,
+      "pregunta": "El análisis de factores como el desempleo, la inflación y el tipo de interés pertenece al factor ________ del análisis PESTEL.",
+      "opciones": {
+        "A": "Político",
+        "B": "Social",
+        "C": "Tecnológico",
+        "D": "Económico"
+      },
+      "respuesta_correcta": "D",
+      "explicacion": "El factor Económico del análisis PESTEL comprende variables macroeconómicas como el desempleo, la inflación, el tipo de interés, el PIB o el poder adquisitivo de los consumidores. El Político (A) se refiere a la estabilidad gubernamental. El Social (B) a tendencias culturales. El Tecnológico (C) a la innovación y avances técnicos."
+    },
+    {
+      "id": 8,
+      "pregunta": "Las tendencias culturales, el envejecimiento de la población o los cambios en los estilos de vida son ejemplos del factor ________ del análisis PESTEL.",
+      "opciones": {
+        "A": "Ecológico",
+        "B": "Social",
+        "C": "Legal",
+        "D": "Económico"
+      },
+      "respuesta_correcta": "B",
+      "explicacion": "El factor Social del análisis PESTEL incluye aspectos demográficos y culturales como el envejecimiento de la población, las modas, los estilos de vida o los cambios en los valores sociales. El Ecológico (A) se refiere al medioambiente. El Legal (C) a la legislación. El Económico (D) a variables financieras y macroeconómicas."
+    },
+    {
+      "id": 9,
+      "pregunta": "¿Cuál de los siguientes aspectos corresponde al factor Ecológico del análisis PESTEL?",
+      "opciones": {
+        "A": "La legislación sobre protección de datos",
+        "B": "Los avances en inteligencia artificial",
+        "C": "Las normativas medioambientales y el cambio climático",
+        "D": "La estabilidad del gobierno"
+      },
+      "respuesta_correcta": "C",
+      "explicacion": "El factor Ecológico del PESTEL analiza el impacto medioambiental, las normativas de sostenibilidad, el cambio climático y la gestión de residuos. La legislación sobre protección de datos (A) es factor Legal. Los avances en IA (B) son factor Tecnológico. La estabilidad del gobierno (D) es factor Político."
+    },
+    {
+      "id": 10,
+      "pregunta": "El análisis DAFO identifica cuatro elementos: Debilidades, Amenazas, Fortalezas y Oportunidades. ¿Cuáles de estos elementos son internos a la empresa?",
+      "opciones": {
+        "A": "Amenazas y Oportunidades",
+        "B": "Debilidades y Amenazas",
+        "C": "Fortalezas y Oportunidades",
+        "D": "Debilidades y Fortalezas"
+      },
+      "respuesta_correcta": "D",
+      "explicacion": "En el análisis DAFO, las Debilidades y las Fortalezas son factores internos de la empresa (lo que la empresa hace bien o mal). Las Amenazas y las Oportunidades (A, B, C parcialmente) son factores externos del entorno que pueden afectar a la empresa."
+    },
+    {
+      "id": 11,
+      "pregunta": "Una empresa detecta que existe una creciente demanda de productos ecológicos en el mercado. En el análisis DAFO, esto representa una:",
+      "opciones": {
+        "A": "Fortaleza",
+        "B": "Debilidad",
+        "C": "Oportunidad",
+        "D": "Amenaza"
+      },
+      "respuesta_correcta": "C",
+      "explicacion": "Una tendencia favorable del entorno externo que la empresa puede aprovechar en su beneficio es una Oportunidad en el análisis DAFO. Las Fortalezas (A) son capacidades internas positivas. Las Debilidades (B) son limitaciones internas. Las Amenazas (D) son factores externos negativos para la empresa."
+    },
+    {
+      "id": 12,
+      "pregunta": "La entrada de un nuevo competidor con precios muy bajos en el sector donde opera nuestra empresa representa, en el análisis DAFO, una:",
+      "opciones": {
+        "A": "Oportunidad",
+        "B": "Fortaleza",
+        "C": "Debilidad",
+        "D": "Amenaza"
+      },
+      "respuesta_correcta": "D",
+      "explicacion": "Una Amenaza es un factor externo negativo que puede perjudicar a la empresa. La entrada de un competidor con precios bajos puede reducir nuestra cuota de mercado. No es una Oportunidad (A, factor externo positivo), ni una Fortaleza (B, factor interno positivo), ni una Debilidad (C, factor interno negativo)."
+    },
+    {
+      "id": 13,
+      "pregunta": "¿Cuál de los siguientes elementos pertenece al microentorno de una empresa?",
+      "opciones": {
+        "A": "La tasa de inflación del país",
+        "B": "Las normativas medioambientales de la UE",
+        "C": "Los competidores directos del sector",
+        "D": "El nivel de desempleo nacional"
+      },
+      "respuesta_correcta": "C",
+      "explicacion": "El microentorno incluye los agentes cercanos a la empresa que influyen directamente en su actividad: clientes, proveedores, competidores e intermediarios. La tasa de inflación (A), las normativas medioambientales (B) y el desempleo (D) son factores del macroentorno."
+    },
+    {
+      "id": 14,
+      "pregunta": "¿Cuál de los siguientes NO es un elemento del microentorno empresarial?",
+      "opciones": {
+        "A": "Clientes",
+        "B": "Proveedores",
+        "C": "Competidores",
+        "D": "Factores tecnológicos"
+      },
+      "respuesta_correcta": "D",
+      "explicacion": "Los factores tecnológicos forman parte del macroentorno, concretamente del análisis PESTEL (factor T). El microentorno está compuesto por agentes con los que la empresa interactúa directamente: clientes (A), proveedores (B) y competidores (C)."
+    },
+    {
+      "id": 15,
+      "pregunta": "La cantidad de bienes y servicios que los consumidores están dispuestos a adquirir a un determinado precio se denomina:",
+      "opciones": {
+        "A": "Oferta",
+        "B": "Demanda",
+        "C": "Mercado",
+        "D": "Producción"
+      },
+      "respuesta_correcta": "B",
+      "explicacion": "La demanda es la cantidad de bienes o servicios que los consumidores desean y pueden adquirir a un precio dado. La oferta (A) es la cantidad que los productores ponen a la venta. El mercado (C) es el espacio donde se encuentran oferta y demanda. La producción (D) es el proceso de fabricar bienes o servicios."
+    },
+    {
+      "id": 16,
+      "pregunta": "Un mercado en el que opera solo una empresa que no tiene competidores se denomina:",
+      "opciones": {
+        "A": "Oligopolio",
+        "B": "Monopolio",
+        "C": "Mercado perfecto",
+        "D": "Mercado saturado"
+      },
+      "respuesta_correcta": "B",
+      "explicacion": "Un monopolio es un tipo de mercado en el que existe un único vendedor o productor para un bien o servicio, sin competencia directa. El oligopolio (A) implica pocos competidores. El mercado de competencia perfecta (C) tiene muchos competidores similares. El mercado saturado (D) es aquel en el que ya hay demasiada oferta para la demanda existente."
+    },
+    {
+      "id": 17,
+      "pregunta": "¿Qué tipo de mercado es aquel en el que nuestra empresa opera únicamente dentro del territorio de una región o comunidad autónoma?",
+      "opciones": {
+        "A": "Local",
+        "B": "Nacional",
+        "C": "Regional",
+        "D": "Internacional"
+      },
+      "respuesta_correcta": "C",
+      "explicacion": "El mercado regional abarca el ámbito de una región o comunidad autónoma. El mercado local (A) se limita a una ciudad o área pequeña. El nacional (B) abarca todo el país. El internacional (D) opera en varios países simultáneamente."
+    },
+    {
+      "id": 18,
+      "pregunta": "Una empresa que divide su mercado objetivo según el sexo, la edad y el nivel de ingresos de sus clientes está realizando una segmentación:",
+      "opciones": {
+        "A": "Geográfica",
+        "B": "Conductual",
+        "C": "Psicográfica",
+        "D": "Demográfica"
+      },
+      "respuesta_correcta": "D",
+      "explicacion": "La segmentación demográfica clasifica a los consumidores según variables como la edad, el sexo, el nivel de ingresos, el nivel educativo o el estado civil. La geográfica (A) usa la ubicación. La conductual (B) analiza el comportamiento de compra. La psicográfica (C) considera el estilo de vida y los valores."
+    },
+    {
+      "id": 19,
+      "pregunta": "Segmentar el mercado según el estilo de vida, la personalidad o los valores de los consumidores corresponde a una segmentación:",
+      "opciones": {
+        "A": "Demográfica",
+        "B": "Geográfica",
+        "C": "Psicográfica",
+        "D": "Conductual"
+      },
+      "respuesta_correcta": "C",
+      "explicacion": "La segmentación psicográfica clasifica a los consumidores por factores psicológicos como el estilo de vida, la personalidad, los valores o las actitudes. La demográfica (A) usa edad, sexo e ingresos. La geográfica (B) usa la ubicación. La conductual (D) analiza los hábitos de compra y el uso del producto."
+    },
+    {
+      "id": 20,
+      "pregunta": "Dividir el mercado en grupos según la frecuencia de compra, la lealtad a la marca o los beneficios buscados en el producto es una segmentación:",
+      "opciones": {
+        "A": "Geográfica",
+        "B": "Demográfica",
+        "C": "Psicográfica",
+        "D": "Conductual"
+      },
+      "respuesta_correcta": "D",
+      "explicacion": "La segmentación conductual agrupa a los consumidores según su comportamiento respecto al producto: frecuencia de compra, lealtad a la marca, ocasión de uso o beneficios buscados. La geográfica (A) usa la ubicación. La demográfica (B) usa características objetivas como la edad. La psicográfica (C) se basa en personalidad y valores."
+    },
+    {
+      "id": 21,
+      "pregunta": "Una empresa de helados que divide su mercado según si los clientes viven en zonas costeras, de montaña o de interior está realizando una segmentación:",
+      "opciones": {
+        "A": "Demográfica",
+        "B": "Conductual",
+        "C": "Geográfica",
+        "D": "Psicográfica"
+      },
+      "respuesta_correcta": "C",
+      "explicacion": "La segmentación geográfica divide el mercado en función de la ubicación física de los consumidores: país, región, ciudad, barrio o tipo de zona (costera, montaña, interior, clima, etc.). No usa variables de edad o sexo (demográfica, A), de comportamiento (conductual, B) ni de personalidad (psicográfica, D)."
+    },
+    {
+      "id": 22,
+      "pregunta": "¿Qué tipo de producción se caracteriza por fabricar grandes cantidades de un mismo producto de forma estandarizada?",
+      "opciones": {
+        "A": "Bajo pedido",
+        "B": "En masa",
+        "C": "Por lotes",
+        "D": "Continua"
+      },
+      "respuesta_correcta": "B",
+      "explicacion": "La producción en masa consiste en fabricar grandes volúmenes de un mismo producto de manera estandarizada, lo que permite reducir costes unitarios. La producción bajo pedido (A) es personalizada. Por lotes (C) produce series limitadas que se alternan. La producción continua (D) funciona sin parar las 24 horas, como en refinerías o centrales eléctricas."
+    },
+    {
+      "id": 23,
+      "pregunta": "Una fábrica que produce grupos reducidos de un producto durante un tiempo determinado y luego cambia a fabricar otro producto distinto utiliza un sistema de producción:",
+      "opciones": {
+        "A": "En masa",
+        "B": "Continua",
+        "C": "Bajo pedido",
+        "D": "Por lotes"
+      },
+      "respuesta_correcta": "D",
+      "explicacion": "La producción por lotes consiste en fabricar una cantidad determinada de un producto (un lote) y posteriormente pasar a producir otro diferente. Permite mayor variedad que la producción en masa (A), pero no es tan personalizada como la producción bajo pedido (C). La producción continua (B) no se detiene y produce siempre lo mismo."
+    },
+    {
+      "id": 24,
+      "pregunta": "Una refinería de petróleo que funciona las 24 horas del día, los 365 días del año, sin detener nunca el proceso, utiliza un sistema de producción:",
+      "opciones": {
+        "A": "Por lotes",
+        "B": "Bajo pedido",
+        "C": "En masa",
+        "D": "Continua"
+      },
+      "respuesta_correcta": "D",
+      "explicacion": "La producción continua es aquella que no se puede interrumpir porque detenerla implicaría costes muy elevados o riesgos técnicos, como ocurre en refinerías, acerías o centrales eléctricas. La producción por lotes (A) alterna productos. La bajo pedido (B) es personalizada. La producción en masa (C) es estandarizada pero puede detenerse."
+    },
+    {
+      "id": 25,
+      "pregunta": "¿Cuál de las siguientes afirmaciones sobre el Producto Mínimo Viable (PMV) es correcta?",
+      "opciones": {
+        "A": "Es la versión final y completa del producto lista para su comercialización masiva",
+        "B": "Es una versión reducida del producto que permite validar hipótesis de negocio con el menor coste posible",
+        "C": "Es un prototipo exclusivamente visual, sin ninguna funcionalidad real",
+        "D": "Es el producto que se lanza al mercado cuando la empresa ya tiene una gran base de clientes"
+      },
+      "respuesta_correcta": "B",
+      "explicacion": "El Producto Mínimo Viable (PMV o MVP en inglés) es una versión simplificada del producto o servicio con las funcionalidades básicas que permiten probar las hipótesis de negocio con el mínimo esfuerzo e inversión, obteniendo retroalimentación real de los clientes. No es el producto final (A), no es solo visual (C) y no depende de tener muchos clientes previos (D)."
+    },
+    {
+      "id": 26,
+      "pregunta": "¿En qué parte del plan de empresa se incluye la descripción de la forma jurídica elegida por el emprendedor, como sociedad limitada o autónomo?",
+      "opciones": {
+        "A": "Plan de marketing",
+        "B": "Plan de recursos humanos",
+        "C": "Aspectos jurídicos",
+        "D": "Plan de producción"
+      },
+      "respuesta_correcta": "C",
+      "explicacion": "La sección de Aspectos Jurídicos del plan de empresa recoge la forma legal elegida para constituir el negocio (autónomo, SL, SA, cooperativa, etc.), los trámites de constitución y las obligaciones legales. El plan de marketing (A) define estrategias comerciales. Los RRHH (B) incluyen la organización del personal. El plan de producción (D) describe el proceso productivo."
+    },
+    {
+      "id": 27,
+      "pregunta": "¿Qué sección del plan de empresa recoge cómo se va a obtener el dinero necesario para poner en marcha el negocio, diferenciando entre recursos propios y ajenos?",
+      "opciones": {
+        "A": "Plan de producción",
+        "B": "Plan de financiación",
+        "C": "Plan de marketing",
+        "D": "Presentación del proyecto"
+      },
+      "respuesta_correcta": "B",
+      "explicacion": "El plan de financiación describe las fuentes de dinero que utilizará la empresa para iniciar y mantener su actividad: aportaciones de los socios (recursos propios), préstamos bancarios, subvenciones o inversores (recursos ajenos). No tiene relación con el proceso productivo (A), las estrategias comerciales (C) ni con la descripción general del proyecto (D)."
+    },
+    {
+      "id": 28,
+      "pregunta": "La letra 'T' del análisis PESTEL hace referencia a factores como la digitalización, la innovación y el acceso a internet. ¿A qué factor corresponde?",
+      "opciones": {
+        "A": "Territorial",
+        "B": "Tributario",
+        "C": "Tecnológico",
+        "D": "Transaccional"
+      },
+      "respuesta_correcta": "C",
+      "explicacion": "En el análisis PESTEL, la 'T' corresponde al factor Tecnológico, que analiza el impacto de la tecnología en el sector: digitalización, automatización, innovación, acceso a internet, nuevos materiales, etc. Las otras opciones (Territorial, Tributario, Transaccional) no forman parte del acrónimo PESTEL."
+    },
+    {
+      "id": 29,
+      "pregunta": "¿Cuál de las siguientes es una característica propia de la presentación del proyecto dentro del plan de empresa?",
+      "opciones": {
+        "A": "Describir en detalle el proceso de fabricación del producto",
+        "B": "Presentar de forma resumida la idea de negocio, los promotores y los objetivos generales",
+        "C": "Analizar la competencia y el posicionamiento de la empresa en el mercado",
+        "D": "Establecer el organigrama y las funciones de cada puesto de trabajo"
+      },
+      "respuesta_correcta": "B",
+      "explicacion": "La presentación del proyecto es la sección introductoria del plan de empresa donde se resume la idea de negocio, se presentan los emprendedores o promotores, se describe brevemente el producto o servicio y se enuncian los objetivos generales. El proceso de fabricación (A) va en el plan de producción. El análisis de la competencia (C) va en el análisis del entorno. El organigrama (D) va en el plan de recursos humanos."
+    },
+    {
+      "id": 30,
+      "pregunta": "¿Cuál de las siguientes afirmaciones sobre el plan de lanzamiento del producto es correcta?",
+      "opciones": {
+        "A": "Se elabora antes de haber definido el producto y su precio",
+        "B": "Recoge las estrategias y acciones para dar a conocer el producto una vez que ha sido desarrollado y producido",
+        "C": "Solo incluye acciones de publicidad en medios tradicionales como televisión y radio",
+        "D": "Es equivalente al plan de producción porque ambos describen cómo se fabrica el producto"
+      },
+      "respuesta_correcta": "B",
+      "explicacion": "El plan de lanzamiento del producto es el conjunto de estrategias y acciones diseñadas para introducir el producto en el mercado y darlo a conocer a los clientes potenciales, una vez que ya ha sido desarrollado y producido. No se elabora antes de definir el producto (A), no se limita a medios tradicionales (C) y es diferente al plan de producción, que describe el proceso de fabricación (D)."
+    }
+  ]
+}

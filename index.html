@@ -1,0 +1,937 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>IPE II · Centro de Estudio</title>
+  <meta name="description" content="Prepara tu examen de Itinerario Personal para la Empleabilidad II. Más de 640 preguntas tipo test organizadas por temas y parciales.">
+  <meta property="og:title" content="IPE II · Centro de Estudio">
+  <meta property="og:description" content="640+ preguntas · 15 temas · Modo repaso y simulador de examen">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400;1,600&family=Barlow:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+  <style>
+    /* =============================================
+       ROOT & RESET
+    ============================================= */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg:         #060a0e;
+      --surface:    #0d1219;
+      --surface-2:  #111820;
+      --gold:       #c9a84c;
+      --gold-lt:    #ddb95e;
+      --gold-dim:   rgba(201,168,76,.08);
+      --gold-glow:  rgba(201,168,76,.18);
+      --text:       #ddd8cf;
+      --text2:      #7d7468;
+      --border:     rgba(201,168,76,.14);
+      --border-hov: rgba(201,168,76,.45);
+      --ease:       cubic-bezier(.4,0,.2,1);
+      --ease-spring: cubic-bezier(.34,1.56,.64,1);
+      --font-d:     'Cormorant Garamond', Georgia, serif;
+      --font-b:     'Barlow', sans-serif;
+    }
+
+    html { font-size: 16px; scroll-behavior: smooth; }
+
+    body {
+      font-family: var(--font-b);
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      overflow-x: hidden;
+      cursor: none;
+    }
+
+    a { text-decoration: none; color: inherit; }
+    img, svg { display: block; }
+
+    /* =============================================
+       CUSTOM CURSOR
+    ============================================= */
+    #cursor {
+      position: fixed;
+      width: 10px; height: 10px;
+      background: var(--gold);
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 9999;
+      transform: translate(-50%, -50%);
+      transition: transform .1s var(--ease), opacity .2s var(--ease), width .2s var(--ease), height .2s var(--ease);
+      mix-blend-mode: normal;
+    }
+
+    #cursor-ring {
+      position: fixed;
+      width: 36px; height: 36px;
+      border: 1px solid rgba(201,168,76,.5);
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 9998;
+      transform: translate(-50%, -50%);
+      transition: transform .18s var(--ease), width .25s var(--ease), height .25s var(--ease), border-color .2s var(--ease);
+    }
+
+    body:has(.quiz-card:hover) #cursor { width: 16px; height: 16px; background: var(--gold-lt); }
+    body:has(.quiz-card:hover) #cursor-ring { width: 52px; height: 52px; border-color: var(--gold); }
+
+    /* =============================================
+       BACKGROUND LAYERS
+    ============================================= */
+    /* Grain noise */
+    .layer-grain {
+      position: fixed; inset: 0; z-index: 1;
+      pointer-events: none;
+      opacity: .045;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+      background-size: 200px 200px;
+    }
+
+    /* Dot grid */
+    .layer-grid {
+      position: fixed; inset: 0; z-index: 0;
+      pointer-events: none;
+      background-image: radial-gradient(circle, rgba(201,168,76,.055) 1px, transparent 1px);
+      background-size: 36px 36px;
+      mask-image: radial-gradient(ellipse 90% 90% at 50% 40%, black 0%, transparent 100%);
+    }
+
+    /* Mouse glow */
+    #glow {
+      position: fixed;
+      width: 600px; height: 600px;
+      background: radial-gradient(circle, rgba(201,168,76,.055) 0%, transparent 70%);
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 0;
+      transform: translate(-50%, -50%);
+      transition: transform .6s var(--ease);
+    }
+
+    /* =============================================
+       LAYOUT
+    ============================================= */
+    .wrapper {
+      position: relative;
+      z-index: 2;
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 0 40px;
+    }
+
+    @media (max-width: 640px) { .wrapper { padding: 0 20px; } }
+
+    /* =============================================
+       HEADER
+    ============================================= */
+    header {
+      padding: 36px 0 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      opacity: 0;
+      animation: fadeUp .6s var(--ease) .1s both;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .logo-mark {
+      width: 40px; height: 40px;
+      border: 1px solid var(--border);
+      background: var(--gold-dim);
+      border-radius: 6px;
+      display: flex; align-items: center; justify-content: center;
+      font-family: var(--font-d);
+      font-size: 1.1rem; font-weight: 700;
+      color: var(--gold);
+      letter-spacing: .5px;
+      flex-shrink: 0;
+    }
+
+    .logo-name {
+      font-family: var(--font-b);
+      font-size: .72rem;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 2.5px;
+      color: var(--text2);
+      line-height: 1.4;
+    }
+
+    .header-pill {
+      font-size: .65rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      color: var(--gold);
+      background: var(--gold-dim);
+      border: 1px solid var(--border);
+      padding: 7px 16px;
+      border-radius: 100px;
+    }
+
+    /* =============================================
+       HERO
+    ============================================= */
+    .hero {
+      padding: 88px 0 56px;
+      max-width: 740px;
+    }
+
+    .hero-eyebrow {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      font-family: var(--font-b);
+      font-size: .7rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 3px;
+      color: var(--gold);
+      margin-bottom: 28px;
+      opacity: 0;
+      animation: fadeUp .6s var(--ease) .2s both;
+    }
+
+    .hero-eyebrow::before {
+      content: '';
+      display: block;
+      width: 28px; height: 1px;
+      background: var(--gold);
+      flex-shrink: 0;
+    }
+
+    .hero-title {
+      font-family: var(--font-d);
+      font-size: clamp(3.6rem, 7.5vw, 7rem);
+      font-weight: 300;
+      line-height: .95;
+      letter-spacing: -.02em;
+      color: var(--text);
+      margin-bottom: 36px;
+      opacity: 0;
+      animation: fadeUp .7s var(--ease) .3s both;
+    }
+
+    .hero-title strong { font-weight: 700; }
+    .hero-title em { font-style: italic; color: var(--gold); }
+
+    .hero-rule {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      margin-bottom: 28px;
+      opacity: 0;
+      animation: fadeUp .6s var(--ease) .4s both;
+    }
+
+    .hero-rule-line {
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(to right, var(--gold), rgba(201,168,76,.08));
+    }
+
+    .hero-rule-diamond {
+      width: 6px; height: 6px;
+      background: var(--gold);
+      transform: rotate(45deg);
+      flex-shrink: 0;
+    }
+
+    .hero-desc {
+      font-size: 1.05rem;
+      font-weight: 300;
+      color: var(--text2);
+      line-height: 1.75;
+      max-width: 480px;
+      margin-bottom: 44px;
+      opacity: 0;
+      animation: fadeUp .6s var(--ease) .45s both;
+    }
+
+    .hero-stats {
+      display: flex;
+      gap: 0;
+      opacity: 0;
+      animation: fadeUp .6s var(--ease) .55s both;
+    }
+
+    .stat {
+      padding: 0 36px 0 0;
+      border-right: 1px solid var(--border);
+      margin-right: 36px;
+    }
+
+    .stat:last-child {
+      border-right: none;
+      margin-right: 0;
+    }
+
+    .stat-value {
+      font-family: var(--font-d);
+      font-size: 2.8rem;
+      font-weight: 700;
+      color: var(--gold);
+      line-height: 1;
+      margin-bottom: 5px;
+    }
+
+    .stat-label {
+      font-size: .67rem;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      color: var(--text2);
+    }
+
+    /* =============================================
+       SECTION LABEL
+    ============================================= */
+    .section-head {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      padding: 12px 0 48px;
+      opacity: 0;
+      animation: fadeUp .6s var(--ease) .65s both;
+    }
+
+    .section-head-label {
+      font-size: .65rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 3px;
+      color: var(--text2);
+      white-space: nowrap;
+    }
+
+    .section-head-line {
+      flex: 1; height: 1px;
+      background: var(--border);
+    }
+
+    /* =============================================
+       CARDS GRID
+    ============================================= */
+    .cards-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+      padding-bottom: 88px;
+    }
+
+    @media (max-width: 780px) { .cards-grid { grid-template-columns: 1fr; } }
+
+    /* =============================================
+       QUIZ CARD
+    ============================================= */
+    .quiz-card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 44px 40px 36px;
+      overflow: hidden;
+      transition: border-color .35s var(--ease), box-shadow .35s var(--ease), transform .35s var(--ease);
+      opacity: 0;
+    }
+
+    .quiz-card:nth-child(1) { animation: cardIn .7s var(--ease) .7s both; }
+    .quiz-card:nth-child(2) { animation: cardIn .7s var(--ease) .85s both; }
+
+    .quiz-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse 60% 50% at 50% 0%, rgba(201,168,76,.06) 0%, transparent 100%);
+      opacity: 0;
+      transition: opacity .35s var(--ease);
+      pointer-events: none;
+    }
+
+    /* Left accent bar */
+    .quiz-card::after {
+      content: '';
+      position: absolute;
+      left: 0; top: 20%; bottom: 20%;
+      width: 2px;
+      background: linear-gradient(to bottom, transparent, var(--gold), transparent);
+      opacity: 0;
+      transition: opacity .3s var(--ease), top .3s var(--ease), bottom .3s var(--ease);
+    }
+
+    .quiz-card:hover {
+      border-color: var(--border-hov);
+      box-shadow:
+        0 0 0 1px rgba(201,168,76,.15),
+        0 24px 60px rgba(0,0,0,.45),
+        0 0 80px rgba(201,168,76,.06) inset;
+      transform: translateY(-5px);
+    }
+
+    .quiz-card:hover::before { opacity: 1; }
+    .quiz-card:hover::after { opacity: 1; top: 10%; bottom: 10%; }
+
+    /* Watermark */
+    .card-watermark {
+      position: absolute;
+      right: 24px; top: -8px;
+      font-family: var(--font-d);
+      font-size: 9rem;
+      font-weight: 700;
+      line-height: 1;
+      color: rgba(201,168,76,.04);
+      pointer-events: none;
+      user-select: none;
+      transition: color .4s var(--ease), transform .4s var(--ease);
+    }
+
+    .quiz-card:hover .card-watermark {
+      color: rgba(201,168,76,.08);
+      transform: scale(1.05) translateY(-4px);
+    }
+
+    /* Card top row */
+    .card-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      margin-bottom: 36px;
+      position: relative;
+    }
+
+    .card-badge {
+      font-size: .62rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 2.5px;
+      color: var(--gold);
+      background: var(--gold-dim);
+      border: 1px solid var(--border);
+      padding: 6px 14px;
+      border-radius: 100px;
+      transition: background .2s var(--ease), border-color .2s var(--ease);
+    }
+
+    .quiz-card:hover .card-badge {
+      background: rgba(201,168,76,.14);
+      border-color: rgba(201,168,76,.35);
+    }
+
+    .card-num {
+      font-family: var(--font-d);
+      font-size: .95rem;
+      font-weight: 400;
+      color: var(--text2);
+      letter-spacing: 1px;
+    }
+
+    /* Card title block */
+    .card-title {
+      font-family: var(--font-d);
+      font-size: 2.3rem;
+      font-weight: 600;
+      line-height: 1.05;
+      letter-spacing: -.01em;
+      color: var(--text);
+      margin-bottom: 10px;
+      position: relative;
+      transition: color .2s var(--ease);
+    }
+
+    .quiz-card:hover .card-title { color: #eae4d8; }
+
+    .card-subtitle {
+      font-size: .85rem;
+      font-weight: 300;
+      color: var(--text2);
+      line-height: 1.6;
+      margin-bottom: 32px;
+    }
+
+    /* Divider */
+    .card-div {
+      height: 1px;
+      background: var(--border);
+      margin-bottom: 24px;
+    }
+
+    /* Topic list */
+    .topic-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      margin-bottom: 36px;
+      flex: 1;
+    }
+
+    .topic-item {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      font-size: .87rem;
+      font-weight: 400;
+      color: var(--text2);
+      line-height: 1.4;
+      transition: color .2s var(--ease);
+    }
+
+    .topic-item::before {
+      content: '';
+      display: block;
+      width: 5px; height: 5px;
+      border: 1px solid rgba(201,168,76,.5);
+      border-radius: 50%;
+      flex-shrink: 0;
+      transition: background .2s var(--ease), border-color .2s var(--ease);
+    }
+
+    .quiz-card:hover .topic-item { color: #9a9285; }
+    .quiz-card:hover .topic-item::before { background: rgba(201,168,76,.4); border-color: var(--gold); }
+
+    .topic-more {
+      font-style: italic;
+      opacity: .55;
+    }
+
+    /* Card footer */
+    .card-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .card-metrics {
+      display: flex;
+      gap: 28px;
+    }
+
+    .metric {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .metric-n {
+      font-family: var(--font-d);
+      font-size: 1.6rem;
+      font-weight: 700;
+      color: var(--gold);
+      line-height: 1;
+    }
+
+    .metric-l {
+      font-size: .62rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      color: var(--text2);
+    }
+
+    /* CTA button */
+    .card-cta {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: .75rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      color: var(--gold);
+      transition: gap .25s var(--ease);
+    }
+
+    .quiz-card:hover .card-cta { gap: 16px; }
+
+    .cta-circle {
+      width: 36px; height: 36px;
+      border: 1px solid rgba(201,168,76,.4);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      transition: background .25s var(--ease), border-color .25s var(--ease), transform .25s var(--ease-spring);
+    }
+
+    .quiz-card:hover .cta-circle {
+      background: var(--gold);
+      border-color: var(--gold);
+      transform: scale(1.1);
+    }
+
+    .quiz-card:hover .cta-circle svg { color: var(--bg); }
+
+    /* =============================================
+       FOOTER
+    ============================================= */
+    footer {
+      position: relative;
+      z-index: 2;
+      border-top: 1px solid var(--border);
+      padding: 28px 0 36px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      opacity: 0;
+      animation: fadeUp .6s var(--ease) 1.1s both;
+    }
+
+    .footer-left {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .footer-logo {
+      font-family: var(--font-d);
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: var(--gold);
+      letter-spacing: .5px;
+    }
+
+    .footer-sep {
+      width: 1px; height: 16px;
+      background: var(--border);
+    }
+
+    .footer-text {
+      font-size: .73rem;
+      font-weight: 400;
+      color: var(--text2);
+      letter-spacing: .5px;
+    }
+
+    .footer-made {
+      font-size: .7rem;
+      color: var(--text2);
+      opacity: .6;
+      letter-spacing: .3px;
+    }
+
+    /* =============================================
+       DECORATIVE: TOP-RIGHT CORNER ACCENT
+    ============================================= */
+    .corner-accent {
+      position: fixed;
+      top: 0; right: 0;
+      width: 260px; height: 260px;
+      background: radial-gradient(circle at 100% 0%, rgba(201,168,76,.06) 0%, transparent 70%);
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .corner-accent-2 {
+      position: fixed;
+      bottom: 0; left: 0;
+      width: 300px; height: 300px;
+      background: radial-gradient(circle at 0% 100%, rgba(201,168,76,.04) 0%, transparent 70%);
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    /* =============================================
+       ANIMATIONS
+    ============================================= */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(18px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes cardIn {
+      from { opacity: 0; transform: translateY(28px) scale(.98); }
+      to   { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    /* =============================================
+       RESPONSIVE
+    ============================================= */
+    @media (max-width: 640px) {
+      .hero { padding: 64px 0 44px; }
+      .hero-stats { gap: 0; }
+      .stat { padding: 0 24px 0 0; margin-right: 24px; }
+      .stat-value { font-size: 2.2rem; }
+      .quiz-card { padding: 32px 28px 28px; }
+      .card-title { font-size: 1.9rem; }
+      .card-watermark { font-size: 7rem; }
+      header { flex-direction: column; align-items: flex-start; gap: 16px; }
+      footer { flex-direction: column; align-items: flex-start; }
+      body { cursor: auto; }
+      #cursor, #cursor-ring { display: none; }
+    }
+
+    @media (max-width: 420px) {
+      .card-footer { flex-direction: column; align-items: flex-start; gap: 20px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Custom cursor -->
+  <div id="cursor"></div>
+  <div id="cursor-ring"></div>
+
+  <!-- Background layers -->
+  <div class="layer-grain"></div>
+  <div class="layer-grid"></div>
+  <div id="glow"></div>
+  <div class="corner-accent"></div>
+  <div class="corner-accent-2"></div>
+
+  <div class="wrapper">
+
+    <!-- ============ HEADER ============ -->
+    <header>
+      <div class="logo">
+        <div class="logo-mark">II</div>
+        <div class="logo-name">Itinerario Personal<br>para la Empleabilidad II</div>
+      </div>
+      <div class="header-pill">FP Online · 2025 – 26</div>
+    </header>
+
+    <!-- ============ HERO ============ -->
+    <section class="hero">
+
+      <div class="hero-eyebrow">Centro de estudio</div>
+
+      <h1 class="hero-title">
+        Prepara tu examen<br>
+        con <em>confianza</em><br>
+        y <strong>método.</strong>
+      </h1>
+
+      <div class="hero-rule">
+        <div class="hero-rule-diamond"></div>
+        <div class="hero-rule-line"></div>
+      </div>
+
+      <p class="hero-desc">
+        Más de 640 preguntas tipo test organizadas por temas y parciales.
+        Practica a tu ritmo con feedback inmediato o simula el examen real.
+      </p>
+
+      <div class="hero-stats">
+        <div class="stat">
+          <div class="stat-value">640+</div>
+          <div class="stat-label">Preguntas</div>
+        </div>
+        <div class="stat">
+          <div class="stat-value">15</div>
+          <div class="stat-label">Temas</div>
+        </div>
+        <div class="stat">
+          <div class="stat-value">2</div>
+          <div class="stat-label">Parciales</div>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- ============ SECTION LABEL ============ -->
+    <div class="section-head">
+      <span class="section-head-label">Elige tu parcial</span>
+      <div class="section-head-line"></div>
+    </div>
+
+    <!-- ============ CARDS ============ -->
+    <div class="cards-grid">
+
+      <!-- CARD 1: Primer Parcial -->
+      <a href="quiz-ipe2.html" class="quiz-card">
+        <div class="card-watermark">I</div>
+
+        <div class="card-top">
+          <span class="card-badge">Primer Parcial</span>
+          <span class="card-num">Temas 1–10</span>
+        </div>
+
+        <h2 class="card-title">Empleabilidad<br>& Mercado<br>Laboral</h2>
+        <p class="card-subtitle">Mercado de trabajo, selección de personal, marca personal y habilidades clave</p>
+
+        <div class="card-div"></div>
+
+        <ul class="topic-list">
+          <li class="topic-item">El mercado de trabajo</li>
+          <li class="topic-item">Técnicas de selección de personal</li>
+          <li class="topic-item">Autoorientación profesional</li>
+          <li class="topic-item">Marca personal</li>
+          <li class="topic-item">Emprendimiento y habilidades sociales</li>
+          <li class="topic-item">Comunicación y trabajo en equipo</li>
+          <li class="topic-item">Gestión del tiempo</li>
+          <li class="topic-item topic-more">y 3 temas más…</li>
+        </ul>
+
+        <div class="card-footer">
+          <div class="card-metrics">
+            <div class="metric">
+              <span class="metric-n">300</span>
+              <span class="metric-l">Preguntas</span>
+            </div>
+            <div class="metric">
+              <span class="metric-n">10</span>
+              <span class="metric-l">Temas</span>
+            </div>
+          </div>
+          <div class="card-cta">
+            Abrir
+            <div class="cta-circle">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M5 12h14M12 5l7 7-7 7"/>
+              </svg>
+            </div>
+          </div>
+        </div>
+      </a>
+
+      <!-- CARD 2: Segundo Parcial -->
+      <a href="quiz-segundo-parcial.html" class="quiz-card">
+        <div class="card-watermark">II</div>
+
+        <div class="card-top">
+          <span class="card-badge">Segundo Parcial</span>
+          <span class="card-num">Temas 8–15</span>
+        </div>
+
+        <h2 class="card-title">Emprendimiento<br>& Empresa</h2>
+        <p class="card-subtitle">Formas jurídicas, innovación, marketing y gestión económico-financiera</p>
+
+        <div class="card-div"></div>
+
+        <ul class="topic-list">
+          <li class="topic-item">El espíritu emprendedor · Formas jurídicas</li>
+          <li class="topic-item">Sostenibilidad y transformación digital</li>
+          <li class="topic-item">Innovación y gestión del conocimiento</li>
+          <li class="topic-item">La idea emprendedora</li>
+          <li class="topic-item">El plan de empresa</li>
+          <li class="topic-item">Estrategias de marketing</li>
+          <li class="topic-item">Inversión y financiación</li>
+          <li class="topic-item">Estructura económico-financiera <span class="topic-more">+ Examen Final</span></li>
+        </ul>
+
+        <div class="card-footer">
+          <div class="card-metrics">
+            <div class="metric">
+              <span class="metric-n">340</span>
+              <span class="metric-l">Preguntas</span>
+            </div>
+            <div class="metric">
+              <span class="metric-n">8</span>
+              <span class="metric-l">Temas</span>
+            </div>
+          </div>
+          <div class="card-cta">
+            Abrir
+            <div class="cta-circle">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M5 12h14M12 5l7 7-7 7"/>
+              </svg>
+            </div>
+          </div>
+        </div>
+      </a>
+
+    </div>
+
+    <!-- ============ FOOTER ============ -->
+    <footer>
+      <div class="footer-left">
+        <span class="footer-logo">IPE II</span>
+        <div class="footer-sep"></div>
+        <span class="footer-text">Itinerario Personal para la Empleabilidad II · FP Online 2025–26</span>
+      </div>
+      <span class="footer-made">640 preguntas · 2 parciales · 15 temas</span>
+    </footer>
+
+  </div><!-- /wrapper -->
+
+  <script>
+    /* =============================================
+       CURSOR
+    ============================================= */
+    const cursor     = document.getElementById('cursor');
+    const cursorRing = document.getElementById('cursor-ring');
+    const glow       = document.getElementById('glow');
+
+    let mx = window.innerWidth / 2;
+    let my = window.innerHeight / 2;
+    let rx = mx, ry = my;
+
+    document.addEventListener('mousemove', e => {
+      mx = e.clientX; my = e.clientY;
+      cursor.style.left = mx + 'px';
+      cursor.style.top  = my + 'px';
+      glow.style.left = mx + 'px';
+      glow.style.top  = my + 'px';
+    });
+
+    /* Ring lags slightly behind cursor */
+    (function animRing() {
+      rx += (mx - rx) * .13;
+      ry += (my - ry) * .13;
+      cursorRing.style.left = rx + 'px';
+      cursorRing.style.top  = ry + 'px';
+      requestAnimationFrame(animRing);
+    })();
+
+    /* =============================================
+       STAT COUNTER ANIMATION
+    ============================================= */
+    function animateCount(el, target, suffix) {
+      const duration = 1400;
+      const start    = performance.now();
+      const step = ts => {
+        const p = Math.min((ts - start) / duration, 1);
+        const eased = 1 - Math.pow(1 - p, 3);
+        el.textContent = Math.floor(eased * target) + suffix;
+        if (p < 1) requestAnimationFrame(step);
+      };
+      requestAnimationFrame(step);
+    }
+
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          const stats = document.querySelectorAll('.stat-value');
+          animateCount(stats[0], 640, '+');
+          animateCount(stats[1], 15,  '');
+          animateCount(stats[2], 2,   '');
+          observer.disconnect();
+        }
+      });
+    }, { threshold: .5 });
+
+    const statsEl = document.querySelector('.hero-stats');
+    if (statsEl) observer.observe(statsEl);
+
+    /* =============================================
+       CARD HOVER: tilt effect
+    ============================================= */
+    document.querySelectorAll('.quiz-card').forEach(card => {
+      card.addEventListener('mousemove', e => {
+        const rect = card.getBoundingClientRect();
+        const cx = rect.left + rect.width  / 2;
+        const cy = rect.top  + rect.height / 2;
+        const dx = (e.clientX - cx) / rect.width;
+        const dy = (e.clientY - cy) / rect.height;
+        card.style.transform = `translateY(-5px) rotateX(${-dy * 4}deg) rotateY(${dx * 4}deg)`;
+        card.style.transformOrigin = 'center center';
+      });
+
+      card.addEventListener('mouseleave', () => {
+        card.style.transform = '';
+      });
+    });
+  </script>
+
+</body>
+</html>

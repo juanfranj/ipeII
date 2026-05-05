@@ -1,0 +1,2016 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>IPE II - Quiz de Empleabilidad</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400;1,600&family=Barlow:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    /* ========================================
+       CSS Custom Properties
+       ======================================== */
+    :root {
+      --bg: #060a0e;
+      --bg-card: #0d1219;
+      --accent: #c9a84c;
+      --accent-hover: #ddb95e;
+      --accent-dim: rgba(201, 168, 76, 0.08);
+      --accent-glow: rgba(201, 168, 76, 0.18);
+      --text: #ddd8cf;
+      --text-secondary: #9a9285;
+      --muted: #7d7468;
+      --success: #22c55e;
+      --success-dim: rgba(34, 197, 94, 0.15);
+      --error: #ef4444;
+      --error-dim: rgba(239, 68, 68, 0.15);
+      --border: rgba(201, 168, 76, 0.14);
+      --border-hover: rgba(201, 168, 76, 0.45);
+      --radius: 10px;
+      --radius-sm: 6px;
+      --radius-lg: 14px;
+      --shadow: 0 4px 24px rgba(0, 0, 0, 0.4);
+      --shadow-lg: 0 8px 40px rgba(0, 0, 0, 0.5);
+      --font-heading: 'Cormorant Garamond', Georgia, serif;
+      --font-body: 'Barlow', sans-serif;
+      --transition: 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+      --transition-fast: 0.15s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    /* ========================================
+       Reset & Base
+       ======================================== */
+    *, *::before, *::after {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      font-size: 16px;
+      scroll-behavior: smooth;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      font-family: var(--font-body);
+      background-color: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      line-height: 1.6;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* Grain texture */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      opacity: 0.045;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+      background-size: 200px 200px;
+    }
+
+    /* Dot grid */
+    body::after {
+      content: '';
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      background-image: radial-gradient(circle, rgba(201,168,76,.05) 1px, transparent 1px);
+      background-size: 36px 36px;
+      mask-image: radial-gradient(ellipse 90% 90% at 50% 40%, black 0%, transparent 100%);
+    }
+
+    /* ========================================
+       Scrollbar
+       ======================================== */
+    ::-webkit-scrollbar {
+      width: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: var(--bg);
+    }
+    ::-webkit-scrollbar-thumb {
+      background: var(--muted);
+      border-radius: 3px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: var(--accent);
+    }
+
+    /* ========================================
+       Layout
+       ======================================== */
+    .app {
+      position: relative;
+      z-index: 1;
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 24px 20px 60px;
+      min-height: 100vh;
+    }
+
+    /* ========================================
+       Screens (view management)
+       ======================================== */
+    .screen {
+      display: none;
+      animation: fadeSlideIn 0.4s var(--transition) both;
+    }
+
+    .screen.active {
+      display: block;
+    }
+
+    @keyframes fadeSlideIn {
+      from {
+        opacity: 0;
+        transform: translateY(16px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    @keyframes scaleIn {
+      from {
+        opacity: 0;
+        transform: scale(0.92);
+      }
+      to {
+        opacity: 1;
+        transform: scale(1);
+      }
+    }
+
+    @keyframes pulseGlow {
+      0%, 100% { box-shadow: 0 0 0 0 var(--accent-glow); }
+      50% { box-shadow: 0 0 20px 4px var(--accent-glow); }
+    }
+
+    @keyframes slideDown {
+      from {
+        opacity: 0;
+        transform: translateY(-8px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes countUp {
+      from { opacity: 0; transform: scale(0.5); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    /* ========================================
+       Typography
+       ======================================== */
+    h1, h2, h3 {
+      font-family: var(--font-heading);
+      font-weight: 400;
+      line-height: 1.2;
+    }
+
+    .main-title {
+      font-size: clamp(2rem, 5vw, 3rem);
+      color: var(--text);
+      text-align: center;
+      margin-bottom: 8px;
+    }
+
+    .main-title span {
+      color: var(--accent);
+    }
+
+    .subtitle {
+      text-align: center;
+      color: var(--muted);
+      font-size: 1rem;
+      letter-spacing: 0.5px;
+      margin-bottom: 48px;
+    }
+
+    .section-title {
+      font-size: clamp(1.5rem, 3.5vw, 2rem);
+      margin-bottom: 24px;
+    }
+
+    /* ========================================
+       Buttons (general)
+       ======================================== */
+    button {
+      font-family: var(--font-body);
+      cursor: pointer;
+      border: none;
+      outline: none;
+      font-size: 1rem;
+      transition: all var(--transition);
+    }
+
+    button:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: var(--bg);
+      font-weight: 600;
+      padding: 12px 28px;
+      border-radius: var(--radius);
+      letter-spacing: 0.3px;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-hover);
+      transform: translateY(-1px);
+      box-shadow: 0 4px 16px var(--accent-glow);
+    }
+
+    .btn-primary:active {
+      transform: translateY(0);
+    }
+
+    .btn-secondary {
+      background: transparent;
+      color: var(--text-secondary);
+      font-weight: 500;
+      padding: 10px 24px;
+      border-radius: var(--radius);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .btn-secondary:hover {
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--text);
+      border-color: rgba(255, 255, 255, 0.2);
+    }
+
+    .btn-danger {
+      background: var(--error);
+      color: #fff;
+      font-weight: 600;
+      padding: 12px 28px;
+      border-radius: var(--radius);
+    }
+
+    .btn-danger:hover {
+      background: #dc2626;
+      transform: translateY(-1px);
+      box-shadow: 0 4px 16px rgba(239, 68, 68, 0.3);
+    }
+
+    .btn-success {
+      background: var(--success);
+      color: #fff;
+      font-weight: 600;
+      padding: 12px 28px;
+      border-radius: var(--radius);
+    }
+
+    .btn-success:hover {
+      background: #16a34a;
+      transform: translateY(-1px);
+      box-shadow: 0 4px 16px rgba(34, 197, 94, 0.3);
+    }
+
+    /* ========================================
+       Cards
+       ======================================== */
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 32px;
+      transition: all var(--transition);
+    }
+
+    .card:hover {
+      border-color: var(--border-hover);
+    }
+
+    /* ========================================
+       Landing Page
+       ======================================== */
+    .landing-header {
+      text-align: center;
+      padding: 48px 0 16px;
+    }
+
+    .mode-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 24px;
+      margin-top: 8px;
+    }
+
+    .mode-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 40px 32px;
+      text-align: center;
+      cursor: pointer;
+      transition: all var(--transition);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .mode-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse at 50% 0%, var(--accent-dim) 0%, transparent 70%);
+      opacity: 0;
+      transition: opacity var(--transition);
+    }
+
+    .mode-card:hover {
+      border-color: var(--accent);
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-lg);
+    }
+
+    .mode-card:hover::before {
+      opacity: 1;
+    }
+
+    .mode-card-icon {
+      font-size: 3rem;
+      margin-bottom: 16px;
+      display: block;
+      position: relative;
+      z-index: 1;
+    }
+
+    .mode-card h2 {
+      font-size: 1.75rem;
+      margin-bottom: 12px;
+      position: relative;
+      z-index: 1;
+      color: var(--accent);
+    }
+
+    .mode-card p {
+      color: var(--muted);
+      font-size: 0.95rem;
+      line-height: 1.5;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* ========================================
+       Top Bar (back + counter)
+       ======================================== */
+    .top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+
+    .btn-back {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: transparent;
+      color: var(--text-secondary);
+      font-weight: 500;
+      padding: 8px 16px;
+      border-radius: var(--radius-sm);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      font-size: 0.9rem;
+    }
+
+    .btn-back:hover {
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--text);
+    }
+
+    .btn-back svg {
+      width: 16px;
+      height: 16px;
+      transition: transform var(--transition-fast);
+    }
+
+    .btn-back:hover svg {
+      transform: translateX(-2px);
+    }
+
+    .counter {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      font-size: 0.95rem;
+      font-weight: 500;
+    }
+
+    .counter-item {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .counter-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      display: inline-block;
+    }
+
+    .counter-dot.success {
+      background: var(--success);
+    }
+
+    .counter-dot.error {
+      background: var(--error);
+    }
+
+    /* ========================================
+       Theme Selection Grid (Repaso)
+       ======================================== */
+    .themes-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 16px;
+    }
+
+    .theme-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      cursor: pointer;
+      transition: all var(--transition);
+      display: flex;
+      align-items: flex-start;
+      gap: 16px;
+    }
+
+    .theme-card:hover {
+      border-color: var(--accent);
+      transform: translateY(-2px);
+      box-shadow: var(--shadow);
+    }
+
+    .theme-number {
+      font-family: var(--font-heading);
+      font-size: 1.75rem;
+      color: var(--accent);
+      min-width: 40px;
+      line-height: 1;
+    }
+
+    .theme-name {
+      font-size: 0.95rem;
+      color: var(--text);
+      line-height: 1.4;
+      font-weight: 500;
+    }
+
+    .theme-count {
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
+    /* ========================================
+       Question Card (shared)
+       ======================================== */
+    .question-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 28px;
+      margin-bottom: 20px;
+      animation: slideDown 0.3s ease both;
+    }
+
+    .question-number {
+      font-size: 0.8rem;
+      color: var(--accent);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 12px;
+    }
+
+    .question-text {
+      font-size: 1.05rem;
+      line-height: 1.65;
+      margin-bottom: 20px;
+      color: var(--text);
+    }
+
+    .options-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .option-btn {
+      width: 100%;
+      text-align: left;
+      background: rgba(255, 255, 255, 0.03);
+      color: var(--text);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: var(--radius);
+      padding: 14px 18px;
+      font-size: 0.95rem;
+      line-height: 1.5;
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      transition: all var(--transition-fast);
+    }
+
+    .option-btn:hover:not(:disabled) {
+      background: rgba(255, 255, 255, 0.07);
+      border-color: rgba(255, 255, 255, 0.15);
+    }
+
+    .option-btn .option-letter {
+      font-weight: 700;
+      color: var(--accent);
+      min-width: 20px;
+      flex-shrink: 0;
+    }
+
+    /* Repaso mode: after answering */
+    .option-btn.correct {
+      background: var(--success-dim);
+      border-color: var(--success);
+      color: var(--success);
+    }
+
+    .option-btn.correct .option-letter {
+      color: var(--success);
+    }
+
+    .option-btn.incorrect {
+      background: var(--error-dim);
+      border-color: var(--error);
+      color: var(--error);
+    }
+
+    .option-btn.incorrect .option-letter {
+      color: var(--error);
+    }
+
+    .option-btn:disabled {
+      cursor: default;
+      opacity: 0.7;
+    }
+
+    .option-btn.correct:disabled,
+    .option-btn.incorrect:disabled {
+      opacity: 1;
+    }
+
+    /* Exam mode: selected state */
+    .option-btn.selected {
+      background: var(--accent-dim);
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .option-btn.selected .option-letter {
+      color: var(--accent);
+    }
+
+    /* ========================================
+       Repaso: Questions List
+       ======================================== */
+    .repaso-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+
+    .repaso-header .section-title {
+      margin-bottom: 0;
+    }
+
+    .btn-reset {
+      background: transparent;
+      color: var(--muted);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      padding: 8px 16px;
+      border-radius: var(--radius-sm);
+      font-size: 0.85rem;
+      font-weight: 500;
+    }
+
+    .btn-reset:hover {
+      color: var(--accent);
+      border-color: var(--accent-dim);
+      background: rgba(232, 168, 56, 0.05);
+    }
+
+    /* ========================================
+       Exam: Navigation & Question Grid
+       ======================================== */
+    .exam-layout {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 24px;
+    }
+
+    @media (min-width: 768px) {
+      .exam-layout {
+        grid-template-columns: 1fr 220px;
+      }
+    }
+
+    .exam-main {
+      min-width: 0;
+    }
+
+    .exam-sidebar {
+      order: -1;
+    }
+
+    @media (min-width: 768px) {
+      .exam-sidebar {
+        order: 1;
+      }
+    }
+
+    .exam-progress-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      position: sticky;
+      top: 20px;
+    }
+
+    .exam-progress-title {
+      font-size: 0.8rem;
+      color: var(--muted);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 14px;
+    }
+
+    .question-grid {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 6px;
+      margin-bottom: 20px;
+    }
+
+    .q-grid-btn {
+      width: 100%;
+      aspect-ratio: 1;
+      border-radius: 6px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--muted);
+      border: 2px solid transparent;
+      transition: all var(--transition-fast);
+    }
+
+    .q-grid-btn:hover {
+      background: rgba(255, 255, 255, 0.1);
+      color: var(--text);
+    }
+
+    .q-grid-btn.answered {
+      background: var(--accent-dim);
+      color: var(--accent);
+    }
+
+    .q-grid-btn.current {
+      border-color: var(--accent);
+      color: var(--accent);
+      box-shadow: 0 0 8px var(--accent-glow);
+    }
+
+    .q-grid-btn.current.answered {
+      background: var(--accent-dim);
+    }
+
+    .exam-nav {
+      display: flex;
+      gap: 10px;
+      margin-top: 20px;
+    }
+
+    .exam-nav button {
+      flex: 1;
+    }
+
+    .btn-nav {
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--text-secondary);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      padding: 10px 16px;
+      border-radius: var(--radius-sm);
+      font-weight: 500;
+      font-size: 0.9rem;
+    }
+
+    .btn-nav:hover:not(:disabled) {
+      background: rgba(255, 255, 255, 0.1);
+      color: var(--text);
+    }
+
+    .btn-nav:disabled {
+      opacity: 0.35;
+      cursor: not-allowed;
+    }
+
+    .exam-bottom-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 16px;
+    }
+
+    .exam-counter-text {
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    .exam-counter-text strong {
+      color: var(--text);
+    }
+
+    /* Submit button */
+    .btn-submit-exam {
+      width: 100%;
+      margin-top: 12px;
+    }
+
+    /* ========================================
+       Confirmation Dialog / Modal
+       ======================================== */
+    .modal-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.7);
+      backdrop-filter: blur(4px);
+      z-index: 1000;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      animation: fadeIn 0.2s ease;
+    }
+
+    .modal-overlay.active {
+      display: flex;
+    }
+
+    .modal {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 32px;
+      max-width: 440px;
+      width: 100%;
+      animation: scaleIn 0.25s ease;
+      text-align: center;
+    }
+
+    .modal h3 {
+      font-size: 1.4rem;
+      margin-bottom: 12px;
+      color: var(--text);
+    }
+
+    .modal p {
+      color: var(--muted);
+      margin-bottom: 24px;
+      line-height: 1.5;
+    }
+
+    .modal-actions {
+      display: flex;
+      gap: 12px;
+      justify-content: center;
+    }
+
+    .modal-actions button {
+      min-width: 120px;
+    }
+
+    /* ========================================
+       Results Screen
+       ======================================== */
+    .results-header {
+      text-align: center;
+      padding: 24px 0 32px;
+    }
+
+    .results-nota {
+      font-family: var(--font-heading);
+      font-size: clamp(4rem, 12vw, 7rem);
+      line-height: 1;
+      margin: 16px 0 8px;
+      animation: countUp 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+    }
+
+    .results-nota.pass {
+      color: var(--success);
+    }
+
+    .results-nota.fail {
+      color: var(--error);
+    }
+
+    .results-label {
+      font-size: 1.1rem;
+      color: var(--muted);
+      margin-bottom: 32px;
+    }
+
+    .results-breakdown {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin-bottom: 36px;
+    }
+
+    .breakdown-item {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px 16px;
+      text-align: center;
+    }
+
+    .breakdown-value {
+      font-family: var(--font-heading);
+      font-size: 2rem;
+      line-height: 1;
+      margin-bottom: 6px;
+    }
+
+    .breakdown-value.success { color: var(--success); }
+    .breakdown-value.error { color: var(--error); }
+    .breakdown-value.muted { color: var(--muted); }
+
+    .breakdown-label {
+      font-size: 0.8rem;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      font-weight: 600;
+    }
+
+    .results-actions {
+      display: flex;
+      gap: 12px;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-bottom: 36px;
+    }
+
+    /* Results review list */
+    .review-toggle {
+      text-align: center;
+      margin-bottom: 24px;
+    }
+
+    .review-list .question-card {
+      animation-delay: calc(var(--i) * 30ms);
+    }
+
+    .review-answer-label {
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-top: 14px;
+      padding: 10px 14px;
+      border-radius: var(--radius-sm);
+      line-height: 1.5;
+    }
+
+    .review-answer-label.correct-answer {
+      background: var(--success-dim);
+      color: var(--success);
+    }
+
+    .review-answer-label.wrong-answer {
+      background: var(--error-dim);
+      color: var(--error);
+    }
+
+    .review-answer-label.no-answer {
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--muted);
+    }
+
+    /* ========================================
+       Utilities
+       ======================================== */
+    .text-center { text-align: center; }
+    .mt-12 { margin-top: 12px; }
+    .mt-16 { margin-top: 16px; }
+    .mt-24 { margin-top: 24px; }
+    .mt-32 { margin-top: 32px; }
+    .mb-16 { margin-bottom: 16px; }
+    .mb-24 { margin-bottom: 24px; }
+
+    .hidden { display: none !important; }
+
+    /* ========================================
+       Responsive
+       ======================================== */
+    @media (max-width: 600px) {
+      .app {
+        padding: 16px 14px 48px;
+      }
+
+      .mode-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .mode-card {
+        padding: 28px 24px;
+      }
+
+      .themes-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .question-card {
+        padding: 20px;
+      }
+
+      .card {
+        padding: 20px;
+      }
+
+      .results-breakdown {
+        grid-template-columns: 1fr;
+        gap: 10px;
+      }
+
+      .breakdown-item {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 14px 18px;
+      }
+
+      .breakdown-value {
+        font-size: 1.5rem;
+        margin-bottom: 0;
+      }
+
+      .question-grid {
+        grid-template-columns: repeat(6, 1fr);
+      }
+
+      .top-bar {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .exam-nav {
+        flex-direction: row;
+      }
+    }
+
+    @media (max-width: 380px) {
+      .question-grid {
+        grid-template-columns: repeat(5, 1fr);
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ============ APP ROOT ============ -->
+  <div class="app" id="app">
+
+    <!-- ============ LANDING ============ -->
+    <div class="screen active" id="screen-landing">
+      <div style="margin-bottom:28px">
+        <a href="index.html" style="display:inline-flex;align-items:center;gap:8px;font-size:.7rem;font-weight:600;text-transform:uppercase;letter-spacing:2px;color:var(--text-secondary);text-decoration:none;transition:color .2s" onmouseover="this.style.color='var(--accent)'" onmouseout="this.style.color='var(--text-secondary)'">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"/><path d="M12 19l-7-7 7-7"/></svg>
+          Inicio
+        </a>
+      </div>
+      <div class="landing-header">
+        <h1 class="main-title">IPE II <span>·</span> Primer Parcial</h1>
+        <p class="subtitle">300 preguntas &middot; 10 temas</p>
+      </div>
+      <div class="mode-grid">
+        <div class="mode-card" onclick="App.startRepaso()">
+          <span class="mode-card-icon">&#128218;</span>
+          <h2>Repaso</h2>
+          <p>Practica por temas a tu ritmo. Responde las 30 preguntas de cada tema y comprueba tus respuestas al instante.</p>
+        </div>
+        <div class="mode-card" onclick="App.startExamen()">
+          <span class="mode-card-icon">&#9997;&#65039;</span>
+          <h2>Examen</h2>
+          <p>Simula un examen real con 30 preguntas aleatorias (3 por tema). Navega libremente y entrega cuando quieras.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ REPASO: Theme Selection ============ -->
+    <div class="screen" id="screen-repaso-temas">
+      <div class="top-bar">
+        <button class="btn-back" onclick="App.goLanding()">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"/><path d="M12 19l-7-7 7-7"/></svg>
+          Volver
+        </button>
+        <h2 class="section-title" style="margin-bottom:0">Modo Repaso</h2>
+        <div></div>
+      </div>
+      <p class="mb-24" style="color:var(--muted)">Elige un tema para practicar sus 30 preguntas.</p>
+      <div class="themes-grid" id="themes-grid"></div>
+    </div>
+
+    <!-- ============ REPASO: Questions ============ -->
+    <div class="screen" id="screen-repaso-preguntas">
+      <div class="top-bar">
+        <button class="btn-back" onclick="App.backToTemas()">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"/><path d="M12 19l-7-7 7-7"/></svg>
+          Temas
+        </button>
+        <div class="counter" id="repaso-counter">
+          <div class="counter-item"><span class="counter-dot success"></span> Aciertos: <strong id="repaso-aciertos">0</strong></div>
+          <div class="counter-item"><span class="counter-dot error"></span> Fallos: <strong id="repaso-fallos">0</strong></div>
+        </div>
+      </div>
+      <div class="repaso-header">
+        <h2 class="section-title" id="repaso-tema-title"></h2>
+        <button class="btn-reset" onclick="App.reiniciarTema()">Reiniciar tema</button>
+      </div>
+      <div id="repaso-questions-container"></div>
+    </div>
+
+    <!-- ============ EXAMEN: Questions ============ -->
+    <div class="screen" id="screen-examen">
+      <div class="top-bar">
+        <button class="btn-back" onclick="App.confirmSalirExamen()">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"/><path d="M12 19l-7-7 7-7"/></svg>
+          Salir
+        </button>
+        <h2 class="section-title" style="margin-bottom:0">Modo Examen</h2>
+        <div></div>
+      </div>
+
+      <div class="exam-layout">
+        <div class="exam-main">
+          <div id="exam-question-container"></div>
+          <div class="exam-bottom-bar">
+            <span class="exam-counter-text" id="exam-counter-text"></span>
+          </div>
+          <div class="exam-nav">
+            <button class="btn-nav" id="btn-prev" onclick="App.examPrev()">&#8592; Anterior</button>
+            <button class="btn-nav" id="btn-next" onclick="App.examNext()">Siguiente &#8594;</button>
+          </div>
+        </div>
+        <div class="exam-sidebar">
+          <div class="exam-progress-card">
+            <div class="exam-progress-title">Preguntas</div>
+            <div class="question-grid" id="exam-question-grid"></div>
+            <button class="btn-danger btn-submit-exam" onclick="App.confirmEntregarExamen()">Entregar examen</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ EXAMEN: Results ============ -->
+    <div class="screen" id="screen-resultados">
+      <div class="results-header">
+        <h2 class="section-title">Resultado del Examen</h2>
+        <div class="results-nota" id="results-nota"></div>
+        <p class="results-label">sobre 10</p>
+      </div>
+      <div class="results-breakdown" id="results-breakdown"></div>
+      <div class="results-actions">
+        <button class="btn-primary" onclick="App.startExamen()">Nuevo examen</button>
+        <button class="btn-secondary" onclick="App.goLanding()">Volver al inicio</button>
+      </div>
+      <div class="review-toggle text-center mb-24">
+        <button class="btn-secondary" id="btn-toggle-review" onclick="App.toggleReview()">Ver respuestas detalladas</button>
+      </div>
+      <div id="review-list" class="review-list hidden"></div>
+    </div>
+  </div>
+
+  <!-- ============ MODAL ============ -->
+  <div class="modal-overlay" id="modal-overlay">
+    <div class="modal" id="modal">
+      <h3 id="modal-title"></h3>
+      <p id="modal-text"></p>
+      <div class="modal-actions" id="modal-actions"></div>
+    </div>
+  </div>
+
+  <script>
+    // QUESTION DATA
+    const TEMAS = {
+  1: {
+    nombre: "El mercado de trabajo",
+    preguntas: [
+      {q:"El mercado de trabajo es el espacio donde se encuentran:",opts:["Los oferentes (trabajadores) y demandantes (empleadores) de trabajo","Los empleadores y los sindicatos","Las empresas y las administraciones publicas","Los inversores y los consumidores"],ans:"a"},
+      {q:"El mercado de trabajo es un sistema influenciado por diversos factores. Cual de los siguientes NO es uno de ellos segun el temario?",opts:["La economia","El clima meteorologico","La tecnologia","Las politicas gubernamentales"],ans:"b"},
+      {q:"El mercado de trabajo actual se caracteriza por ser:",opts:["Estable y predecible a largo plazo","Estatico y sin cambios relevantes","Inestable e incierto","Exclusivamente nacional"],ans:"c"},
+      {q:"El crecimiento del emprendimiento desde la crisis de 2008 se ha producido principalmente por:",opts:["La abundancia de recursos economicos","La estabilidad del mercado","La desaparicion de las grandes empresas","Circunstancias obligatorias o por necesidad"],ans:"d"},
+      {q:"La globalizacion ha afectado al mercado de trabajo, entre otras cosas, porque:",opts:["Ha provocado el traslado de companias a diferentes ubicaciones","Ha eliminado la produccion industrial en todo el mundo","Ha reducido el numero de empresas existentes","Ha aumentado los salarios en todos los paises"],ans:"a"},
+      {q:"Que acontecimiento reciente impulso especialmente la digitalizacion y el teletrabajo?",opts:["La crisis economica de 2008","La pandemia por covid-19","La creacion de la Union Europea","La aparicion de las redes sociales"],ans:"b"},
+      {q:"Las startups con enfoque tecnologico se caracterizan actualmente por:",opts:["Una baja tasa de cierre empresarial","Ser exclusivamente del sector industrial","No generar empleo","Una elevada tasa de cierre empresarial"],ans:"d"},
+      {q:"El Servicio Publico de Empleo Estatal se conoce por las siglas:",opts:["SPEE","INEM","SEPE","SERV"],ans:"c"},
+      {q:"Entre los datos que se pueden consultar a traves del Estado sobre el mercado laboral se encuentran:",opts:["Las cuentas bancarias de los trabajadores","Los beneficios de las empresas privadas","Los datos personales de los desempleados","La situacion de diferentes colectivos ante el mercado laboral"],ans:"d"},
+      {q:"El observatorio de empleo del Pais Vasco se denomina:",opts:["Observatorio Lanbide","Observatorio Argos","Observatorio Vasco","Observatorio del Norte"],ans:"a"},
+      {q:"La Encuesta de Poblacion Activa (EPA) puede consultarse en la web del:",opts:["Ministerio de Educacion","Instituto Nacional de Estadistica","Banco de Espana","Tribunal Constitucional"],ans:"b"},
+      {q:"Las responsabilidades sobre empleo y asuntos sociales en la UE recaen en:",opts:["Solo en los Estados miembros","Solo en la Comision Europea","La Union Europea y sus Estados miembros conjuntamente","El Banco Central Europeo"],ans:"c"},
+      {q:"La Estrategia Europea de Empleo (EEE) se puso en marcha en el ano:",opts:["2008","2017","2000","1997"],ans:"d"},
+      {q:"El Pilar Europeo de Derechos Sociales fue anunciado oficialmente en:",opts:["2017","1997","2020","2010"],ans:"a"},
+      {q:"Cual de los siguientes NO es un programa o recurso europeo de formacion y empleo mencionado en el temario?",opts:["Portal Europeo de la Juventud","Programa Erasmus+ 2021-2027","Programa Leonardo da Vinci","Portal Europass"],ans:"c"},
+      {q:"Para financiar sus programas y estrategias de empleo, la UE cuenta con fondos como:",opts:["El Fondo Monetario Internacional","El Fondo Social Europeo (FSE)","El Banco Mundial","Las donaciones de los ciudadanos"],ans:"b"},
+      {q:"Aunque la legislacion de la UE tiene relevancia en ciertos sectores, la responsabilidad principal de la politica laboral recae en:",opts:["Las instituciones europeas","Las organizaciones internacionales","Los sindicatos","Los Gobiernos nacionales"],ans:"d"},
+      {q:"La empleabilidad se refiere a:",opts:["La capacidad y disposicion de una persona para obtener y mantener un empleo adecuado","Solo la capacidad de obtener un trabajo","Unicamente las habilidades tecnicas de una persona","El numero de empleos disponibles en el mercado"],ans:"a"},
+      {q:"Cual de las siguientes es una habilidad blanda relacionada con la empleabilidad?",opts:["Manejo de software contable","Programacion en Java","Contabilidad financiera","Comunicacion efectiva"],ans:"d"},
+      {q:"El autoconocimiento en la busqueda de empleo implica factores como:",opts:["Solo los titulos academicos obtenidos","Intereses y objetivos profesionales, motivaciones y conocimientos","Unicamente la experiencia laboral previa","El salario que se desea cobrar"],ans:"b"},
+      {q:"Cual de las siguientes herramientas puede utilizarse para el autoconocimiento profesional?",opts:["Portal de empleo","Bolsa de valores","Analisis DAFO","Boletin Oficial del Estado"],ans:"c"},
+      {q:"Al analizar puestos de trabajo, cual de los siguientes elementos es relevante a valorar?",opts:["La antiguedad de la empresa en el mercado","El numero de empleados de la empresa","La ubicacion de la sede central de la empresa","Las competencias requeridas para el puesto"],ans:"d"},
+      {q:"Elaborar un buen curriculum vitae es importante porque:",opts:["Sustituye a la entrevista personal","Es lo primero que conocen de una persona y la impresion que causa es determinante","Garantiza obtener el puesto de trabajo","Es un requisito legal obligatorio"],ans:"b"},
+      {q:"Respecto a las entrevistas de trabajo, el temario indica que es importante:",opts:["Ensayar previamente las preguntas frecuentes para ofrecer seguridad","Mentir en el CV para impresionar","No preparar nada para parecer espontaneo","Hablar unicamente de las debilidades personales"],ans:"a"},
+      {q:"Cual de las siguientes NO es una ventaja de la busqueda de empleo online?",opts:["Mayor rapidez y alcance","Informacion actualizada y directa","Garantia de encontrar empleo inmediatamente","Ahorro de tiempo"],ans:"c"},
+      {q:"Cual de las siguientes es una fuente relevante para la busqueda de empleo segun el temario?",opts:["Enciclopedias impresas","Red de contactos y networking","Guias telefonicas","Catalogos de productos"],ans:"b"},
+      {q:"La forma mas comun de acceso a la funcion publica es:",opts:["La entrevista personal","La recomendacion de un conocido","La oposicion o el concurso-oposicion","El envio del curriculum vitae"],ans:"c"},
+      {q:"Para conocer las convocatorias de empleo publico es necesario consultar:",opts:["Las redes sociales de los politicos","Los portales de empleo privados","Unicamente la web del Congreso de los Diputados","El Boletin Oficial del Estado (BOE) y los boletines oficiales autonomicos o provinciales"],ans:"d"},
+      {q:"Que factores se presentan como clave para el exito en el autoempleo?",opts:["La adquisicion de habilidades y competencias emprendedoras y el manejo de herramientas tecnologicas","Tener un gran capital inicial y contactos influyentes","Trabajar sin ningun tipo de planificacion empresarial","Copiar el modelo de negocio de la competencia"],ans:"a"},
+      {q:"Uno de los principales objetivos de la Estrategia Europa 2020 fue:",opts:["La eliminacion de todos los impuestos laborales","La reduccion del horario laboral a 4 dias","La promocion de la creacion de empleo de calidad","La privatizacion de todos los servicios publicos"],ans:"c"}
+    ]
+  },
+  2: {
+    nombre: "Tecnicas de seleccion de personal",
+    preguntas: [
+      {q:"La seleccion de personal forma parte de un area concreta dentro de la empresa. Cual es?",opts:["Departamento de Marketing","Departamento de Finanzas","Gestion del talento en el ambito de Recursos Humanos","Departamento de Produccion"],ans:"c"},
+      {q:"Cual es la meta final del proceso de seleccion de personal?",opts:["Seleccionar al profesional mas destacado del mercado","Contratar al candidato que pida el menor salario","Elegir al candidato con mayor experiencia laboral","Escoger a la persona que cumpla de manera mas integral con los requisitos especificos del puesto"],ans:"d"},
+      {q:"Cuales son los dos objetivos fundamentales del proceso de seleccion de personal?",opts:["Reducir costes y aumentar la productividad","Localizar a la persona mas idonea y satisfacer las necesidades de la empresa y del individuo","Contratar rapido y formar al empleado posteriormente","Evaluar competencias y realizar entrevistas"],ans:"b"},
+      {q:"Quienes pueden ser los encargados de la seleccion de personal?",opts:["Exclusivamente el Departamento de Recursos Humanos de la propia empresa","Solo empresas externas especializadas en seleccion","Unicamente los directores generales de la empresa","El Departamento de RRHH propio, una empresa externa o los propios directores en empresas pequenas y/o familiares"],ans:"d"},
+      {q:"Cual es el modelo de seleccion de personal mas utilizado en los ultimos anos?",opts:["El modelo basado en las aptitudes","El modelo basado en la gamificacion","El modelo basado en la personalidad","El modelo basado en competencias"],ans:"d"},
+      {q:"En el modelo basado en competencias, que tipo de habilidades se pueden evaluar?",opts:["Solo habilidades de caracter tecnico","Habilidades tecnicas, habilidades blandas y atributos de personalidad","Exclusivamente habilidades blandas y de liderazgo","Solo atributos de personalidad del candidato"],ans:"b"},
+      {q:"Cuantas fases tiene el proceso de seleccion de personal?",opts:["Tres fases","Cuatro fases","Cinco fases","Seis fases"],ans:"c"},
+      {q:"Cual de las siguientes NO es una fase del proceso de seleccion de personal?",opts:["Analisis de necesidades de empleo","Negociacion del convenio colectivo","Reclutamiento","Incorporacion a la entidad"],ans:"b"},
+      {q:"En que consiste la Fase I del proceso de seleccion (Analisis de necesidades de empleo)?",opts:["En publicar la oferta de empleo en portales de internet","En realizar entrevistas a los candidatos preseleccionados","En realizar un analisis y valoracion del estado laboral de la empresa y los puestos del organigrama","En firmar el contrato con el candidato seleccionado"],ans:"c"},
+      {q:"Que es un organigrama empresarial?",opts:["Un documento que recoge las condiciones laborales de los empleados","Una representacion grafica de la estructura interna de una organizacion con relaciones jerarquicas","Un listado de todos los empleados de la empresa con sus salarios","Un informe financiero anual de la empresa"],ans:"b"},
+      {q:"Cuantas partes principales componen normalmente una oferta de empleo?",opts:["Dos: perfil del candidato y condiciones laborales","Tres: informacion de la empresa, perfil del candidato y condiciones laborales","Cuatro: informacion sobre la empresa, perfil de la persona candidata, condiciones laborales y forma de contacto","Cinco: informacion de la empresa, perfil del candidato, condiciones laborales, forma de contacto y fecha de inicio"],ans:"c"},
+      {q:"En una oferta de empleo, que son los requisitos imprescindibles?",opts:["Aquellos que son deseables pero no obligatorios","Los que suponen un elemento de exclusion si la persona no los posee","Los que solo se evaluan en la entrevista personal","Las condiciones laborales que ofrece la empresa"],ans:"b"},
+      {q:"Cual de los siguientes aspectos NO suele aparecer en el perfil del candidato dentro de una oferta de empleo?",opts:["Formacion academica o especifica sobre un sector","Experiencia relacionada con el puesto","El salario mensual neto del puesto","Actitudes y valores como la resistencia a la frustracion"],ans:"c"},
+      {q:"Que puede generar en los candidatos el hecho de obviar el salario en una oferta de empleo?",opts:["Mayor interes por el puesto","Desconfianza y mala imagen","Mas candidaturas recibidas","Indiferencia total ante la oferta"],ans:"b"},
+      {q:"Dentro de las condiciones laborales de una oferta de empleo, cual de los siguientes es un ejemplo de otros beneficios?",opts:["El tipo de contrato ofrecido","La jornada completa o media jornada","Bonos de transporte, seguro medico privado o mas dias de vacaciones","La formacion academica requerida"],ans:"c"},
+      {q:"En la fase de reclutamiento, a que fuente es recomendable acudir inicialmente?",opts:["A la fuente externa, ya que ofrece mayor variedad de candidatos","A la fuente interna, ya que genera efectos positivos en la empresa y sus empleados","A portales de empleo en internet exclusivamente","A instituciones educativas como unica opcion"],ans:"b"},
+      {q:"Por que se recomienda acudir primero a fuentes internas de reclutamiento?",opts:["Porque es mas barato que publicar ofertas externas","Porque la ley lo exige en todos los casos","Porque genera un ambiente laboral saludable y satisfaccion personal","Porque los candidatos internos siempre son mas competentes"],ans:"c"},
+      {q:"Segun Ana Amo Arturo (2019), cuantas combinaciones pueden darse en el reclutamiento mixto?",opts:["Dos combinaciones","Tres combinaciones","Cuatro combinaciones","Una unica combinacion"],ans:"b"},
+      {q:"Cual de los siguientes medios se utiliza habitualmente para difundir ofertas de empleo en fuentes externas?",opts:["Solo el correo electronico interno de la empresa","Reuniones presenciales con los empleados actuales","Medios de comunicacion, redes sociales y portales de empleo","Tablones de anuncios fisicos exclusivamente"],ans:"c"},
+      {q:"Que medio se suele usar para difundir ofertas de empleo en las fuentes internas?",opts:["Redes sociales como Instagram","Portales de empleo publicos","Medios de comunicacion como prensa y radio","El correo electronico"],ans:"d"},
+      {q:"Que es la criba curricular?",opts:["Una entrevista presencial con todos los candidatos","El analisis y filtrado de curriculums para reducir el numero de candidatos a considerar","La publicacion de la oferta de empleo en diferentes medios","La fase final del proceso de seleccion donde se elige al candidato"],ans:"b"},
+      {q:"Para que se utilizan las entrevistas telefonicas en el proceso de seleccion?",opts:["Para sustituir completamente a la entrevista personal","Para negociar el salario con el candidato","Como metodo de filtrado adicional, realizando preguntas generales y comentando condiciones del puesto","Para comunicar al candidato que ha sido seleccionado"],ans:"c"},
+      {q:"Cual es el objetivo principal de la entrevista de empleo?",opts:["Negociar las condiciones salariales del puesto","Evaluar la idoneidad del candidato para el puesto y ofrecer informacion sobre la empresa","Firmar el contrato de trabajo con el candidato","Presentar al candidato a sus futuros companeros"],ans:"b"},
+      {q:"Que caracteriza a la entrevista directa o dirigida?",opts:["No esta estructurada y se realizan pocas preguntas generales","Se basa en un guion predefinido con preguntas especificas que requieren respuestas precisas","Combina preguntas cerradas y abiertas","Se centra en evaluar competencias a traves de ejemplos concretos de experiencias pasadas"],ans:"b"},
+      {q:"Que tipo de entrevista se describe como no estructurada, con pocas preguntas muy generales o la instruccion Hableme de usted?",opts:["Entrevista directa o dirigida","Entrevista mixta o semidirigida","Entrevista por competencias","Entrevista abierta o no dirigida"],ans:"d"},
+      {q:"En la entrevista por competencias, que tipo de informacion se busca obtener del candidato?",opts:["Datos personales y familiares exclusivamente","Ejemplos concretos de experiencias pasadas que demuestren competencias en areas clave","Solo informacion sobre su formacion academica","Sus pretensiones salariales y disponibilidad horaria"],ans:"b"},
+      {q:"Cual de los siguientes NO es un consejo mencionado para facilitar la incorporacion del nuevo empleado a la entidad?",opts:["Bienvenida calida y presentacion con companeros","Asignar un mentor o companero con experiencia","Dejar que el empleado se adapte por si mismo sin intervencion","Establecimiento de metas claras a corto y largo plazo"],ans:"c"},
+      {q:"Que ocurre cuando el candidato seleccionado acepta la propuesta en firme de la empresa?",opts:["Comienza a trabajar inmediatamente sin periodo de adaptacion","Entra a formar parte de la entidad y pasa por un periodo de adaptacion y/o prueba","Debe realizar de nuevo todas las pruebas de seleccion","Se incorpora directamente con contrato indefinido en todos los casos"],ans:"b"},
+      {q:"Que funcion cumple el feedback regular durante la incorporacion de un nuevo empleado?",opts:["Proporcionar retroalimentacion constructiva sobre el desempeno, reconocer logros y ofrecer apoyo en areas de mejora","Evaluar si el empleado debe ser despedido durante el periodo de prueba","Comparar al nuevo empleado con sus companeros de equipo","Determinar si se le sube el salario al primer mes"],ans:"a"},
+      {q:"En el caso practico de Raul, cual fue el orden que siguio en el proceso de reclutamiento?",opts:["Primero busco en fuentes externas y luego en internas","Solo utilizo portales de empleo online","Primero busco internamente, consultando otros departamentos, y luego amplio la busqueda a traves de redes profesionales","Contrato a una empresa externa de seleccion desde el principio"],ans:"c"}
+    ]
+  },
+  3: {
+    nombre: "Autoorientacion profesional",
+    preguntas: [
+      {q:"La autoorientacion profesional se define como:",opts:["El proceso mediante el cual una persona toma la responsabilidad de dirigir y gestionar su propia carrera profesional de manera autonoma","Un servicio proporcionado exclusivamente por orientadores profesionales","Un tramite administrativo obligatorio para acceder al mercado laboral","La evaluacion que realiza una empresa sobre el perfil de un candidato"],ans:"a"},
+      {q:"Cual de los siguientes NO es un elemento a analizar en el proceso de autoconocimiento profesional?",opts:["Formacion","Caracteristicas personales","Intereses","Salario deseado"],ans:"d"},
+      {q:"En el analisis DAFO, las debilidades son:",opts:["Factores externos negativos que suponen una barrera o dificultad","Factores internos negativos que limitan o perjudican para conseguir el objetivo marcado","Factores externos positivos que impulsan el logro de los objetivos","Factores internos positivos que favorecen la consecucion de objetivos"],ans:"b"},
+      {q:"En la matriz DAFO, las amenazas y las debilidades se colocan:",opts:["En la parte inferior del cuadro, por ser positivas","A la izquierda del cuadro, por ser internas","En la parte superior del cuadro, por considerarse negativas","A la derecha del cuadro, por ser externas"],ans:"c"},
+      {q:"Las soft skills se refieren a:",opts:["Conocimientos tecnicos adquiridos mediante formacion reglada","Titulaciones oficiales y certificados profesionales","Habilidades exclusivamente relacionadas con el manejo de herramientas informaticas","Caracteristicas personales, sociales y de comunicacion que influyen en la interaccion y el desempeno laboral"],ans:"d"},
+      {q:"Cual de los siguientes es un ejemplo de soft skill?",opts:["Programacion en Python","Contabilidad avanzada","Inteligencia emocional","Manejo de maquinaria industrial"],ans:"c"},
+      {q:"Segun la metodologia SMART, los objetivos profesionales deben ser:",opts:["Especificos, Medibles, Alcanzables, Relevantes y con limite de Tiempo","Simples, Moderados, Amplios, Rapidos y Temporales","Sencillos, Motivadores, Actuales, Reales y Totales","Sociales, Materiales, Adaptativos, Rentables y Tecnologicos"],ans:"a"},
+      {q:"Una meta profesional es:",opts:["Un deseo vago sobre el futuro laboral","Un objetivo especifico con el que una persona se fija en su carrera laboral","Un requisito impuesto por la empresa contratante","Una obligacion legal del trabajador"],ans:"b"},
+      {q:"El autoconocimiento en el contexto de la orientacion laboral es:",opts:["Un proceso opcional y poco relevante para la busqueda de empleo","Una etapa que solo puede ser guiada por un orientador profesional","Un analisis exclusivamente de las habilidades tecnicas","El punto de partida del proceso de orientacion"],ans:"d"},
+      {q:"En el analisis DAFO, las oportunidades son:",opts:["Factores internos positivos que dependen de la persona","Factores internos negativos que limitan la consecucion de objetivos","Factores externos positivos que se presentan como ventajosos y que impulsan el logro de los objetivos","Factores externos negativos que no dependen de la persona"],ans:"c"},
+      {q:"El itinerario formativo y profesional consiste en:",opts:["Un conjunto de acciones formativas programadas y ordenadas para favorecer la adquisicion de competencias profesionales","Un listado de empresas donde se desea trabajar","Una lista de contactos profesionales del sector","El historial de notas academicas de una persona"],ans:"a"},
+      {q:"El Catalogo Nacional de Cualificaciones Profesionales:",opts:["Es un registro de empresas que ofrecen empleo en Espana","Ordena las cualificaciones profesionales susceptibles de reconocimiento y acreditacion identificadas en el sistema productivo","Recoge unicamente los titulos universitarios oficiales","Es un documento que elabora cada comunidad autonoma de forma independiente"],ans:"b"},
+      {q:"Cuantas cualificaciones contiene el Catalogo Nacional de Cualificaciones Profesionales, y en cuantas familias profesionales se organizan?",opts:["500 cualificaciones en 20 familias","900 cualificaciones en 30 familias","756 cualificaciones en 26 familias profesionales","600 cualificaciones en 15 familias profesionales"],ans:"c"},
+      {q:"El proposito principal de un curriculum vitae es:",opts:["Sustituir la entrevista de trabajo","Obtener una entrevista de trabajo","Demostrar que se domina la informatica","Cumplir un requisito legal para trabajar"],ans:"b"},
+      {q:"Antes de la entrevista, el curriculum cumple la funcion de:",opts:["Servir como contrato provisional entre empleador y candidato","Reemplazar la carta de presentacion","Garantizar la contratacion inmediata del postulante","Proporcionar a los empleadores potenciales una vision general de la trayectoria profesional y las calificaciones del candidato"],ans:"d"},
+      {q:"La forma cronologica inversa de organizar el curriculum consiste en:",opts:["Ordenar la informacion desde lo mas reciente a lo mas alejado en el tiempo","Agrupar los datos por funciones o tareas desarrolladas","Ordenar la informacion desde lo mas antiguo a lo mas reciente","Presentar los datos sin ningun orden establecido"],ans:"a"},
+      {q:"El curriculum funcional organiza los datos atendiendo a:",opts:["El orden cronologico directo de las experiencias","Las actividades, funciones o tareas desarrolladas en los puestos desempenados, agrupandolos por experiencias","La importancia economica de cada puesto de trabajo","Las preferencias personales del candidato sin estructura definida"],ans:"b"},
+      {q:"Cuales son los apartados que nunca deben faltar en un curriculum?",opts:["Hobbies, referencias y pretensiones salariales","Fotografia, redes sociales y estado civil","Datos personales y de contacto, formacion y experiencia","Idiomas, carnet de conducir y disponibilidad horaria"],ans:"c"},
+      {q:"Respecto al curriculum, se recomienda:",opts:["Utilizar el mismo CV para todas las ofertas sin modificarlo","Incluir jergas y tecnicismos para parecer mas profesional","Exagerar la experiencia para destacar sobre otros candidatos","Preparar un CV ajustado a cada oferta, destacando lo mas relevante para el reclutador"],ans:"d"},
+      {q:"Que se recomienda sobre la honestidad en el curriculum?",opts:["La informacion debe ser precisa y verificable, y se desaconseja mentir sobre experiencia o habilidades","Es aceptable exagerar ligeramente las habilidades","Se puede omitir toda la informacion desfavorable","Solo es importante ser honesto en la seccion de formacion academica"],ans:"a"},
+      {q:"Ante una entrevista de trabajo, respecto a la indumentaria se aconseja:",opts:["Vestir siempre de manera casual para mostrar naturalidad","El atuendo debe estar acorde con la cultura de la empresa y, ante la duda, es mejor vestir de forma mas formal que casual","No importa la vestimenta, solo cuenta la preparacion","Llevar ropa deportiva para transmitir energia"],ans:"b"},
+      {q:"Despues de la entrevista, se recomienda:",opts:["Enviar un correo electronico de agradecimiento y reiterar el interes por el puesto","Llamar insistentemente al reclutador para conocer el resultado","No contactar con la empresa bajo ninguna circunstancia","Publicar en redes sociales los detalles de la entrevista"],ans:"a"},
+      {q:"En el caso practico de Mario, cual es la metodologia recomendada para establecer sus metas profesionales?",opts:["Metodologia Agile","Metodologia Lean","Metodologia SMART","Metodologia Scrum"],ans:"c"},
+      {q:"Las fortalezas en el analisis DAFO son:",opts:["Factores externos positivos que no dependen de la persona","Factores internos positivos que favorecen y facilitan la consecucion de los objetivos y dependen de la persona","Factores externos negativos que suponen una barrera","Factores internos negativos que limitan al individuo"],ans:"b"},
+      {q:"Con relacion a la Formacion Profesional en Espana, cuantos ciclos formativos de grado superior existen actualmente?",opts:["28","60","175","89"],ans:"d"},
+      {q:"Para establecer el itinerario profesional y formativo, el primer paso es:",opts:["La eleccion del sector donde se desea trabajar, asi como del nivel de responsabilidad al que se desea llegar","Determinar los cursos necesarios para alcanzar las metas","Realizar una autoevaluacion de conocimientos y experiencia","Establecer el itinerario formativo"],ans:"a"},
+      {q:"Por que es importante investigar sobre la empresa antes de acudir a una entrevista de trabajo?",opts:["No es importante, lo relevante es hablar solo de uno mismo","Solo es necesario si la empresa es muy grande","Porque pueden preguntarte por ello y permite mostrar un interes genuino e incluso realizar preguntas sobre la entidad","Unicamente para saber el salario que ofrecen"],ans:"c"},
+      {q:"La autoorientacion profesional es un proceso que se caracteriza por ser:",opts:["Estatico y puntual, se realiza una sola vez en la vida","Dinamico y continuo","Exclusivo de personas desempleadas","Obligatorio y regulado por ley"],ans:"b"},
+      {q:"Cual de las siguientes NO es una recomendacion para la elaboracion del curriculum?",opts:["Mantener un formato claro y organizado","Utilizar palabras clave relevantes para la industria o el puesto","Utilizar colores estridentes para llamar la atencion del reclutador","Revisar el documento en busca de errores ortograficos antes de enviarlo"],ans:"c"},
+      {q:"Durante la entrevista de trabajo, el curriculum cumple la funcion de:",opts:["Servir como documento legal vinculante entre candidato y empresa","Sustituir las respuestas verbales del candidato","Demostrar que el candidato sabe utilizar programas de diseno","Focalizar la atencion sobre los aspectos mas relevantes de la persona postulante, como sus conocimientos, habilidades y bagaje profesional"],ans:"d"}
+    ]
+  },
+  4: {
+    nombre: "Marca personal",
+    preguntas: [
+      {q:"En el contexto de la busqueda de empleo, la marca personal se define como:",opts:["El logotipo y los colores que una persona usa en sus redes sociales","La identidad profesional unica que incluye habilidades, experiencia, valores, personalidad y logros","El numero de seguidores que una persona tiene en redes sociales","El salario que un profesional solicita en sus candidaturas"],ans:"b"},
+      {q:"Construir una marca personal solida puede aumentar:",opts:["Unicamente la visibilidad del candidato","Solo la credibilidad ante los empleadores","La visibilidad, la credibilidad y el atractivo para los empleadores","Exclusivamente las posibilidades de conseguir un ascenso interno"],ans:"c"},
+      {q:"La identidad profesional, como aspecto de la marca personal, ayuda a:",opts:["Conseguir automaticamente un puesto de trabajo","Eliminar la necesidad de un curriculum vitae","Aumentar el numero de contactos en redes sociales sin esfuerzo","Crear una imagen clara y coherente del candidato"],ans:"d"},
+      {q:"La diferenciacion en la marca personal consiste en:",opts:["Identificar que hace unico al candidato y como puede destacarse entre otros","Copiar las estrategias de los profesionales mas exitosos del sector","Cambiar frecuentemente de imagen para llamar la atencion","Tener mas titulaciones que el resto de candidatos"],ans:"a"},
+      {q:"La red de contactos en la marca personal es fundamental para:",opts:["Publicar contenido viral en redes sociales","Obtener informacion sobre oportunidades laborales y recibir recomendaciones","Sustituir la formacion academica del candidato","Evitar la necesidad de preparar entrevistas de trabajo"],ans:"b"},
+      {q:"La marca personal digital se refiere a:",opts:["Tener exclusivamente un perfil en LinkedIn","La cantidad de publicaciones realizadas en internet","La representacion online de una persona, incluyendo su identidad, reputacion y percepcion publica","El uso exclusivo de aplicaciones moviles para buscar empleo"],ans:"c"},
+      {q:"Cual de las siguientes plataformas se menciona como red social profesional clave para la marca personal digital:",opts:["WhatsApp","Telegram","Pinterest","LinkedIn"],ans:"d"},
+      {q:"Crear y compartir contenido relevante relacionado con el ambito de experiencia profesional puede incluir:",opts:["Solo publicaciones en blogs","Publicaciones en blogs, articulos, videos, podcast y otros medios","Exclusivamente videos de entretenimiento","Unicamente articulos en revistas impresas"],ans:"b"},
+      {q:"La optimizacion de la visibilidad en motores de busqueda en la marca personal digital consiste en:",opts:["Pagar publicidad en Google para aparecer primero","Crear multiples cuentas en la misma red social","Asegurarse de que la presencia en linea sea facilmente localizable mediante la optimizacion del perfil","Publicar contenido con muchas palabras clave sin relevancia"],ans:"c"},
+      {q:"La consistencia y autenticidad en la marca personal digital implica:",opts:["Mantener una voz y una imagen coherentes en todas las plataformas digitales","Cambiar de estilo segun la red social utilizada","Imitar el estilo de profesionales exitosos del sector","Publicar el mismo contenido en todas las redes sin adaptarlo"],ans:"a"},
+      {q:"La gestion de la reputacion online incluye:",opts:["Ignorar los comentarios negativos para no dar importancia","Eliminar todas las redes sociales ante una critica","Crear perfiles falsos para generar comentarios positivos","Monitorear regularmente lo que se dice en linea y responder de manera adecuada"],ans:"d"},
+      {q:"En el caso practico de Juan, cual es el primer aspecto que deberia considerar antes de crear su marca personal:",opts:["Crear un sitio web profesional","Reflexionar sobre su identidad profesional","Inscribirse en todas las redes sociales posibles","Buscar empleo inmediatamente sin preparacion previa"],ans:"b"},
+      {q:"El termino \"personal branding\" se refiere a:",opts:["La creacion de un logotipo personal","El diseno de tarjetas de visita","La gestion de la marca personal","La publicidad pagada en redes sociales"],ans:"c"},
+      {q:"El valor de marca personal se basa fundamentalmente en:",opts:["La cantidad de experiencia laboral acumulada","El numero de titulaciones academicas obtenidas","La confianza, la credibilidad y el reconocimiento en el mercado laboral","La capacidad de memorizar datos tecnicos del sector"],ans:"c"},
+      {q:"Cual de los siguientes NO es un aspecto significativo del valor de marca en el personal branding:",opts:["Reputacion","Diferenciacion","Improvisacion","Consistencia"],ans:"c"},
+      {q:"La visibilidad como aspecto del valor de marca se puede aumentar mediante:",opts:["Evitar la participacion en eventos para mantener un perfil bajo","Participar en eventos, publicar contenido relevante y mantener presencia activa en redes sociales","Centrarse unicamente en la formacion academica","Reducir al minimo las interacciones profesionales"],ans:"b"},
+      {q:"El aspecto de \"impacto y resultados\" en el valor de marca se vincula a:",opts:["La cantidad de horas trabajadas por semana","El numero de entrevistas realizadas","La capacidad para generar impacto y entregar resultados tangibles","La antiguedad en un puesto de trabajo"],ans:"c"},
+      {q:"Los tres momentos fundamentales para crear una marca personal efectiva son:",opts:["Formacion, experiencia y contactos","Curriculum, carta de presentacion y entrevista","Planificacion, ejecucion y control","Autoconocimiento, estrategia y visibilidad"],ans:"d"},
+      {q:"El autoconocimiento en la creacion de la marca personal implica:",opts:["Reflexionar acerca del perfil profesional propio, habilidades, destrezas y diferenciacion","Conocer a fondo las empresas donde se quiere trabajar","Estudiar las marcas personales de la competencia","Memorizar las tendencias del mercado laboral"],ans:"a"},
+      {q:"La fase de estrategia en la creacion de la marca personal implica:",opts:["Publicar contenido diariamente en todas las redes sociales","Definir donde se quiere llegar y las herramientas para conseguirlo","Crear un curriculum vitae extenso y detallado","Asistir al mayor numero posible de entrevistas de trabajo"],ans:"b"},
+      {q:"Que significa PUV en el contexto de la estrategia de marca personal:",opts:["Plan Unico de Ventas","Programa Universal de Visibilidad","Propuesta de Valor Unica","Perfil Unificado Virtual"],ans:"c"},
+      {q:"La definicion de la audiencia objetivo en la estrategia de marca personal es importante porque:",opts:["Permite reducir el tiempo dedicado a la busqueda de empleo","Es un requisito obligatorio para crear un perfil en LinkedIn","Permite adaptar el mensaje y la imagen a las necesidades de esa audiencia para construir una conexion significativa","Ayuda a eliminar a la competencia directa"],ans:"c"},
+      {q:"En la estrategia de contenido para la marca personal, el contenido debe ser:",opts:["Copiado de fuentes reconocidas para ganar credibilidad","General y dirigido a todo tipo de publico sin distincion","Breve y sin profundidad para facilitar su consumo","Autentico, unico, de alta calidad y cautivador, relacionado con la especialidad profesional"],ans:"d"},
+      {q:"El paso de \"evaluacion y ajuste continuo\" en la estrategia de marca personal implica prestar atencion a:",opts:["Metricas de rendimiento como el engagement en redes sociales, trafico web u oportunidades profesionales generadas","Exclusivamente el numero de seguidores en redes sociales","La opinion de familiares y amigos sobre la imagen profesional","Los resultados economicos obtenidos en el ultimo ano"],ans:"a"},
+      {q:"Segun el tema, cuantos pasos componen la estrategia para la creacion de la marca personal:",opts:["Tres","Cinco","Siete","Diez"],ans:"c"},
+      {q:"La mentoria como consejo para promocionar la marca personal consiste en:",opts:["Contratar a un profesional experimentado que gestione la marca","Compartir experiencia con profesionales menos experimentados para construir reputacion como lider","Buscar un mentor que dirija toda la estrategia de marca","Asistir a cursos de liderazgo empresarial"],ans:"b"},
+      {q:"En el caso practico de Vanesa, ella trabaja en el campo del:",opts:["Sector editorial","Sector tecnologico","Marketing digital","Recursos humanos"],ans:"c"},
+      {q:"Segun la resolucion del caso practico de la unidad, Fidel tiene formacion y experiencia en:",opts:["El sector tecnologico","El marketing digital","El sector editorial","La informatica"],ans:"c"},
+      {q:"Que redes sociales se mencionan como emergentes para compartir logros y pensamientos en el campo laboral, ademas de LinkedIn:",opts:["Snapchat y Telegram","Reddit y Discord","Instagram y TikTok","YouTube y Twitch"],ans:"c"},
+      {q:"La imagen profesional como consejo para promocionar la marca personal incluye:",opts:["Solo la apariencia fisica en las entrevistas presenciales","Unicamente el diseno del curriculum vitae","La presencia en linea, interacciones personales, marca visual y comunicacion escrita y verbal","Exclusivamente las fotos de perfil en redes sociales"],ans:"c"}
+    ]
+  },
+  5: {
+    nombre: "Emprendimiento y habilidades sociales",
+    preguntas: [
+      {q:"Que es el emprendimiento segun el contenido del tema?",opts:["La capacidad de trabajar en equipo dentro de una empresa ya consolidada","El proceso de identificar, desarrollar y llevar a cabo nuevas ideas, proyectos o negocios con el objetivo de crear valor economico, social o cultural","La habilidad de gestionar unicamente las emociones propias en el entorno laboral","El conjunto de tecnicas para mejorar la productividad individual sin asumir riesgos"],ans:"b"},
+      {q:"Como se denominan las habilidades sociales en el contexto del empleo?",opts:["Hardskills","Competencias tecnicas","Destrezas operativas","Softskills"],ans:"d"},
+      {q:"Cual de las siguientes NO es una habilidad social mencionada en la definicion del tema?",opts:["Comunicacion verbal y no verbal","Programacion informatica","Empatia y escucha activa","Negociacion y resolucion de conflictos"],ans:"b"},
+      {q:"Segun el tema, cuantas cuestiones principales se deben considerar en la relacion entre emprendimiento y habilidades sociales?",opts:["Cinco","Cuatro","Tres","Dos"],ans:"c"},
+      {q:"Que permite la interaccion efectiva al emprendedor?",opts:["Comunicarse de manera clara, persuadir, negociar y resolver conflictos","Evitar el contacto con clientes y proveedores","Delegar todas las responsabilidades en su equipo","Centrarse exclusivamente en los aspectos financieros del negocio"],ans:"a"},
+      {q:"La construccion de relaciones y networking es vital para el emprendedor porque:",opts:["Permite evitar la competencia directa con otras empresas","Sustituye la necesidad de tener un buen producto o servicio","Elimina por completo los riesgos del emprendimiento","Puede proporcionar oportunidades de negocio, apoyo y recursos adicionales"],ans:"d"},
+      {q:"Cual de las siguientes habilidades sociales para el emprendimiento se destaca especialmente en el tema por su importancia?",opts:["La creatividad artistica","La gestion de conflictos","La contabilidad financiera","La gestion de redes sociales"],ans:"b"},
+      {q:"Segun el tema, que diferencia existe entre un problema y un conflicto?",opts:["Son exactamente sinonimos en todos los contextos","El problema es subjetivo y el conflicto es objetivo","El problema es algo objetivo que requiere solucion, mientras que el conflicto es un desacuerdo subjetivo entre partes","El conflicto solo ocurre en el ambito personal, nunca en el profesional"],ans:"c"},
+      {q:"Que papel juega el ego en el conflicto segun el contenido del tema?",opts:["Facilita la resolucion pacifica del conflicto","No tiene ninguna influencia en los conflictos","Provoca que la interaccion entre ambas partes se produzca de forma agresiva","Ayuda a las partes a llegar a acuerdos mas rapidamente"],ans:"c"},
+      {q:"Cuales son las habilidades sociales para el emprendimiento que se mencionan en el esquema del tema?",opts:["Liderazgo, comunicacion, trabajo en equipo, productividad, gestion de conflictos, cambio y mejora continua, e inteligencia emocional","Solo liderazgo y comunicacion","Unicamente productividad e inteligencia emocional","Marketing, ventas, finanzas y logistica"],ans:"a"},
+      {q:"La productividad en el emprendimiento se refiere a:",opts:["Trabajar el mayor numero de horas posible sin descanso","Producir grandes cantidades de producto sin importar la calidad","La capacidad del emprendedor para utilizar eficientemente sus recursos, tiempo y energia con el fin de lograr sus objetivos","Delegar todas las tareas para no hacer ningun esfuerzo personal"],ans:"c"},
+      {q:"Que es la eficiencia segun el tema?",opts:["La capacidad de conseguir los resultados deseados o lograr los propositos establecidos","La capacidad de realizar una tarea utilizando la menor cantidad de recursos posibles","La habilidad para motivar a los miembros del equipo","La destreza para comunicarse de manera efectiva con los clientes"],ans:"b"},
+      {q:"En que se centra la efectividad?",opts:["En hacer las cosas correctamente y de manera optima con los minimos recursos","En trabajar mas horas que la competencia","En hacer las cosas correctas para alcanzar los objetivos","En reducir costes a toda costa sin importar los resultados"],ans:"c"},
+      {q:"Segun el tema, planificar se relaciona esencialmente con:",opts:["El \"como\" del proceso","El \"cuando\" del proceso","El \"quien\" del proceso","El \"que\" del proceso"],ans:"d"},
+      {q:"Organizar, en el contexto de la productividad, se define esencialmente como:",opts:["El \"que\" del proceso","El \"como\" del proceso","El \"por que\" del proceso","El \"donde\" del proceso"],ans:"b"},
+      {q:"Con que metodologia se relaciona el establecimiento de objetivos segun el tema?",opts:["Metodologia Agile","Metodologia Scrum","Metodologia Kanban","Metodologia SMART"],ans:"d"},
+      {q:"Que es la resistencia al cambio?",opts:["La capacidad de adaptarse rapidamente a nuevas situaciones","La tendencia de algunos individuos a oponerse o evitar la adopcion de nuevas ideas, practicas o tecnologias","Una estrategia de innovacion empresarial muy efectiva","Un metodo de resolucion de conflictos en el ambito laboral"],ans:"b"},
+      {q:"La resistencia al cambio puede surgir debido a:",opts:["El exceso de formacion profesional","La alta inteligencia emocional del individuo","El temor a lo desconocido, la comodidad con el statu quo o la falta de comprension sobre los beneficios del cambio","La ambicion desmedida por obtener beneficios economicos"],ans:"c"},
+      {q:"Que es la zona de confort segun el tema?",opts:["Un espacio fisico del lugar de trabajo disenado para el descanso","Un estado mental donde una persona se siente segura y comoda, evitando riesgos y situaciones nuevas","Una fase del ciclo de Deming","Una tecnica de productividad para trabajar mejor"],ans:"b"},
+      {q:"El ciclo de Deming, tambien conocido como PDCA, consta de las siguientes fases:",opts:["Producir, Distribuir, Controlar, Analizar","Pensar, Disenar, Crear, Aplicar","Planificar, Hacer, Verificar, Actuar","Prevenir, Detectar, Corregir, Avanzar"],ans:"c"},
+      {q:"Cual es el objetivo de la mejora continua?",opts:["Aumentar de manera progresiva y sistematica la calidad de los procesos, productos y servicios","Mantener los procesos exactamente como estan para evitar errores","Reducir el numero de empleados para ahorrar costes","Cambiar completamente el modelo de negocio cada ano"],ans:"a"},
+      {q:"La inteligencia emocional en el emprendimiento se refiere a:",opts:["La capacidad de memorizar grandes cantidades de informacion sobre el mercado","La habilidad para obtener financiacion de inversores","La capacidad del emprendedor para reconocer, comprender y gestionar sus propias emociones y las de los demas","El conocimiento tecnico necesario para desarrollar productos innovadores"],ans:"c"},
+      {q:"Que permite la autoconciencia emocional a los emprendedores?",opts:["Evitar cualquier tipo de conflicto en el trabajo","Tomar decisiones mas conscientes y alineadas con sus metas y valores personales","Controlar las emociones de sus empleados","Eliminar completamente el estres laboral"],ans:"b"},
+      {q:"El autocontrol en el contexto de la inteligencia emocional permite al emprendedor:",opts:["Dominar a los miembros de su equipo","Ignorar las opiniones de los demas","Evitar asumir cualquier tipo de riesgo empresarial","Gestionar el estres, la frustracion y la presion de manera efectiva, manteniendo la calma y tomando decisiones racionales"],ans:"d"},
+      {q:"Por que es importante la empatia para un emprendedor?",opts:["Porque le permite imponer su vision sin tener en cuenta a los demas","Porque le ayuda a evitar la toma de decisiones dificiles","Porque le permite entender las emociones y perspectivas de los demas, construyendo relaciones solidas","Porque elimina la necesidad de comunicacion verbal"],ans:"c"},
+      {q:"La resiliencia en el emprendimiento ayuda al emprendedor a:",opts:["Mantenerse resiliente frente a la adversidad, aprender de los fracasos y seguir adelante con determinacion","Evitar cualquier situacion que pueda generar fracaso","Abandonar rapidamente los proyectos que no funcionan a corto plazo","No asumir nunca riesgos economicos"],ans:"a"},
+      {q:"Cual de las siguientes NO es una caracteristica comun en las personas emprendedoras segun el tema?",opts:["Pasion y confianza en si misma","Constancia y capacidad de planificacion","Aversion total al riesgo y preferencia por la zona de confort","Creatividad e innovacion"],ans:"c"},
+      {q:"Segun el tema, que implica el concepto de \"sin miedo al fracaso\" para un emprendedor?",opts:["Que el emprendimiento no tiene ningun riesgo asociado","Que se debe dejar de lado el miedo y asumir que al menos merecera la pena intentarlo","Que el fracaso es imposible si se tienen buenas habilidades sociales","Que los emprendedores nunca fracasan"],ans:"b"},
+      {q:"En el caso practico de Teresa, ella se enfrenta al desafio de:",opts:["Crear un nuevo producto tecnologico revolucionario","Conseguir financiacion de un banco para su empresa","Mejorar la dinamica del equipo y promover un ambiente de trabajo mas colaborativo y positivo","Reducir la plantilla de su empresa para ahorrar costes"],ans:"c"},
+      {q:"La psicologia positiva, mencionada en el tema, estudia:",opts:["Unicamente los trastornos mentales y sus tratamientos","Emociones positivas como la curiosidad, el asombro o el agradecimiento, y fortalezas como el optimismo, la creatividad, la gratitud, la sabiduria o la resiliencia","Exclusivamente las tecnicas de productividad empresarial","Los metodos de seleccion de personal en las empresas"],ans:"b"}
+    ]
+  },
+  6: {
+    nombre: "Comunicacion y trabajo en equipo",
+    preguntas: [
+      {q:"Segun Paul Watzlawick, cual de las siguientes afirmaciones sobre la comunicacion es correcta?",opts:["La comunicacion solo ocurre cuando se utiliza el lenguaje verbal","Es posible no comunicar si uno se lo propone","Es inevitable comunicar cuando se interactua con otros","La comunicacion solo tiene un componente de contenido"],ans:"c"},
+      {q:"Cual es la definicion correcta de comunicacion segun el tema?",opts:["El proceso exclusivo de transmision de informacion escrita","El intercambio de informacion, ideas, sentimientos o mensajes entre individuos o grupos","La transmision unidireccional de datos entre maquinas","El proceso de codificacion de mensajes sin necesidad de receptor"],ans:"b"},
+      {q:"La comunicacion paralinguistica se refiere a:",opts:["La transmision de informacion a traves de palabras habladas o escritas","El intercambio de mensajes mediante gestos y expresiones faciales","El tono de voz, el ritmo, la entonacion y el volumen, entre otros elementos","El uso exclusivo de simbolos y senales visuales"],ans:"c"},
+      {q:"En el proceso comunicativo, el feedback o retroalimentacion implica:",opts:["La eliminacion del ruido en la comunicacion","La seleccion del canal mas adecuado","La codificacion del mensaje por parte del emisor","La bidireccionalidad en la comunicacion, es decir, la respuesta del receptor"],ans:"d"},
+      {q:"Cual de los siguientes NO es un componente del proceso comunicativo?",opts:["El emisor","La competitividad","El contexto","El canal"],ans:"b"},
+      {q:"El \"ruido\" en el proceso comunicativo se refiere a:",opts:["Cualquier interferencia que distorsione la transmision o recepcion del mensaje","El volumen excesivo de la voz del emisor","La falta de interes del receptor","Un tipo de comunicacion no verbal"],ans:"a"},
+      {q:"Que tipo de comunicacion se centra mas en \"como se dice algo\" que en \"lo que se dice\"?",opts:["Comunicacion verbal","Comunicacion no verbal","Comunicacion escrita","Comunicacion paralinguistica"],ans:"d"},
+      {q:"Segun el tema, cada acto de comunicacion tiene un doble componente. Cuales son?",opts:["Uno de contenido y otro de relacion","Uno verbal y otro no verbal","Uno de emision y otro de recepcion","Uno escrito y otro oral"],ans:"a"},
+      {q:"El \"codigo\" en el proceso comunicativo se define como:",opts:["El medio fisico por el cual se transmite la informacion","La informacion transmitida por el emisor","El sistema de signos utilizado por el emisor para codificar el mensaje","El conjunto de circunstancias que rodean el acto comunicativo"],ans:"c"},
+      {q:"En el ambito del emprendimiento, una comunicacion clara y persuasiva es esencial para:",opts:["Evitar cualquier tipo de conflicto interno","Transmitir la vision del negocio y establecer relaciones con inversores y clientes","Sustituir el trabajo en equipo","Eliminar la necesidad de liderazgo"],ans:"b"},
+      {q:"La escucha activa implica:",opts:["Escuchar solo las palabras del interlocutor sin atender a las emociones","Interrumpir frecuentemente para demostrar interes","Prestar atencion completa y comprensiva, mostrando interes genuino y empatia","Hablar antes de escuchar para guiar la conversacion"],ans:"c"},
+      {q:"Cual de los siguientes es un consejo para mejorar la habilidad de escucha?",opts:["Interrumpir constantemente al interlocutor para mostrar interes","Hablar antes de escuchar para establecer el tema","Ignorar los silencios ya que no aportan informacion","Parafrasear de vez en cuando lo que se acaba de escuchar"],ans:"d"},
+      {q:"Un grupo de trabajo se diferencia de un equipo de trabajo en que:",opts:["En el grupo los roles y funciones estan claramente definidos","En el grupo prevalece un objetivo comun compartido","En el grupo los objetivos individuales predominan","En el grupo hay una relacion de interdependencia entre los miembros"],ans:"c"},
+      {q:"Cual de las siguientes es una caracteristica de un equipo de trabajo?",opts:["Los roles y funciones de sus miembros no estan claramente definidos","Los objetivos individuales predominan sobre los colectivos","No hay relacion de dependencia o interdependencia","Hay una relacion de interdependencia entre los miembros"],ans:"d"},
+      {q:"En un equipo de trabajo, el exito se considera:",opts:["Individual","Colectivo","Del lider exclusivamente","Independiente de los miembros"],ans:"b"},
+      {q:"Cual de los siguientes NO es un comportamiento valorado en el trabajo en equipo?",opts:["Mantener la cohesion del equipo frente a desafios","Priorizar los intereses individuales sobre los del equipo","Comunicar ideas y opiniones de manera asertiva","Reconocer y valorar las contribuciones de los demas"],ans:"b"},
+      {q:"El trabajo en equipo fomenta, entre otros aspectos:",opts:["La colaboracion, la creatividad, la eficiencia y el apoyo mutuo","La competencia individual y el trabajo aislado","La dependencia absoluta del lider","La eliminacion de cualquier tipo de conflicto"],ans:"a"},
+      {q:"Cual de las siguientes es una ventaja del trabajo en equipo?",opts:["Toma de decisiones siempre rapida","Mayor creatividad e innovacion gracias a la colaboracion","Eliminacion total de conflictos interpersonales","Igualdad absoluta en la contribucion de todos los miembros"],ans:"b"},
+      {q:"Cual de las siguientes es una desventaja del trabajo en equipo?",opts:["Mayor eficiencia en la realizacion de proyectos","Diversidad de habilidades y perspectivas","Conflictos interpersonales por diferencias de opinion o choques de personalidad","Desarrollo personal y profesional de los miembros"],ans:"c"},
+      {q:"La desventaja de \"toma de decisiones lenta\" en el trabajo en equipo se debe a:",opts:["La falta de habilidades de los miembros","La necesidad de llegar a un consenso o la falta de claridad en roles y responsabilidades","El exceso de creatividad del grupo","La ausencia total de liderazgo en cualquier equipo"],ans:"b"},
+      {q:"El liderazgo se define como:",opts:["La capacidad de trabajar de forma individual y autonoma","La habilidad de imponer decisiones sin considerar a los demas","La capacidad de guiar a otros para lograr un objetivo comun","El control absoluto sobre todas las actividades de una empresa"],ans:"c"},
+      {q:"En el liderazgo autocratico, el lider:",opts:["Consulta a todos los miembros del equipo antes de decidir","Toma decisiones sin consultar al equipo","Delega todas las decisiones en el equipo","No toma ninguna decision"],ans:"b"},
+      {q:"Segun el tema, que tipo de enfoque de liderazgo tiende a ser mas efectivo en entornos emprendedores?",opts:["El liderazgo autocratico","Un enfoque individualista y jerarquico","Un enfoque mas colaborativo y participativo","Un enfoque sin ninguna estructura organizativa"],ans:"c"},
+      {q:"Cual de los siguientes es un consejo clave para el liderazgo en el emprendimiento?",opts:["Evitar dar retroalimentacion a los miembros del equipo","Centralizar todas las decisiones en una sola persona","Ignorar las fortalezas individuales de los miembros","Desarrollar habilidades de comunicacion efectiva"],ans:"d"},
+      {q:"En la resolucion del caso practico de Julia, se concluye que para superar los desafios de su empresa necesita:",opts:["Trabajar de forma totalmente individual","Implementar practicas de comunicacion efectiva, establecer roles claros y mejorar sus habilidades de liderazgo","Evitar celebrar reuniones con su equipo","Eliminar los canales de comunicacion para reducir conflictos"],ans:"b"},
+      {q:"El \"canal\" en el proceso comunicativo se define como:",opts:["La informacion transmitida por el emisor","El medio fisico por el cual se transmite la informacion","El sistema de signos utilizado para codificar el mensaje","La respuesta del receptor al mensaje"],ans:"b"},
+      {q:"El \"contexto\" en el proceso comunicativo se refiere a:",opts:["El conjunto de circunstancias temporales, espaciales y socioculturales que rodean el acto comunicativo","El medio fisico por el que se transmite el mensaje","La respuesta del receptor ante el mensaje","El sistema de signos utilizado por el emisor"],ans:"a"},
+      {q:"Cual de los siguientes consejos para el liderazgo menciona \"servir como ejemplo para los demas miembros del equipo\"?",opts:["Desarrollar habilidades de comunicacion efectiva","Ser un modelo a seguir","Inspirar y motivar","Fomentar la colaboracion"],ans:"b"},
+      {q:"Segun el tema, sin retroalimentacion (feedback), la comunicacion:",opts:["Se convierte en comunicacion paralinguistica","Es mas eficiente y rapida","No puede ser efectiva, y solo se transmitira informacion","Mejora automaticamente su calidad"],ans:"c"},
+      {q:"Cual de las siguientes herramientas es una de las mas utilizadas en los equipos de trabajo segun el tema?",opts:["El correo electronico","Las redes sociales","Las aplicaciones de mensajeria","La reunion"],ans:"d"}
+    ]
+  },
+  7: {
+    nombre: "Gestion del tiempo",
+    preguntas: [
+      {q:"La gestion del tiempo en el ambito laboral permite principalmente:",opts:["Aumentar el numero de empleados necesarios en un proyecto","Maximizar la productividad, priorizando tareas y minimizando el desperdicio de recursos","Eliminar por completo el estres laboral","Reducir la comunicacion entre los miembros del equipo"],ans:"b"},
+      {q:"La procrastinacion se define como:",opts:["La capacidad de realizar varias tareas al mismo tiempo","Un metodo de organizacion del trabajo muy eficaz","El acto de posponer o retrasar tareas o responsabilidades, optando por actividades menos importantes o mas placenteras","Una tecnica de gestion del tiempo recomendada por expertos"],ans:"c"},
+      {q:"Cual de las siguientes NO es una razon por la que la gestion del tiempo es crucial en el ambito laboral?",opts:["Eficiencia","Cumplimiento de plazos","Aumento automatico del salario","Reduccion del estres"],ans:"c"},
+      {q:"La matriz de prioridades tambien es conocida como:",opts:["Matriz de Porter","Matriz DAFO","Matriz BCG","Matriz de Eisenhower"],ans:"d"},
+      {q:"Segun la matriz de prioridades, las tareas importantes y urgentes:",opts:["Pueden ser pospuestas sin problema","Deben ser delegadas a otros miembros del equipo","Son las de menor prioridad","Son criticas, requieren atencion inmediata y no se pueden posponer"],ans:"d"},
+      {q:"Las tareas no importantes pero urgentes, segun la matriz de Eisenhower:",opts:["Son las mas prioritarias del proyecto","Requieren atencion inmediata pero no contribuyen significativamente a los objetivos principales","Deben realizarse siempre en primer lugar","Nunca deben delegarse bajo ninguna circunstancia"],ans:"b"},
+      {q:"Para trabajar con la matriz de prioridades, en primer lugar es necesario:",opts:["Elaborar una lista con las tareas y acciones necesarias para alcanzar los objetivos establecidos","Contratar a un consultor externo","Eliminar todas las tareas urgentes","Realizar una reunion con todos los empleados de la empresa"],ans:"a"},
+      {q:"Las preguntas que ayudan a establecer el nivel de importancia y urgencia de cada tarea en la matriz de prioridades son:",opts:["\"Quien?\" y \"Donde?\"","\"Cuanto?\" y \"Como?\"","\"Que?\" y \"Por que?\"","\"Para que?\" y \"Cuando?\""],ans:"d"},
+      {q:"La metodologia Agile surgio como una alternativa a:",opts:["La metodologia Lean","El modelo Six Sigma","Los enfoques tradicionales de gestion de proyectos, como el modelo en cascada","El modelo de gestion por objetivos"],ans:"c"},
+      {q:"El modelo en cascada se caracteriza por:",opts:["Ser flexible y adaptable a los cambios","Permitir volver atras facilmente en cualquier fase","Un enfoque lineal y secuencial donde cada fase debe completarse antes de pasar a la siguiente","Dividir el proyecto en sprints cortos"],ans:"c"},
+      {q:"Cual de las siguientes es una caracteristica principal de la metodologia Agile?",opts:["Rigidez en los requisitos del proyecto","Entrega del producto unicamente al finalizar todo el desarrollo","Adaptabilidad, priorizando la capacidad de respuesta a los cambios en los requisitos","Trabajo individual sin colaboracion entre miembros del equipo"],ans:"c"},
+      {q:"En la metodologia Agile, los proyectos se dividen en:",opts:["Grandes bloques anuales de trabajo","Pequenas unidades que deben ser completadas y entregadas en periodos cortos, generalmente de pocas semanas","Dos unicas fases: planificacion y entrega","Departamentos funcionales independientes"],ans:"b"},
+      {q:"Cual de los siguientes NO es un marco de trabajo Agile?",opts:["Scrum","Kanban","Modelo en cascada","XP (Extreme Programming)"],ans:"c"},
+      {q:"La metodologia Agile comenzo a desarrollarse en el ambito de:",opts:["La construccion","La medicina","El derecho","El software"],ans:"d"},
+      {q:"Un aspecto distintivo de la metodologia Agile respecto a los equipos es:",opts:["El uso de equipos multidisciplinares con alto grado de motivacion y autonomia","La asignacion de tareas de forma individual sin colaboracion","La creacion de equipos de mas de cincuenta personas","La eliminacion de cualquier tipo de liderazgo"],ans:"a"},
+      {q:"En Agile, los ciclos de caracter corto y reiterado en los que trabajan los equipos se denominan:",opts:["Fases","Modulos","Iteraciones lineales","Sprints"],ans:"d"},
+      {q:"Cual es la secuencia basica correcta de actividades en un sprint de Agile?",opts:["Desarrollo, Entrega, Revision, Planificacion, Retrospectiva","Planificacion del sprint, Desarrollo, Revision, Retrospectiva, Entrega","Entrega, Retrospectiva, Planificacion, Desarrollo, Revision","Revision, Desarrollo, Planificacion, Entrega, Retrospectiva"],ans:"b"},
+      {q:"Una de las ventajas de fragmentar el trabajo en partes pequenas en Agile es que:",opts:["Se elimina la necesidad de reuniones","No se necesitan herramientas de gestion","Los contratiempos afectan solo a una parte del conjunto, permitiendo correcciones rapidas","Se reduce el numero de personas necesarias a una sola"],ans:"c"},
+      {q:"Para implementar la metodologia Agile, uno de los requisitos es:",opts:["Evitar cualquier tipo de reunion","Liderazgo y un cambio cultural en la empresa","Mantener la estructura tradicional sin modificaciones","Trabajar exclusivamente de forma individual"],ans:"b"},
+      {q:"En la metodologia Agile, las tareas solo pueden estar en uno de tres estados. Cuales son?",opts:["Facil, medio, dificil","Urgente, importante, secundaria","Pendiente, en proceso o completada","Abierta, cerrada, archivada"],ans:"c"},
+      {q:"Las reuniones diarias en la metodologia Agile:",opts:["Son opcionales y poco relevantes","Se realizan solo al final del proyecto","Duran varias horas y se centran en temas administrativos","Son un componente clave e imprescindible, generalmente al comienzo del dia"],ans:"d"},
+      {q:"Se recomienda que los equipos Agile no superen:",opts:["Las cinco personas","Las doce personas","Las cincuenta personas","Las cien personas"],ans:"b"},
+      {q:"Scrum es un marco de trabajo dentro de la metodologia Agile que se utiliza principalmente para:",opts:["Gestionar la contabilidad de la empresa","Realizar estudios de mercado","Gestionar proyectos complejos de desarrollo de software","Organizar eventos corporativos"],ans:"c"},
+      {q:"En Scrum, los sprints generalmente tienen una duracion de:",opts:["Un dia","Seis meses a un ano","Tres a seis meses","Dos a cuatro semanas"],ans:"d"},
+      {q:"El product backlog en Scrum es:",opts:["Una lista priorizada de todas las funcionalidades, mejoras o tareas pendientes del proyecto","El informe final del proyecto","Un documento exclusivo del product owner que nadie mas puede consultar","El acta de las reuniones diarias"],ans:"a"},
+      {q:"La reunion diaria en Scrum se denomina:",opts:["Sprint Review","Daily Scrum o stand-up","Sprint Planning","Retrospectiva del sprint"],ans:"b"},
+      {q:"En Scrum, el product owner es responsable de:",opts:["Facilitar el proceso y eliminar obstaculos","Desarrollar el codigo del software","Realizar las pruebas de calidad","Tomar decisiones sobre el producto"],ans:"d"},
+      {q:"El scrum master tiene como funcion principal:",opts:["Facilitar el proceso y eliminar obstaculos","Definir los requisitos del producto","Gestionar el presupuesto del proyecto","Realizar la entrega final al cliente"],ans:"a"},
+      {q:"Una de las desventajas de la procrastinacion es:",opts:["Mejorar la calidad del trabajo al disponer de mas tiempo","Aumentar la motivacion por la presion del ultimo momento","El aumento del estres, la disminucion de la productividad y la calidad del trabajo, asi como la acumulacion de tareas pendientes","Favorecer la creatividad al posponer las decisiones"],ans:"c"},
+      {q:"Segun la matriz de Eisenhower, las tareas importantes pero no urgentes:",opts:["Deben eliminarse inmediatamente","Son fundamentales para alcanzar los objetivos a largo plazo y requieren planificacion para evitar que se conviertan en urgentes","No requieren ninguna atencion","Deben delegarse siempre a otra persona"],ans:"b"}
+    ]
+  },
+  8: {
+    nombre: "Cultura emprendedora",
+    preguntas: [
+      {q:"La cultura emprendedora se define como:",opts:["El conjunto de valores, actitudes, comportamientos y practicas que promueven el espiritu emprendedor","Un conjunto de leyes que regulan la creacion de empresas","Un programa gubernamental de ayudas a emprendedores","La formacion academica necesaria para crear una empresa"],ans:"a"},
+      {q:"El emprendimiento por necesidad surge cuando:",opts:["Se identifica una oportunidad innovadora en el mercado","Una persona comienza un negocio por falta de opciones de empleo tradicionales","Se desea crear una empresa tecnologica","Se quiere abordar un problema social o ambiental"],ans:"b"},
+      {q:"El emprendimiento social se centra en:",opts:["La creacion de negocios con crecimiento masivo y rapido","La comercializacion de productos tecnologicos","Abordar problemas sociales o ambientales mediante la creacion de empresas","La creacion de un negocio basado en una oportunidad de mercado"],ans:"c"},
+      {q:"El intraemprendimiento consiste en:",opts:["Crear una empresa nueva desde cero sin experiencia previa","Invertir capital en startups tecnologicas","Copiar modelos de negocio exitosos de otras empresas","Innovar dentro de una organizacion establecida, donde los empleados desarrollan nuevas ideas"],ans:"d"},
+      {q:"Una de las razones por las que el intraemprendimiento es crucial para la innovacion es que:",opts:["Aprovecha el conocimiento interno de los empleados sobre procesos y necesidades del mercado","Elimina la necesidad de invertir en investigacion y desarrollo","Permite reducir los salarios de los trabajadores","Sustituye la necesidad de contratar personal cualificado"],ans:"a"},
+      {q:"Los hackatones en el contexto del intraemprendimiento son:",opts:["Reuniones para despedir empleados poco productivos","Concursos de ideas para trabajar en proyectos tecnologicos","Auditorias internas de la empresa","Programas de formacion obligatoria para directivos"],ans:"b"},
+      {q:"Dentro de los factores personales que influyen en el emprendimiento, la motivacion es fundamental porque:",opts:["Garantiza el exito empresarial en todos los casos","Permite obtener financiacion bancaria mas facilmente","Impulsa a superar desafios, persistir ante la adversidad y buscar oportunidades de crecimiento","Es un requisito legal para constituir una empresa"],ans:"c"},
+      {q:"El acceso a recursos y financiamiento es un factor de tipo:",opts:["Personal","Social","Cultural","Economico"],ans:"d"},
+      {q:"La personalidad juridica de una empresa es:",opts:["El reconocimiento legal que permite a la empresa actuar como entidad independiente del empresario, con derechos y obligaciones propios","La personalidad del empresario que la dirige","El numero de socios que componen la empresa","El capital minimo necesario para constituir la empresa"],ans:"a"},
+      {q:"El empresario individual o autonomo se caracteriza por:",opts:["Tener responsabilidad limitada al capital aportado","Responder de manera ilimitada y personal por las deudas de su negocio","Tributar por el impuesto de sociedades","Necesitar al menos dos socios para constituirse"],ans:"b"},
+      {q:"El autonomo tributa por:",opts:["El impuesto de sociedades","El impuesto de actividades economicas exclusivamente","El IRPF","El impuesto de transmisiones patrimoniales"],ans:"c"},
+      {q:"La comunidad de bienes requiere un minimo de:",opts:["1 socio","3 socios","5 personas","2 personas"],ans:"d"},
+      {q:"En una comunidad de bienes, los participantes son responsables frente a las deudas de la empresa:",opts:["De manera limitada al capital aportado","Solo con los bienes de la empresa","De manera ilimitada con su propio patrimonio","Sin ninguna responsabilidad personal"],ans:"c"},
+      {q:"La sociedad civil tiene la peculiaridad de que:",opts:["Siempre tiene personalidad juridica","Nunca tiene personalidad juridica","Solo tiene personalidad juridica si supera los 60.000 euros de capital","Podra tener o no personalidad juridica, segun si tiene objeto mercantil o no"],ans:"d"},
+      {q:"Las sociedades mercantiles pueden clasificarse segun su finalidad y gestion como:",opts:["Personalistas, capitalistas o de interes social","Grandes, medianas y pequenas","Nacionales, regionales y locales","Publicas, privadas y mixtas"],ans:"a"},
+      {q:"El capital social minimo para constituir una Sociedad de Responsabilidad Limitada (S.L.) es de:",opts:["3.000 euros","1 euro","2.000 euros","60.000 euros"],ans:"b"},
+      {q:"En una Sociedad de Responsabilidad Limitada (S.L.), el capital se divide en:",opts:["Acciones de libre venta","Cuotas sociales","Participaciones sociales indivisibles","Bonos negociables en bolsa"],ans:"c"},
+      {q:"El capital social minimo para constituir una Sociedad Anonima (S.A.) es de:",opts:["1 euro","3.000 euros","30.000 euros","60.000 euros"],ans:"d"},
+      {q:"Una diferencia clave entre la S.L. y la S.A. es que en la S.A.:",opts:["El capital se divide en acciones de libre venta que pueden negociarse en bolsa","Se necesita el permiso de todos los socios para vender las acciones","No se requiere capital minimo","Solo puede haber un socio"],ans:"a"},
+      {q:"La Sociedad Laboral se caracteriza porque:",opts:["Solo puede tener un socio","Los trabajadores tienen participacion en el capital social y en la gestion de la empresa","No tiene personalidad juridica","Tributa por el IRPF"],ans:"b"},
+      {q:"La Sociedad Cooperativa (S. Coop.) requiere un minimo de:",opts:["1 socio","2 socios","3 socios","5 socios"],ans:"c"},
+      {q:"La Sociedad Limitada Unipersonal (S.L.U.) se diferencia del autonomo en que:",opts:["No necesita inscripcion en ningun registro","Tiene responsabilidad ilimitada","Tributa por el IRPF","Goza de responsabilidad limitada al capital aportado"],ans:"d"},
+      {q:"La certificacion negativa del nombre se obtiene en:",opts:["La Agencia Tributaria","El Registro Mercantil Central","El Ayuntamiento","La Seguridad Social"],ans:"b"},
+      {q:"La certificacion negativa del nombre tiene una vigencia de:",opts:["Tres meses, renovables","Seis meses, no renovables","Un mes, no renovable","Un ano, renovable"],ans:"a"},
+      {q:"La solicitud del CIF provisional se realiza en:",opts:["El Registro Mercantil","El Ayuntamiento de la localidad","La Agencia Tributaria mediante el modelo 036","La Seguridad Social"],ans:"c"},
+      {q:"La escritura de constitucion debe firmarse como maximo en el siguiente plazo desde la certificacion negativa del nombre:",opts:["Un mes","Seis meses","Un ano","Tres meses"],ans:"b"},
+      {q:"Las empresas que facturan menos de 1.000.000 de euros al ano respecto al Impuesto de Actividades Economicas (IAE):",opts:["Deben pagar el impuesto completo","Estan exentas del alta en el IAE","No deben pagar ninguna cantidad por este impuesto, aunque el alta es obligatoria","Pagan una cantidad reducida"],ans:"c"},
+      {q:"La licencia de actividad o de apertura se solicita en:",opts:["La Agencia Tributaria","La Seguridad Social","El Registro Mercantil","El Ayuntamiento de la localidad"],ans:"d"},
+      {q:"El emprendimiento escalable se refiere a:",opts:["La creacion de negocios con potencial rapido y sostenible de crecimiento masivo, aprovechando tecnologias innovadoras","La apertura de pequenos negocios locales sin intencion de crecer","El emprendimiento motivado por la falta de empleo","La creacion de empresas sin animo de lucro"],ans:"a"},
+      {q:"Los empresarios individuales (autonomos), en relacion con la Seguridad Social, deben inscribirse en:",opts:["El Regimen General de la Seguridad Social","El censo de empresarios y retenedores","El Registro Mercantil Central","El Regimen Especial de Trabajadores Autonomos (RETA)"],ans:"d"}
+    ]
+  },
+  9: {
+    nombre: "Innovacion social y sostenibilidad",
+    preguntas: [
+      {q:"La innovacion social se refiere al desarrollo e implementacion de soluciones creativas y sostenibles para abordar desafios sociales, economicos o ambientales. Cual es su objetivo principal?",opts:["Maximizar los beneficios economicos de las empresas","Generar un impacto positivo en la sociedad y mejorar la calidad de vida de las personas","Reducir los costes operativos de las organizaciones","Aumentar la cuota de mercado de las empresas tecnologicas"],ans:"b"},
+      {q:"Quien propuso el modelo economico de la Economia del Bien Comun (EBC)?",opts:["Alexander Osterwalder","Eric Ries","Christian Felber","Adam Smith"],ans:"c"},
+      {q:"Cuantos Objetivos de Desarrollo Sostenible (ODS) comprende la Agenda 2030?",opts:["10","15","20","17"],ans:"d"},
+      {q:"La sostenibilidad en el contexto del emprendimiento se centra en:",opts:["Satisfacer las necesidades actuales sin comprometer la capacidad de las generaciones futuras para satisfacer las suyas propias","Obtener el maximo beneficio economico en el menor tiempo posible","Producir bienes de consumo a gran escala sin restricciones","Eliminar toda actividad empresarial que genere residuos"],ans:"a"},
+      {q:"Cual de los siguientes NO es un principio fundamental de la Economia del Bien Comun?",opts:["Dignidad humana y solidaridad","Sostenibilidad ecologica","Maximizacion del beneficio financiero individual","Democracia participativa"],ans:"c"},
+      {q:"En que ano fue respaldada la Agenda 2030 por los Estados miembros de las Naciones Unidas?",opts:["2010","2020","2015","2012"],ans:"c"},
+      {q:"Que significan las siglas ERP en el contexto tecnologico empresarial?",opts:["Estrategia de Recursos Productivos","Evaluacion de Rendimiento Profesional","Entorno de Responsabilidad Publica","Sistema de gestion empresarial (Enterprise Resource Planning)"],ans:"d"},
+      {q:"La justicia social en el ambito del emprendimiento implica:",opts:["Garantizar que solo los mas cualificados puedan emprender","Que todas las personas tengan acceso igualitario a recursos, apoyo y oportunidades para iniciar y desarrollar sus negocios","Priorizar a las grandes corporaciones frente a las pymes","Eliminar toda competencia en el mercado"],ans:"b"},
+      {q:"El modelo Canvas de triple capa es una adaptacion del Business Model Canvas de:",opts:["Christian Felber","Eric Ries","Alexander Osterwalder","Peter Drucker"],ans:"c"},
+      {q:"Cual de las siguientes NO es una capa del modelo Canvas de triple capa?",opts:["Capa de Propuesta de Valor Social","Capa de Logica de Impacto","Capa de Modelo de Negocio","Capa de Estrategia de Marketing Digital"],ans:"d"},
+      {q:"Que es un MVP en el modelo Lean Startup?",opts:["Un modelo de valor productivo","Una metodologia de ventas por internet","Un producto minimo viable para validar hipotesis clave sobre el mercado y el cliente","Un sistema de gestion del talento humano"],ans:"c"},
+      {q:"La transformacion digital se refiere al proceso de:",opts:["Sustituir a todos los empleados por sistemas automatizados","Integrar tecnologias de caracter digital en todos los aspectos de una entidad para mejorar sus operaciones","Eliminar los procesos manuales sin considerar la formacion del personal","Reducir la plantilla de trabajadores mediante la tecnologia"],ans:"b"},
+      {q:"Cual de las siguientes es una forma en que el emprendimiento contribuye a la Agenda 2030?",opts:["Innovacion para el desarrollo sostenible","Incremento del consumo de recursos no renovables","Reduccion de los puestos de trabajo para ahorrar costes","Eliminacion de las regulaciones ambientales"],ans:"a"},
+      {q:"Las siglas CRM significan:",opts:["Control de Recursos Monetarios","Centro de Regulacion del Mercado","Customer Relationship Management","Comision de Responsabilidad Medioambiental"],ans:"c"},
+      {q:"Que propone la EBC que las empresas midan y publiquen?",opts:["Unicamente sus beneficios anuales","Un balance del bien comun que evalue su contribucion a la sociedad","Solo el numero de empleados contratados","Exclusivamente la cuota de mercado alcanzada"],ans:"b"},
+      {q:"El modelo Lean Startup fue desarrollado por:",opts:["Alexander Osterwalder","Christian Felber","Alexandre Joyce","Eric Ries"],ans:"d"},
+      {q:"Cuantos desafios fundamentales enfrentan las pymes para mantener su competitividad en el entorno digital?",opts:["Dos","Tres","Cinco","Cuatro"],ans:"d"},
+      {q:"Cual de los siguientes NO es un desafio de las pymes en la transformacion digital?",opts:["Desarrollar una cultura de innovacion y una vision estrategica","Implementar soluciones tecnologicas alineadas con sus metas empresariales","Eliminar por completo la intervencion humana en los procesos","Capacitar al personal en el uso efectivo de nuevas herramientas digitales"],ans:"c"},
+      {q:"La economia circular busca fundamentalmente:",opts:["Minimizar el desperdicio y maximizar la reutilizacion de recursos","Producir la mayor cantidad de bienes posible sin importar los residuos","Centralizar toda la produccion en un unico pais","Aumentar las exportaciones de materias primas"],ans:"a"},
+      {q:"Segun el tema, que papel desempena la creatividad en los modelos de negocio sostenibles?",opts:["No tiene ninguna relevancia practica","Solo es importante en el sector artistico","Es esencial para desarrollar modelos de negocio sostenibles que aborden los desafios actuales","Unicamente sirve para disenar logotipos y marcas"],ans:"c"},
+      {q:"La Capa de Logica de Impacto del modelo Canvas de triple capa describe:",opts:["Los beneficios financieros de la empresa","Como la empresa crea impacto social o ambiental, mapeando actividades clave, recursos necesarios y resultados esperados","Las estrategias de publicidad y ventas","La estructura organizativa del personal"],ans:"b"},
+      {q:"Que tecnologias emergentes permiten a las empresas obtener insights valiosos a partir de grandes volumenes de datos?",opts:["Solamente las redes sociales","Los sistemas de contabilidad tradicionales","Las fotocopiadoras e impresoras industriales","La inteligencia artificial (IA) y el analisis de big data"],ans:"d"},
+      {q:"En el caso practico de Carolina, que modelos economicos se recomiendan para su negocio?",opts:["La Economia del Bien Comun y la economia circular","El capitalismo financiero y la economia de libre mercado","La economia planificada y el proteccionismo","El modelo de franquicia y el comercio mayorista"],ans:"a"},
+      {q:"Cual de las siguientes ventajas proporciona la transformacion digital a las pymes?",opts:["Les impide competir con empresas grandes","Reduce su presencia en el mercado","Les obliga a abandonar los metodos tradicionales sin alternativa","Nivela el campo de juego, permitiendoles competir de manera mas efectiva con empresas mas grandes"],ans:"d"},
+      {q:"El enfoque principal del modelo Lean Startup es:",opts:["Invertir grandes cantidades de dinero antes de conocer al cliente","Aprender rapidamente a traves de ciclos de construccion, medicion y aprendizaje","Desarrollar el producto completo antes de presentarlo al mercado","Centrarse exclusivamente en la publicidad del producto"],ans:"b"},
+      {q:"Que significan las siglas CAD y CAM en el contexto tecnologico?",opts:["Comunicacion Avanzada Digital y Comercio Automatico Moderno","Central de Atencion al Distribuidor y Compras al por Mayor","Diseno asistido por ordenador y fabricacion asistida por ordenador","Control de Actividades Digitales y Coordinacion de Areas de Manufactura"],ans:"c"},
+      {q:"Segun el tema, la innovacion se define como:",opts:["El proceso de copiar las estrategias de las empresas competidoras","La reduccion sistematica de costes en la produccion","El proceso de generar nuevas ideas, conceptos, productos, servicios o metodos que aportan valor y contribuyen al progreso","La compra de tecnologia avanzada de otros paises"],ans:"c"},
+      {q:"En el caso practico de Lucia, que aspecto comprende ella que es clave para que su marca de ropa etica crezca?",opts:["La transformacion digital","Reducir la calidad de sus productos","Eliminar la presencia en redes sociales","Fabricar exclusivamente para mercados locales"],ans:"a"},
+      {q:"La EBC propone medir el exito economico mediante indicadores que reflejen:",opts:["Solamente el crecimiento del PIB nacional","El numero de acciones vendidas en bolsa","Exclusivamente los beneficios netos de las empresas","El bienestar humano, el impacto social y ambiental positivo, la calidad de vida y la distribucion equitativa de la riqueza"],ans:"d"},
+      {q:"Segun el tema, que tres dimensiones debe considerar el emprendimiento sostenible desde el inicio?",opts:["Marketing, ventas y distribucion","Responsabilidad ambiental, social y economica","Produccion, logistica y almacenamiento","Tecnologia, finanzas y recursos humanos"],ans:"b"}
+    ]
+  },
+  10: {
+    nombre: "Emprendimiento e innovacion",
+    preguntas: [
+      {q:"Segun el temario, la innovacion es el proceso de introducir novedades que generan:",opts:["Costes adicionales","Valor","Competencia desleal","Conflictos organizacionales"],ans:"b"},
+      {q:"La innovacion incremental se refiere a:",opts:["Pequenas mejoras continuas","Cambios radicales que transforman industrias enteras","La eliminacion total de productos existentes","La creacion de nuevas empresas"],ans:"a"},
+      {q:"Cual de los siguientes NO es un factor que impulsa la innovacion segun el temario?",opts:["Cultura organizacional","Inversion en I+D","Colaboracion","Reduccion de plantilla"],ans:"d"},
+      {q:"La gestion del conocimiento como factor impulsor de la innovacion se define como:",opts:["La eliminacion de informacion obsoleta","El uso efectivo de la informacion y el aprendizaje continuo","La contratacion de consultores externos","La automatizacion de todos los procesos"],ans:"b"},
+      {q:"Cual de los siguientes es un beneficio de la innovacion para las empresas?",opts:["Aumento de la burocracia","Mayor dependencia de proveedores","Optimizacion de procesos y disminucion de costos","Disminucion de la calidad"],ans:"c"},
+      {q:"Segun el Manual de Oslo, la innovacion se divide en dos tipos fundamentales. Cuales son?",opts:["Innovacion de productos e innovacion de proceso empresarial","Innovacion social e innovacion ambiental","Innovacion organizacional e innovacion de marketing","Innovacion incremental e innovacion disruptiva"],ans:"a"},
+      {q:"El Manual de Oslo es una guia desarrollada por:",opts:["La Union Europea","El Banco Mundial","La Organizacion para la Cooperacion y el Desarrollo Economicos (OCDE)","Las Naciones Unidas"],ans:"c"},
+      {q:"La innovacion de productos se refiere a:",opts:["La implementacion de un nuevo proceso de negocio","Cambios en la estructura organizativa de la empresa","Modificar la forma de comercializar los productos","La introduccion en el mercado de un bien o servicio nuevo o mejorado que se diferencia significativamente de las ofertas anteriores"],ans:"d"},
+      {q:"En el caso practico de la empresa de robots aspiradores, implantar un nuevo metodo de reparto con venta online constituye una innovacion de tipo:",opts:["Innovacion de producto","Innovacion de marketing","Innovacion ambiental","Innovacion organizacional"],ans:"b"},
+      {q:"La incorporacion de cubos de reciclaje en la oficina de una empresa es un ejemplo de:",opts:["Innovacion ambiental","Innovacion de producto","Innovacion de proceso empresarial","Innovacion de marketing"],ans:"a"},
+      {q:"Otorgar nuevos dias de descanso denominados \"dias de la familia\" a los trabajadores es un ejemplo de innovacion:",opts:["De producto","De marketing","Ambiental","Organizacional"],ans:"d"},
+      {q:"El requisito fundamental para considerar algo como innovacion es que:",opts:["Genere beneficios economicos inmediatos","Difiera significativamente de los productos o procesos comerciales anteriores de la empresa","Sea completamente nuevo en el mercado mundial","Haya sido patentado previamente"],ans:"b"},
+      {q:"La innovacion de modelo de negocio puede abarcar:",opts:["Solo cambios en los productos","Solo cambios en las funciones comerciales","Desde cambios parciales hasta transformaciones completas del modelo de negocio","Unicamente la estructura organizativa"],ans:"c"},
+      {q:"Cual es la primera etapa del modelo de gestion de la innovacion?",opts:["Identificacion de oportunidades","Evaluacion y seleccion","Implementacion","Generacion de ideas"],ans:"a"},
+      {q:"En la etapa de \"Evaluacion y seleccion\" del modelo de gestion de la innovacion, las ideas se evaluan segun criterios como:",opts:["Su popularidad entre los empleados","Su viabilidad tecnica, comercial y financiera","El numero de personas que las propusieron","Su impacto en redes sociales"],ans:"b"},
+      {q:"El modelo de gestion de la innovacion es fundamental para garantizar que la innovacion sea:",opts:["Un evento aleatorio y espontaneo","Un proceso exclusivo de la direccion","Un gasto innecesario para la empresa","Un proceso sistematico y estructurado"],ans:"d"},
+      {q:"Cual de las siguientes NO es una etapa del modelo de gestion de la innovacion?",opts:["Desarrollo y prueba de conceptos","Seguimiento y aprendizaje","Eliminacion de competidores","Generacion de ideas"],ans:"c"},
+      {q:"Las inversiones en I+D+I suelen involucrar:",opts:["La contratacion de personal altamente cualificado, la adquisicion de equipos especializados y la colaboracion con instituciones de investigacion","Unicamente la compra de maquinaria industrial","Exclusivamente la formacion de los empleados actuales","Solo la colaboracion con otras empresas del sector"],ans:"a"},
+      {q:"Uno de los beneficios clave de las inversiones en I+D+I es:",opts:["La eliminacion de la competencia","La garantia de beneficios a corto plazo","La reduccion inmediata de costes","Su contribucion al crecimiento economico y al desarrollo sostenible"],ans:"d"},
+      {q:"Segun el temario, la inversion en I+D+I puede ser fundamental para el crecimiento a largo plazo, pero:",opts:["Solo es viable para grandes multinacionales","No garantiza un aumento inmediato en los beneficios","Siempre genera perdidas en el primer ano","Requiere obligatoriamente financiacion publica"],ans:"b"},
+      {q:"El agente de innovacion puede ser:",opts:["Una persona, un equipo o una entidad","Solo un equipo de trabajo","Solo una persona individual","Exclusivamente un departamento de la empresa"],ans:"a"},
+      {q:"Entre las responsabilidades del agente de innovacion se encuentra:",opts:["La gestion financiera de la empresa","La contratacion de todo el personal","La identificacion de necesidades y desafios","La fijacion de los precios de venta"],ans:"c"},
+      {q:"Cual de las siguientes NO es una habilidad esencial del agente de innovacion?",opts:["Creatividad","Capacidad de analisis y resolucion de problemas","Comunicacion efectiva","Rigidez ante el cambio"],ans:"d"},
+      {q:"El liderazgo administrativo se asocia con procesos de:",opts:["Mejora incremental","Transformacion radical","Innovacion disruptiva","Eliminacion de estructuras jerarquicas"],ans:"a"},
+      {q:"El liderazgo participativo se distingue por:",opts:["Basarse en el intercambio de recompensas y castigos","Fomentar la colaboracion activa de los miembros del equipo en la toma de decisiones","Guiar mediante reglas claras buscando estabilidad y orden","Inspirar y motivar a traves del carisma y la vision del lider"],ans:"b"},
+      {q:"El estilo de liderazgo que se basa en el intercambio de recompensas y castigos para motivar a los seguidores se denomina:",opts:["Liderazgo participativo","Liderazgo interactivo","Liderazgo transaccional","Liderazgo carismatico y transformacional"],ans:"c"},
+      {q:"El liderazgo transaccional puede limitar:",opts:["La estabilidad de la organizacion","El cumplimiento de procedimientos","El control jerarquico","La creatividad y la innovacion"],ans:"d"},
+      {q:"El liderazgo interactivo se basa en:",opts:["El control estricto y la jerarquia","La comunicacion abierta y la participacion activa de todos los miembros del equipo","Las recompensas economicas como unica motivacion","La vision exclusiva del lider sin participacion del equipo"],ans:"b"},
+      {q:"En el caso practico de Andrea, ella planea liderar con un estilo de liderazgo:",opts:["Transaccional","Administrativo","Participativo","Carismatico"],ans:"c"},
+      {q:"La innovacion disruptiva se caracteriza por:",opts:["Pequenas mejoras continuas en productos existentes","Cambios menores en los procesos internos","Ajustes en las estrategias de marketing","Cambios radicales que transforman industrias enteras"],ans:"d"}
+    ]
+  }
+};
+
+    // ============================================================
+    //  APP LOGIC
+    // ============================================================
+    const App = (() => {
+      // ---------- State ----------
+      let currentMode = null; // 'repaso' | 'examen'
+      let currentTema = null;
+      let repasoState = { aciertos: 0, fallos: 0, answered: {} };
+
+      let examState = {
+        questions: [],   // [{temaNum, idx, q, opts, ans}, ...]
+        answers: {},     // { questionIndex: 'a'|'b'|'c'|'d' }
+        currentQ: 0,
+        submitted: false
+      };
+
+      // ---------- Helpers ----------
+      const $ = (sel) => document.querySelector(sel);
+      const $$ = (sel) => document.querySelectorAll(sel);
+
+      function showScreen(id) {
+        $$('.screen').forEach(s => s.classList.remove('active'));
+        const target = $(`#${id}`);
+        target.classList.remove('active');
+        // Force reflow for animation restart
+        void target.offsetWidth;
+        target.classList.add('active');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      function shuffle(arr) {
+        const a = [...arr];
+        for (let i = a.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [a[i], a[j]] = [a[j], a[i]];
+        }
+        return a;
+      }
+
+      const letterMap = ['a', 'b', 'c', 'd'];
+
+      function escapeHtml(str) {
+        const div = document.createElement('div');
+        div.textContent = str;
+        return div.innerHTML;
+      }
+
+      // ---------- Modal ----------
+      function showModal(title, text, actions) {
+        $('#modal-title').textContent = title;
+        $('#modal-text').textContent = text;
+        const container = $('#modal-actions');
+        container.innerHTML = '';
+        actions.forEach(a => {
+          const btn = document.createElement('button');
+          btn.textContent = a.label;
+          btn.className = a.className || 'btn-secondary';
+          btn.onclick = () => {
+            closeModal();
+            if (a.action) a.action();
+          };
+          container.appendChild(btn);
+        });
+        $('#modal-overlay').classList.add('active');
+      }
+
+      function closeModal() {
+        $('#modal-overlay').classList.remove('active');
+      }
+
+      // Close modal on overlay click
+      $('#modal-overlay').addEventListener('click', (e) => {
+        if (e.target === $('#modal-overlay')) closeModal();
+      });
+
+      // ---------- Landing ----------
+      function goLanding() {
+        currentMode = null;
+        showScreen('screen-landing');
+      }
+
+      // ---------- REPASO ----------
+      function startRepaso() {
+        currentMode = 'repaso';
+        renderTemasGrid();
+        showScreen('screen-repaso-temas');
+      }
+
+      function renderTemasGrid() {
+        const grid = $('#themes-grid');
+        grid.innerHTML = '';
+        const temaKeys = Object.keys(TEMAS).sort((a, b) => Number(a) - Number(b));
+        temaKeys.forEach(key => {
+          const tema = TEMAS[key];
+          const card = document.createElement('div');
+          card.className = 'theme-card';
+          card.onclick = () => selectTema(Number(key));
+          card.innerHTML = `
+            <div class="theme-number">${key}</div>
+            <div>
+              <div class="theme-name">${escapeHtml(tema.nombre)}</div>
+              <div class="theme-count">${tema.preguntas.length} preguntas</div>
+            </div>
+          `;
+          grid.appendChild(card);
+        });
+      }
+
+      function selectTema(num) {
+        currentTema = num;
+        repasoState = { aciertos: 0, fallos: 0, answered: {} };
+        renderRepasoPreguntas();
+        showScreen('screen-repaso-preguntas');
+      }
+
+      function renderRepasoPreguntas() {
+        const tema = TEMAS[currentTema];
+        $('#repaso-tema-title').textContent = `Tema ${currentTema}: ${tema.nombre}`;
+        updateRepasoCounter();
+
+        const container = $('#repaso-questions-container');
+        container.innerHTML = '';
+
+        tema.preguntas.forEach((p, idx) => {
+          const card = document.createElement('div');
+          card.className = 'question-card';
+          card.style.setProperty('--i', idx);
+          card.id = `repaso-q-${idx}`;
+
+          let optsHtml = '';
+          p.opts.forEach((opt, oi) => {
+            const letter = letterMap[oi];
+            optsHtml += `
+              <button class="option-btn" data-q="${idx}" data-letter="${letter}" onclick="App.repasoAnswer(${idx}, '${letter}')">
+                <span class="option-letter">${letter.toUpperCase()}.</span>
+                <span>${escapeHtml(opt)}</span>
+              </button>
+            `;
+          });
+
+          card.innerHTML = `
+            <div class="question-number">Pregunta ${idx + 1} de ${tema.preguntas.length}</div>
+            <div class="question-text">${escapeHtml(p.q)}</div>
+            <div class="options-list">${optsHtml}</div>
+          `;
+          container.appendChild(card);
+        });
+      }
+
+      function repasoAnswer(qIdx, letter) {
+        if (repasoState.answered[qIdx] !== undefined) return;
+
+        const tema = TEMAS[currentTema];
+        const pregunta = tema.preguntas[qIdx];
+        const correct = pregunta.ans;
+
+        repasoState.answered[qIdx] = letter;
+
+        if (letter === correct) {
+          repasoState.aciertos++;
+        } else {
+          repasoState.fallos++;
+        }
+
+        // Update UI
+        const buttons = $$(`[data-q="${qIdx}"]`);
+        buttons.forEach(btn => {
+          const btnLetter = btn.dataset.letter;
+          btn.disabled = true;
+
+          if (btnLetter === correct) {
+            btn.classList.add('correct');
+          } else if (btnLetter === letter && letter !== correct) {
+            btn.classList.add('incorrect');
+          }
+        });
+
+        updateRepasoCounter();
+      }
+
+      function updateRepasoCounter() {
+        $('#repaso-aciertos').textContent = repasoState.aciertos;
+        $('#repaso-fallos').textContent = repasoState.fallos;
+      }
+
+      function reiniciarTema() {
+        if (currentTema !== null) {
+          selectTema(currentTema);
+        }
+      }
+
+      function backToTemas() {
+        showScreen('screen-repaso-temas');
+      }
+
+      // ---------- EXAMEN ----------
+      function startExamen() {
+        currentMode = 'examen';
+
+        // Generate 30 questions: 3 random from each of the 10 themes
+        const questions = [];
+        const temaKeys = Object.keys(TEMAS).sort((a, b) => Number(a) - Number(b));
+
+        temaKeys.forEach(key => {
+          const tema = TEMAS[key];
+          const indices = tema.preguntas.map((_, i) => i);
+          const selected = shuffle(indices).slice(0, 3);
+          selected.forEach(idx => {
+            questions.push({
+              temaNum: Number(key),
+              temaNombre: tema.nombre,
+              idx: idx,
+              q: tema.preguntas[idx].q,
+              opts: tema.preguntas[idx].opts,
+              ans: tema.preguntas[idx].ans
+            });
+          });
+        });
+
+        examState = {
+          questions: shuffle(questions),
+          answers: {},
+          currentQ: 0,
+          submitted: false
+        };
+
+        renderExamQuestion();
+        renderExamGrid();
+        updateExamCounter();
+        showScreen('screen-examen');
+      }
+
+      function renderExamQuestion() {
+        const q = examState.questions[examState.currentQ];
+        const container = $('#exam-question-container');
+        const selected = examState.answers[examState.currentQ];
+
+        let optsHtml = '';
+        q.opts.forEach((opt, oi) => {
+          const letter = letterMap[oi];
+          const isSelected = selected === letter ? ' selected' : '';
+          optsHtml += `
+            <button class="option-btn${isSelected}" onclick="App.examAnswer('${letter}')">
+              <span class="option-letter">${letter.toUpperCase()}.</span>
+              <span>${escapeHtml(opt)}</span>
+            </button>
+          `;
+        });
+
+        container.innerHTML = `
+          <div class="question-card">
+            <div class="question-number">Pregunta ${examState.currentQ + 1} de ${examState.questions.length} &middot; Tema ${q.temaNum}: ${escapeHtml(q.temaNombre)}</div>
+            <div class="question-text">${escapeHtml(q.q)}</div>
+            <div class="options-list">${optsHtml}</div>
+          </div>
+        `;
+
+        // Update nav buttons
+        $('#btn-prev').disabled = examState.currentQ === 0;
+        $('#btn-next').disabled = examState.currentQ === examState.questions.length - 1;
+
+        updateExamGrid();
+      }
+
+      function examAnswer(letter) {
+        if (examState.submitted) return;
+
+        const current = examState.currentQ;
+        // Toggle: if same answer clicked, deselect
+        if (examState.answers[current] === letter) {
+          delete examState.answers[current];
+        } else {
+          examState.answers[current] = letter;
+        }
+
+        renderExamQuestion();
+        updateExamCounter();
+      }
+
+      function examPrev() {
+        if (examState.currentQ > 0) {
+          examState.currentQ--;
+          renderExamQuestion();
+        }
+      }
+
+      function examNext() {
+        if (examState.currentQ < examState.questions.length - 1) {
+          examState.currentQ++;
+          renderExamQuestion();
+        }
+      }
+
+      function examGoTo(idx) {
+        examState.currentQ = idx;
+        renderExamQuestion();
+      }
+
+      function renderExamGrid() {
+        const grid = $('#exam-question-grid');
+        grid.innerHTML = '';
+        examState.questions.forEach((_, idx) => {
+          const btn = document.createElement('button');
+          btn.className = 'q-grid-btn';
+          btn.textContent = idx + 1;
+          btn.onclick = () => examGoTo(idx);
+          grid.appendChild(btn);
+        });
+        updateExamGrid();
+      }
+
+      function updateExamGrid() {
+        const buttons = $$('#exam-question-grid .q-grid-btn');
+        buttons.forEach((btn, idx) => {
+          btn.classList.remove('answered', 'current');
+          if (examState.answers[idx] !== undefined) {
+            btn.classList.add('answered');
+          }
+          if (idx === examState.currentQ) {
+            btn.classList.add('current');
+          }
+        });
+      }
+
+      function updateExamCounter() {
+        const answered = Object.keys(examState.answers).length;
+        const total = examState.questions.length;
+        $('#exam-counter-text').innerHTML = `Respondidas: <strong>${answered}</strong> / ${total}`;
+      }
+
+      function confirmEntregarExamen() {
+        const answered = Object.keys(examState.answers).length;
+        const total = examState.questions.length;
+        const sinContestar = total - answered;
+
+        let msg = `Has respondido ${answered} de ${total} preguntas.`;
+        if (sinContestar > 0) {
+          msg += ` Tienes ${sinContestar} sin contestar.`;
+        }
+
+        showModal(
+          'Entregar examen',
+          msg,
+          [
+            { label: 'Cancelar', className: 'btn-secondary' },
+            { label: 'Entregar', className: 'btn-danger', action: entregarExamen }
+          ]
+        );
+      }
+
+      function confirmSalirExamen() {
+        showModal(
+          'Salir del examen',
+          'Si sales perderás todo el progreso del examen actual.',
+          [
+            { label: 'Cancelar', className: 'btn-secondary' },
+            { label: 'Salir', className: 'btn-danger', action: goLanding }
+          ]
+        );
+      }
+
+      function entregarExamen() {
+        examState.submitted = true;
+
+        let correctas = 0;
+        let erroneas = 0;
+        let sinContestar = 0;
+
+        examState.questions.forEach((q, idx) => {
+          const userAnswer = examState.answers[idx];
+          if (userAnswer === undefined) {
+            sinContestar++;
+          } else if (userAnswer === q.ans) {
+            correctas++;
+          } else {
+            erroneas++;
+          }
+        });
+
+        const nota = Math.max(0, ((correctas - (erroneas * 0.25)) / 30) * 10).toFixed(2);
+
+        renderResultados(nota, correctas, erroneas, sinContestar);
+        showScreen('screen-resultados');
+      }
+
+      function renderResultados(nota, correctas, erroneas, sinContestar) {
+        const notaNum = parseFloat(nota);
+        const notaEl = $('#results-nota');
+        notaEl.textContent = nota;
+        notaEl.className = 'results-nota ' + (notaNum >= 5 ? 'pass' : 'fail');
+
+        $('#results-breakdown').innerHTML = `
+          <div class="breakdown-item">
+            <span class="breakdown-label">Correctas</span>
+            <span class="breakdown-value success">${correctas}</span>
+          </div>
+          <div class="breakdown-item">
+            <span class="breakdown-label">Erróneas</span>
+            <span class="breakdown-value error">${erroneas}</span>
+          </div>
+          <div class="breakdown-item">
+            <span class="breakdown-label">Sin contestar</span>
+            <span class="breakdown-value muted">${sinContestar}</span>
+          </div>
+        `;
+
+        // Reset review state
+        $('#review-list').classList.add('hidden');
+        $('#btn-toggle-review').textContent = 'Ver respuestas detalladas';
+        reviewRendered = false;
+      }
+
+      let reviewRendered = false;
+
+      function toggleReview() {
+        const reviewList = $('#review-list');
+        const btn = $('#btn-toggle-review');
+
+        if (!reviewList.classList.contains('hidden')) {
+          reviewList.classList.add('hidden');
+          btn.textContent = 'Ver respuestas detalladas';
+          return;
+        }
+
+        if (!reviewRendered) {
+          renderReview();
+          reviewRendered = true;
+        }
+
+        reviewList.classList.remove('hidden');
+        btn.textContent = 'Ocultar respuestas';
+      }
+
+      function renderReview() {
+        const container = $('#review-list');
+        container.innerHTML = '';
+
+        examState.questions.forEach((q, idx) => {
+          const userAnswer = examState.answers[idx];
+          const isCorrect = userAnswer === q.ans;
+          const isUnanswered = userAnswer === undefined;
+
+          const card = document.createElement('div');
+          card.className = 'question-card';
+          card.style.setProperty('--i', idx);
+
+          let optsHtml = '';
+          q.opts.forEach((opt, oi) => {
+            const letter = letterMap[oi];
+            let extraClass = '';
+            if (letter === q.ans) extraClass = ' correct';
+            else if (letter === userAnswer && !isCorrect) extraClass = ' incorrect';
+
+            optsHtml += `
+              <div class="option-btn${extraClass}" style="cursor:default; pointer-events:none;">
+                <span class="option-letter">${letter.toUpperCase()}.</span>
+                <span>${escapeHtml(opt)}</span>
+              </div>
+            `;
+          });
+
+          let answerLabel = '';
+          if (isUnanswered) {
+            answerLabel = `<div class="review-answer-label no-answer">Sin contestar &mdash; Respuesta correcta: ${q.ans.toUpperCase()}</div>`;
+          } else if (isCorrect) {
+            answerLabel = `<div class="review-answer-label correct-answer">Correcto</div>`;
+          } else {
+            answerLabel = `<div class="review-answer-label wrong-answer">Tu respuesta: ${userAnswer.toUpperCase()} &mdash; Respuesta correcta: ${q.ans.toUpperCase()}</div>`;
+          }
+
+          card.innerHTML = `
+            <div class="question-number">Pregunta ${idx + 1} &middot; Tema ${q.temaNum}: ${escapeHtml(q.temaNombre)}</div>
+            <div class="question-text">${escapeHtml(q.q)}</div>
+            <div class="options-list">${optsHtml}</div>
+            ${answerLabel}
+          `;
+          container.appendChild(card);
+        });
+      }
+
+      // ---------- Keyboard Shortcuts ----------
+      document.addEventListener('keydown', (e) => {
+        if (currentMode !== 'examen' || examState.submitted) return;
+        if ($('#modal-overlay').classList.contains('active')) return;
+
+        switch (e.key) {
+          case 'ArrowLeft':
+            examPrev();
+            break;
+          case 'ArrowRight':
+            examNext();
+            break;
+          case '1': case 'a': case 'A':
+            examAnswer('a');
+            break;
+          case '2': case 'b': case 'B':
+            examAnswer('b');
+            break;
+          case '3': case 'c': case 'C':
+            examAnswer('c');
+            break;
+          case '4': case 'd': case 'D':
+            examAnswer('d');
+            break;
+        }
+      });
+
+      // ---------- Public API ----------
+      return {
+        goLanding,
+        startRepaso,
+        startExamen,
+        selectTema,
+        repasoAnswer,
+        reiniciarTema,
+        backToTemas,
+        examAnswer,
+        examPrev,
+        examNext,
+        examGoTo,
+        confirmEntregarExamen,
+        confirmSalirExamen,
+        toggleReview
+      };
+    })();
+  </script>
+</body>
+</html>

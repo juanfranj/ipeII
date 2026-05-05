@@ -1,0 +1,953 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tema 5: Emprendimiento, Competencias e Inteligencia Emocional</title>
+    <style>
+        @media print {
+            body { margin: 0; }
+            .no-print { display: none; }
+            .page-break { page-break-before: always; }
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            max-width: 210mm;
+            margin: 0 auto;
+            padding: 20px;
+            background: #f5f5f5;
+        }
+        
+        .container {
+            background: white;
+            padding: 40px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+        
+        h1 {
+            color: #2c3e50;
+            border-bottom: 4px solid #3498db;
+            padding-bottom: 10px;
+            margin-top: 0;
+        }
+        
+        h2 {
+            color: #2980b9;
+            margin-top: 30px;
+            padding-left: 10px;
+            border-left: 5px solid #3498db;
+        }
+        
+        h3 {
+            color: #34495e;
+            margin-top: 20px;
+        }
+        
+        .key-concepts {
+            background: #ebf5fb;
+            border-left: 5px solid #3498db;
+            padding: 15px;
+            margin: 20px 0;
+        }
+        
+        .important {
+            background: #fff3cd;
+            border-left: 5px solid #f39c12;
+            padding: 15px;
+            margin: 20px 0;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            font-size: 14px;
+        }
+        
+        th {
+            background: #3498db;
+            color: white;
+            padding: 12px;
+            text-align: left;
+        }
+        
+        td {
+            border: 1px solid #ddd;
+            padding: 10px;
+        }
+        
+        tr:nth-child(even) {
+            background: #f9f9f9;
+        }
+        
+        .concept-box {
+            background: #ebf5fb;
+            border: 2px solid #2980b9;
+            border-radius: 8px;
+            padding: 15px;
+            margin: 15px 0;
+        }
+        
+        .concept-box h4 {
+            margin-top: 0;
+            color: #2980b9;
+        }
+        
+        ul {
+            margin: 10px 0;
+        }
+        
+        li {
+            margin: 5px 0;
+        }
+        
+        .checklist {
+            list-style: none;
+            padding-left: 0;
+        }
+        
+        .checklist li:before {
+            content: "✓ ";
+            color: #3498db;
+            font-weight: bold;
+            margin-right: 5px;
+        }
+        
+        .example-box {
+            background: #fef9e7;
+            border-left: 5px solid #f39c12;
+            padding: 15px;
+            margin: 20px 0;
+        }
+        
+        .tip-box {
+            background: #ebf5fb;
+            border: 2px dashed #2980b9;
+            border-radius: 8px;
+            padding: 15px;
+            margin: 20px 0;
+        }
+        
+        code {
+            background: #f4f4f4;
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-family: 'Courier New', monospace;
+        }
+        
+        .flow-diagram {
+            text-align: center;
+            font-family: monospace;
+            background: #f8f9fa;
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 5px;
+            border: 2px solid #3498db;
+        }
+        
+        .glossary-term {
+            font-weight: bold;
+            color: #2980b9;
+        }
+        
+        .page-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        
+        .button {
+            background: #3498db;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+            margin: 10px 5px;
+        }
+        
+        .button:hover {
+            background: #2980b9;
+        }
+        
+        .skills-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin: 20px 0;
+        }
+        
+        .skill-cell {
+            padding: 15px;
+            border-radius: 8px;
+            border: 2px solid #3498db;
+            background: #ebf5fb;
+        }
+        
+        .skill-cell h4 {
+            margin-top: 0;
+            color: #2980b9;
+        }
+        
+        .value-box {
+            background: #e8f8f5;
+            border: 2px solid #16a085;
+            border-radius: 8px;
+            padding: 15px;
+            margin: 15px 0;
+        }
+        
+        .value-box h4 {
+            margin-top: 0;
+            color: #16a085;
+        }
+        
+        .steps-container {
+            counter-reset: step-counter;
+            margin: 20px 0;
+        }
+        
+        .step {
+            position: relative;
+            padding: 15px;
+            padding-left: 60px;
+            margin-bottom: 20px;
+            background: #f8f9fa;
+            border-left: 4px solid #3498db;
+            border-radius: 5px;
+        }
+        
+        .step:before {
+            content: counter(step-counter);
+            counter-increment: step-counter;
+            position: absolute;
+            left: 15px;
+            top: 15px;
+            background: #3498db;
+            color: white;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+        }
+        
+        .warning-box {
+            background: #fadbd8;
+            border-left: 5px solid #e74c3c;
+            padding: 15px;
+            margin: 20px 0;
+        }
+        
+        .warning-box h4 {
+            color: #e74c3c;
+            margin-top: 0;
+        }
+        
+        .success-box {
+            background: #d5f4e6;
+            border-left: 5px solid #27ae60;
+            padding: 15px;
+            margin: 20px 0;
+        }
+        
+        .success-box h4 {
+            color: #27ae60;
+            margin-top: 0;
+        }
+        
+        .comparison-table {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin: 20px 0;
+        }
+        
+        .comparison-column {
+            padding: 15px;
+            border-radius: 8px;
+        }
+        
+        .comparison-left {
+            background: #fef5e7;
+            border: 2px solid #f39c12;
+        }
+        
+        .comparison-right {
+            background: #ebf5fb;
+            border: 2px solid #3498db;
+        }
+        
+        .emotion-box {
+            background: #f5eef8;
+            border: 2px solid #9b59b6;
+            border-radius: 8px;
+            padding: 15px;
+            margin: 15px 0;
+        }
+        
+        .emotion-box h4 {
+            margin-top: 0;
+            color: #9b59b6;
+        }
+        
+        .cycle-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin: 20px 0;
+            padding: 20px;
+            background: #f8f9fa;
+            border-radius: 8px;
+        }
+        
+        .cycle-step {
+            background: #3498db;
+            color: white;
+            padding: 15px 25px;
+            border-radius: 8px;
+            font-weight: bold;
+            text-align: center;
+        }
+        
+        .cycle-arrow {
+            font-size: 24px;
+            color: #3498db;
+        }
+        
+        .characteristics-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 15px;
+            margin: 20px 0;
+        }
+        
+        .char-item {
+            padding: 15px;
+            background: #ebf5fb;
+            border-left: 4px solid #3498db;
+            border-radius: 5px;
+            text-align: center;
+        }
+        
+        .char-item strong {
+            color: #2980b9;
+            display: block;
+            margin-bottom: 5px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="page-header">
+            <h1>🚀 TEMA 5: EMPRENDIMIENTO, COMPETENCIAS E INTELIGENCIA EMOCIONAL</h1>
+            <p style="font-size: 18px; color: #7f8c8d;">Itinerario Personal para la Empleabilidad II</p>
+        </div>
+
+        <div class="key-concepts">
+            <h3>🎯 ¿Por qué es importante este tema?</h3>
+            <p>El emprendimiento y la mejora de la empleabilidad requieren una combinación única de <strong>habilidades sociales e inteligencia emocional</strong> para tener éxito en un entorno empresarial altamente dinámico.</p>
+            <p>Las habilidades como la <strong>comunicación efectiva</strong> y la <strong>construcción de relaciones sólidas</strong> son imprescindibles para establecer conexiones significativas con clientes, empleados, inversores y colaboradores.</p>
+        </div>
+
+        <h2>📚 CONCEPTOS FUNDAMENTALES</h2>
+
+        <div class="comparison-table">
+            <div class="comparison-column comparison-left">
+                <h4>💡 EMPRENDIMIENTO</h4>
+                <p>Proceso de <strong>identificar, desarrollar y llevar a cabo</strong> nuevas ideas, proyectos o negocios con el objetivo de crear valor económico, social o cultural.</p>
+                <p><strong>Implica:</strong></p>
+                <ul>
+                    <li>Asumir riesgos</li>
+                    <li>Aprovechar oportunidades</li>
+                    <li>Innovar y crear</li>
+                    <li>Gestionar iniciativas</li>
+                    <li>Generar impacto</li>
+                </ul>
+            </div>
+            <div class="comparison-column comparison-right">
+                <h4>🤝 HABILIDADES SOCIALES (Softskills)</h4>
+                <p>Capacidad de <strong>interactuar efectivamente</strong> con otras personas en diversos contextos sociales.</p>
+                <p><strong>Incluyen:</strong></p>
+                <ul>
+                    <li>Comunicación verbal y no verbal</li>
+                    <li>Empatía</li>
+                    <li>Escucha activa</li>
+                    <li>Negociación</li>
+                    <li>Resolución de conflictos</li>
+                    <li>Trabajo en equipo</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="important">
+            <h3>⚡ Relación Emprendimiento + Habilidades Sociales</h3>
+            <p>El <strong>éxito de un emprendedor</strong> depende en gran medida de su capacidad para <strong>interactuar efectivamente</strong> con otras personas. Las habilidades sociales son fundamentales para establecer relaciones interpersonales positivas, tanto en entornos personales como profesionales.</p>
+        </div>
+
+        <h3>🔗 3 Aspectos Clave de la Relación</h3>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Aspecto</th>
+                    <th>Descripción</th>
+                    <th>Importancia</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>1. Interacción efectiva</strong></td>
+                    <td>Comunicarse con claridad, persuadir, negociar y resolver conflictos de manera efectiva</td>
+                    <td>Fundamental para el éxito de la iniciativa emprendedora</td>
+                </tr>
+                <tr>
+                    <td><strong>2. Construcción de relaciones y networking</strong></td>
+                    <td>Establecer y mantener relaciones sólidas con clientes, socios, inversores y equipo</td>
+                    <td>Vital para crecimiento y sostenibilidad del negocio. Proporciona oportunidades, apoyo y recursos</td>
+                </tr>
+                <tr>
+                    <td><strong>3. Trabajo en equipo</strong></td>
+                    <td>Liderar equipos, motivar a sus miembros, fomentar ambiente positivo y productivo</td>
+                    <td>Esencial para colaboración y desarrollo de proyectos emprendedores</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <div class="page-break"></div>
+
+        <h2>🛠️ HABILIDADES SOCIALES PARA EL EMPRENDIMIENTO</h2>
+
+        <div class="flow-diagram">
+            <h4>📊 ESQUEMA DE HABILIDADES SOCIALES</h4>
+            <pre style="text-align: left; display: inline-block;">
+HABILIDADES SOCIALES PARA EL EMPRENDIMIENTO
+    │
+    ├── Liderazgo
+    ├── Comunicación
+    ├── Trabajo en equipo
+    ├── Productividad
+    ├── Gestión de conflictos  ← MUY IMPORTANTE
+    ├── Cambio y mejora continua
+    └── Inteligencia emocional
+            </pre>
+        </div>
+
+        <h3>⚔️ GESTIÓN DE CONFLICTOS</h3>
+
+        <div class="key-concepts">
+            <p>Los conflictos están presentes de forma <strong>intrínseca en las relaciones personales</strong> y, por tanto, en el trabajo. El trato con otras personas conlleva la exposición a diversos <strong>puntos de vista, opiniones e intereses</strong>.</p>
+            <p>Si se gestiona adecuadamente, no solo se puede llegar a un <strong>punto en común</strong> y resolver un inconveniente, sino que también se puede <strong>aprender y crecer</strong> como profesional.</p>
+        </div>
+
+        <div class="comparison-table">
+            <div class="comparison-column comparison-left">
+                <h4>❓ PROBLEMA</h4>
+                <p>Situación o hecho que <strong>requiere una solución</strong>.</p>
+                <p><strong>Característica:</strong> Es algo <strong>OBJETIVO</strong></p>
+            </div>
+            <div class="comparison-column comparison-right">
+                <h4>⚡ CONFLICTO</h4>
+                <p><strong>Desacuerdo</strong> entre dos o más partes en relación con un hecho o situación, donde hay intereses, objetivos o valores <strong>opuestos</strong>.</p>
+                <p><strong>Característica:</strong> Es algo <strong>SUBJETIVO</strong> (la diferencia puede ser real o percibida)</p>
+                <p>Se busca resolver a través de la <strong>confrontación</strong></p>
+            </div>
+        </div>
+
+        <div class="warning-box">
+            <h4>⚠️ El papel del EGO</h4>
+            <p>El <strong>ego</strong> juega un papel en el conflicto, provocando que la interacción entre ambas partes se produzca de forma <strong>agresiva</strong>.</p>
+        </div>
+
+        <div class="page-break"></div>
+
+        <h2>📈 PRODUCTIVIDAD</h2>
+
+        <div class="concept-box">
+            <h4>📌 Definición</h4>
+            <p>En el contexto del emprendimiento, la productividad es la capacidad del emprendedor para <strong>utilizar eficientemente sus recursos, tiempo y energía</strong> con el fin de lograr sus objetivos y generar resultados.</p>
+            <p><strong>Implica:</strong> Maximizar la eficiencia en todas las áreas de trabajo, desde la gestión del tiempo hasta la optimización de procesos y la delegación de tareas.</p>
+        </div>
+
+        <h3>🔄 Conceptos Relacionados con la Productividad</h3>
+
+        <div class="comparison-table">
+            <div class="comparison-column comparison-left">
+                <h4>⚡ EFICIENCIA</h4>
+                <p>Capacidad de realizar una tarea utilizando la <strong>menor cantidad de recursos</strong> posibles (tiempo, dinero, esfuerzo).</p>
+                <p>Se centra en <strong>hacer las cosas CORRECTAMENTE</strong> y de manera óptima.</p>
+            </div>
+            <div class="comparison-column comparison-right">
+                <h4>🎯 EFECTIVIDAD</h4>
+                <p>Capacidad de <strong>conseguir los resultados deseados</strong> o lograr los propósitos establecidos.</p>
+                <p>Se centra en <strong>hacer las cosas CORRECTAS</strong> para alcanzar los objetivos.</p>
+            </div>
+        </div>
+
+        <h3>📋 Planificar vs Organizar</h3>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Concepto</th>
+                    <th>Definición</th>
+                    <th>Esencia</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>PLANIFICAR</strong></td>
+                    <td>Determinar QUÉ se debe hacer, cuáles son las decisiones a tomar y las acciones necesarias para alcanzar los objetivos previamente establecidos</td>
+                    <td>El <strong>"QUÉ"</strong> del proceso</td>
+                </tr>
+                <tr>
+                    <td><strong>ORGANIZAR</strong></td>
+                    <td>Estructurar la ejecución de una tarea o proyecto, involucrando la identificación y asignación adecuada de los recursos necesarios (materiales, humanos, temporales)</td>
+                    <td>El <strong>"CÓMO"</strong> del proceso</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <div class="tip-box">
+            <h4>💡 Recuerda</h4>
+            <p>Planificar y organizar están <strong>altamente relacionados con la gestión del tiempo</strong>, ya que la mala gestión del mismo afecta negativamente a la productividad.</p>
+            <p>También implican saber establecer los objetivos a través de la <strong>metodología SMART</strong>.</p>
+        </div>
+
+        <div class="page-break"></div>
+
+        <h2>🔄 CAMBIO Y MEJORA CONTINUA</h2>
+
+        <div class="key-concepts">
+            <h4>🌍 Contexto Actual</h4>
+            <p>El mundo se encuentra en <strong>constante cambio</strong>. Las tecnologías de la información y comunicación, la globalización, etc., han transformado el mundo en muy poco tiempo.</p>
+            <p><strong>Tendencia:</strong> Los cambios suceden a gran velocidad y de forma exponencial. <em>"Lo que hoy es novedad, mañana estará obsoleto."</em></p>
+        </div>
+
+        <div class="concept-box">
+            <h4>🔄 Adaptación al Cambio</h4>
+            <p>Se postula como una <strong>condición imprescindible</strong> en el mundo profesional y en el emprendimiento.</p>
+            <p>No se trata solo de adaptarse, sino de <strong>aprovechar el cambio para mejorar</strong>, ofreciendo <strong>soluciones innovadoras</strong> a nuevos problemas.</p>
+        </div>
+
+        <h3>🚧 Conceptos Relacionados</h3>
+
+        <div class="skills-grid">
+            <div class="skill-cell">
+                <h4>❌ RESISTENCIA AL CAMBIO</h4>
+                <p>Tendencia de algunos individuos a <strong>oponerse o evitar</strong> la adopción de nuevas ideas, prácticas o tecnologías.</p>
+                <p><strong>Causas:</strong></p>
+                <ul>
+                    <li>Temor a lo desconocido</li>
+                    <li>Comodidad con el statu quo</li>
+                    <li>Falta de comprensión sobre beneficios del cambio</li>
+                </ul>
+                <p><strong>Consecuencia:</strong> Obstaculiza la capacidad de adaptarse y evolucionar</p>
+            </div>
+            <div class="skill-cell">
+                <h4>🛋️ ZONA DE CONFORT</h4>
+                <p>Estado mental donde una persona se siente <strong>segura y cómoda</strong>, evitando riesgos y situaciones nuevas.</p>
+                <p><strong>Problema:</strong> Aunque parece "no tan malo", no salir de ella implica que <strong>no hay avance, progreso ni desarrollo</strong>.</p>
+                <p><strong>Consecuencia:</strong> Estancamiento personal y profesional</p>
+            </div>
+        </div>
+
+        <h3>📊 CICLO DE MEJORA CONTINUA (Ciclo de Deming - PDCA)</h3>
+
+        <div class="concept-box">
+            <h4>📌 Definición</h4>
+            <p>La <strong>mejora continua</strong> tiene como objetivo aumentar de manera <strong>progresiva y sistemática</strong> la calidad de los procesos, productos y servicios.</p>
+        </div>
+
+        <div class="cycle-container">
+            <div class="cycle-step">1️⃣ PLANIFICAR<br><small>Establecer objetivos y planificar actividades</small></div>
+            <span class="cycle-arrow">→</span>
+            <div class="cycle-step">2️⃣ HACER<br><small>Implementar plan y ejecutar acciones</small></div>
+            <span class="cycle-arrow">→</span>
+            <div class="cycle-step">3️⃣ VERIFICAR<br><small>Evaluar resultados y comparar con objetivos</small></div>
+            <span class="cycle-arrow">→</span>
+            <div class="cycle-step">4️⃣ ACTUAR<br><small>Corregir desviaciones y mejorar</small></div>
+        </div>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Fase</th>
+                    <th>Sigla (inglés)</th>
+                    <th>Acción</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>1. Planificar</strong></td>
+                    <td>P (Plan)</td>
+                    <td>Establecer objetivos y planificar las actividades necesarias para alcanzarlos</td>
+                </tr>
+                <tr>
+                    <td><strong>2. Hacer</strong></td>
+                    <td>D (Do)</td>
+                    <td>Implementar el plan y llevar a cabo las acciones planificadas</td>
+                </tr>
+                <tr>
+                    <td><strong>3. Verificar</strong></td>
+                    <td>C (Check)</td>
+                    <td>Evaluar los resultados obtenidos y compararlos con los objetivos establecidos</td>
+                </tr>
+                <tr>
+                    <td><strong>4. Actuar</strong></td>
+                    <td>A (Act)</td>
+                    <td>Tomar medidas para corregir desviaciones y mejorar continuamente el proceso</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <div class="page-break"></div>
+
+        <h2>🧠 INTELIGENCIA EMOCIONAL</h2>
+
+        <div class="concept-box">
+            <h4>📌 Definición</h4>
+            <p>En el contexto del emprendimiento, la inteligencia emocional es la capacidad del emprendedor para <strong>reconocer, comprender y gestionar sus propias emociones</strong>, así como las de los demás, de manera efectiva en el entorno empresarial.</p>
+        </div>
+
+        <h3>💫 4 Componentes de la Inteligencia Emocional</h3>
+
+        <div class="emotion-box">
+            <h4>1️⃣ AUTOCONCIENCIA EMOCIONAL</h4>
+            <p>Los emprendedores con alta inteligencia emocional son <strong>conscientes de sus propias emociones, fortalezas, debilidades y valores</strong>.</p>
+            <p><strong>Beneficio:</strong> Permite tomar decisiones más <strong>conscientes y alineadas</strong> con sus metas y valores personales.</p>
+        </div>
+
+        <div class="emotion-box">
+            <h4>2️⃣ AUTOCONTROL</h4>
+            <p>Capacidad de <strong>controlar las propias emociones</strong>. Un emprendedor con inteligencia emocional puede gestionar el <strong>estrés, la frustración y la presión</strong> de manera efectiva.</p>
+            <p><strong>Beneficio:</strong> Permite mantener la <strong>calma</strong> y tomar <strong>decisiones racionales</strong> incluso en situaciones difíciles.</p>
+        </div>
+
+        <div class="emotion-box">
+            <h4>3️⃣ EMPATÍA</h4>
+            <p>Entender las <strong>emociones y perspectivas de los demás</strong>. Es crucial para construir relaciones sólidas con clientes, empleados, socios y otros interesados.</p>
+            <p><strong>Beneficio:</strong> Permite <strong>ponerse en el lugar de los demás</strong>, comunicarse y colaborar de manera más efectiva.</p>
+        </div>
+
+        <div class="emotion-box">
+            <h4>4️⃣ RESILIENCIA</h4>
+            <p>El emprendimiento conlleva inevitablemente <strong>altibajos y fracasos</strong>. La inteligencia emocional ayuda al emprendedor a mantenerse resiliente frente a la adversidad.</p>
+            <p><strong>Beneficio:</strong> Permite <strong>aprender de los fracasos</strong> y seguir adelante con determinación.</p>
+        </div>
+
+        <div class="success-box">
+            <h4>✅ Relación con otras habilidades</h4>
+            <p>La inteligencia emocional se relaciona con otras habilidades sociales como la <strong>comunicación efectiva</strong>, la <strong>resolución de conflictos</strong> y el <strong>trabajo en equipo</strong>.</p>
+            <p>Los emprendedores con estas habilidades pueden:</p>
+            <ul>
+                <li>Construir y liderar equipos exitosos</li>
+                <li>Negociar con éxito</li>
+                <li>Construir redes sólidas</li>
+            </ul>
+        </div>
+
+        <div class="page-break"></div>
+
+        <h2>👤 CARACTERÍSTICAS DEL PERFIL EMPRENDEDOR</h2>
+
+        <div class="key-concepts">
+            <p>Hay habilidades que son esenciales tanto para la <strong>empleabilidad</strong> como para ser un <strong>emprendedor de éxito</strong> o trabajar como autónomo.</p>
+        </div>
+
+        <div class="characteristics-grid">
+            <div class="char-item">
+                <strong>🔥 PASIÓN</strong>
+                Alto grado de ganas e ilusión por el proyecto
+            </div>
+            <div class="char-item">
+                <strong>💪 CONFIANZA EN SÍ MISMO</strong>
+                Creer en la idea y capacidad para asumir riesgos
+            </div>
+            <div class="char-item">
+                <strong>🎯 CONSTANCIA</strong>
+                Insistir, tener paciencia, ganar confianza
+            </div>
+            <div class="char-item">
+                <strong>📋 SABER PLANIFICAR</strong>
+                Determinar pasos y estrategias para objetivos
+            </div>
+            <div class="char-item">
+                <strong>📚 FORMACIÓN</strong>
+                Capacidad de aprendizaje constante
+            </div>
+            <div class="char-item">
+                <strong>🚀 SIN MIEDO AL FRACASO</strong>
+                Asumir riesgos, vale la pena intentarlo
+            </div>
+            <div class="char-item">
+                <strong>👥 LIDERAZGO</strong>
+                Ser buen líder para el equipo
+            </div>
+            <div class="char-item">
+                <strong>🤝 TRABAJO EN EQUIPO</strong>
+                Sacar lo mejor de todos
+            </div>
+            <div class="char-item">
+                <strong>💡 CREATIVIDAD E INNOVACIÓN</strong>
+                Ideas creativas, no cerrarse a la innovación
+            </div>
+        </div>
+
+        <div class="page-break"></div>
+
+        <h2>📊 TABLA RESUMEN GENERAL</h2>
+        
+        <table>
+            <thead>
+                <tr>
+                    <th>Concepto</th>
+                    <th>Definición / Elementos clave</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>Emprendimiento</strong></td>
+                    <td>Identificar, desarrollar y llevar a cabo nuevas ideas/proyectos/negocios para crear valor</td>
+                </tr>
+                <tr>
+                    <td><strong>Habilidades sociales (Softskills)</strong></td>
+                    <td>Capacidad de interactuar efectivamente con otras personas</td>
+                </tr>
+                <tr>
+                    <td><strong>Problema vs Conflicto</strong></td>
+                    <td>Problema = Objetivo (requiere solución) | Conflicto = Subjetivo (desacuerdo entre partes)</td>
+                </tr>
+                <tr>
+                    <td><strong>Eficiencia vs Efectividad</strong></td>
+                    <td>Eficiencia = menos recursos | Efectividad = conseguir resultados</td>
+                </tr>
+                <tr>
+                    <td><strong>Planificar vs Organizar</strong></td>
+                    <td>Planificar = QUÉ hacer | Organizar = CÓMO hacerlo</td>
+                </tr>
+                <tr>
+                    <td><strong>Ciclo de Deming (PDCA)</strong></td>
+                    <td>Planificar → Hacer → Verificar → Actuar</td>
+                </tr>
+                <tr>
+                    <td><strong>Resistencia al cambio</strong></td>
+                    <td>Oposición a adoptar nuevas ideas/prácticas/tecnologías</td>
+                </tr>
+                <tr>
+                    <td><strong>Zona de confort</strong></td>
+                    <td>Estado de seguridad y comodidad que impide el avance</td>
+                </tr>
+                <tr>
+                    <td><strong>Inteligencia emocional</strong></td>
+                    <td>Reconocer, comprender y gestionar emociones propias y ajenas</td>
+                </tr>
+                <tr>
+                    <td><strong>4 componentes IE</strong></td>
+                    <td>Autoconciencia + Autocontrol + Empatía + Resiliencia</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <div class="page-break"></div>
+
+        <h2>✅ AUTOEVALUACIÓN RÁPIDA</h2>
+        
+        <div class="tip-box">
+            <h3>Preguntas (intenta responder sin mirar):</h3>
+            <ol>
+                <li>¿Qué es el emprendimiento?</li>
+                <li>¿Qué son las habilidades sociales (softskills)?</li>
+                <li>¿Cuáles son los 3 aspectos clave de la relación entre emprendimiento y habilidades sociales?</li>
+                <li>¿Cuál es la diferencia entre problema y conflicto?</li>
+                <li>¿Cuál es la diferencia entre eficiencia y efectividad?</li>
+                <li>¿Cuál es la diferencia entre planificar y organizar?</li>
+                <li>¿Cuáles son las 4 fases del Ciclo de Deming (PDCA)?</li>
+                <li>¿Qué es la resistencia al cambio?</li>
+                <li>¿Qué es la zona de confort?</li>
+                <li>¿Qué es la inteligencia emocional en el emprendimiento?</li>
+                <li>¿Cuáles son los 4 componentes de la inteligencia emocional?</li>
+                <li>Nombra al menos 5 características del perfil emprendedor</li>
+            </ol>
+        </div>
+
+        <h3>👉 Respuestas:</h3>
+        <ol>
+            <li>Proceso de identificar, desarrollar y llevar a cabo nuevas ideas/proyectos/negocios con el objetivo de crear valor económico, social o cultural</li>
+            <li>Capacidad de interactuar efectivamente con otras personas en diversos contextos sociales (comunicación, empatía, escucha activa, negociación, resolución de conflictos, trabajo en equipo)</li>
+            <li>1) Interacción efectiva, 2) Construcción de relaciones y networking, 3) Trabajo en equipo</li>
+            <li>Problema = objetivo (requiere solución) | Conflicto = subjetivo (desacuerdo entre partes con intereses opuestos)</li>
+            <li>Eficiencia = hacer las cosas correctamente (menos recursos) | Efectividad = hacer las cosas correctas (conseguir resultados)</li>
+            <li>Planificar = QUÉ hacer (decisiones y acciones) | Organizar = CÓMO hacerlo (estructurar ejecución y asignar recursos)</li>
+            <li>1) Planificar, 2) Hacer, 3) Verificar, 4) Actuar</li>
+            <li>Tendencia a oponerse o evitar la adopción de nuevas ideas, prácticas o tecnologías por temor, comodidad o falta de comprensión</li>
+            <li>Estado mental de seguridad y comodidad donde se evitan riesgos y situaciones nuevas, impidiendo el avance y desarrollo</li>
+            <li>Capacidad de reconocer, comprender y gestionar las propias emociones y las de los demás de manera efectiva en el entorno empresarial</li>
+            <li>1) Autoconciencia emocional, 2) Autocontrol, 3) Empatía, 4) Resiliencia</li>
+            <li>Pasión, Confianza en sí mismo, Constancia, Saber planificar, Formación, Sin miedo al fracaso, Liderazgo, Trabajo en equipo, Creatividad e innovación</li>
+        </ol>
+
+        <div class="page-break"></div>
+
+        <h2>📚 GLOSARIO MÍNIMO</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th>Término</th>
+                    <th>Definición rápida</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td class="glossary-term">Emprendimiento</td>
+                    <td>Proceso de identificar, desarrollar y llevar a cabo nuevas ideas para crear valor</td>
+                </tr>
+                <tr>
+                    <td class="glossary-term">Softskills</td>
+                    <td>Habilidades sociales para interactuar efectivamente con otras personas</td>
+                </tr>
+                <tr>
+                    <td class="glossary-term">Problema</td>
+                    <td>Situación objetiva que requiere una solución</td>
+                </tr>
+                <tr>
+                    <td class="glossary-term">Conflicto</td>
+                    <td>Desacuerdo subjetivo entre partes con intereses opuestos</td>
+                </tr>
+                <tr>
+                    <td class="glossary-term">Eficiencia</td>
+                    <td>Hacer las cosas correctamente con menos recursos</td>
+                </tr>
+                <tr>
+                    <td class="glossary-term">Efectividad</td>
+                    <td>Hacer las cosas correctas para conseguir resultados</td>
+                </tr>
+                <tr>
+                    <td class="glossary-term">Planificar</td>
+                    <td>Determinar QUÉ hacer (decisiones y acciones)</td>
+                </tr>
+                <tr>
+                    <td class="glossary-term">Organizar</td>
+                    <td>Estructurar CÓMO hacerlo (recursos y ejecución)</td>
+                </tr>
+                <tr>
+                    <td class="glossary-term">Ciclo de Deming (PDCA)</td>
+                    <td>Metodología de mejora continua: Planificar → Hacer → Verificar → Actuar</td>
+                </tr>
+                <tr>
+                    <td class="glossary-term">Resistencia al cambio</td>
+                    <td>Oposición a adoptar nuevas ideas, prácticas o tecnologías</td>
+                </tr>
+                <tr>
+                    <td class="glossary-term">Zona de confort</td>
+                    <td>Estado de seguridad y comodidad que impide el avance</td>
+                </tr>
+                <tr>
+                    <td class="glossary-term">Inteligencia emocional</td>
+                    <td>Capacidad de reconocer, comprender y gestionar emociones</td>
+                </tr>
+                <tr>
+                    <td class="glossary-term">Autoconciencia emocional</td>
+                    <td>Ser consciente de propias emociones, fortalezas, debilidades y valores</td>
+                </tr>
+                <tr>
+                    <td class="glossary-term">Autocontrol</td>
+                    <td>Capacidad de controlar las propias emociones (estrés, frustración, presión)</td>
+                </tr>
+                <tr>
+                    <td class="glossary-term">Empatía</td>
+                    <td>Entender las emociones y perspectivas de los demás</td>
+                </tr>
+                <tr>
+                    <td class="glossary-term">Resiliencia</td>
+                    <td>Mantenerse fuerte ante adversidad, aprender de fracasos y seguir adelante</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <h2>🎓 TIPS PARA EL EXAMEN</h2>
+        
+        <div class="tip-box">
+            <h3>Si te preguntan por:</h3>
+            <ul>
+                <li><strong>Emprendimiento:</strong> Proceso de identificar + desarrollar + llevar a cabo ideas para crear valor</li>
+                <li><strong>Softskills:</strong> Habilidades sociales = capacidad de interactuar efectivamente</li>
+                <li><strong>3 aspectos relación:</strong> 1) Interacción efectiva, 2) Construcción relaciones/networking, 3) Trabajo en equipo</li>
+                <li><strong>Problema vs Conflicto:</strong> Problema = OBJETIVO | Conflicto = SUBJETIVO (desacuerdo)</li>
+                <li><strong>Eficiencia vs Efectividad:</strong> Eficiencia = MENOS recursos | Efectividad = CONSEGUIR resultados</li>
+                <li><strong>Planificar vs Organizar:</strong> Planificar = QUÉ | Organizar = CÓMO</li>
+                <li><strong>Ciclo Deming:</strong> PDCA = Plan + Do + Check + Act (Planificar + Hacer + Verificar + Actuar)</li>
+                <li><strong>Inteligencia emocional:</strong> 4 componentes = Autoconciencia + Autocontrol + Empatía + Resiliencia</li>
+                <li><strong>Perfil emprendedor:</strong> Pasión + Confianza + Constancia + Planificación + Formación + Sin miedo + Liderazgo + Equipo + Creatividad</li>
+            </ul>
+            
+            <h3>Errores típicos a evitar:</h3>
+            <ul>
+                <li>❌ Confundir problema con conflicto → ✅ Problema = objetivo | Conflicto = subjetivo</li>
+                <li>❌ Confundir eficiencia con efectividad → ✅ Eficiencia = recursos | Efectividad = resultados</li>
+                <li>❌ Confundir planificar con organizar → ✅ Planificar = QUÉ | Organizar = CÓMO</li>
+                <li>❌ Olvidar fases del ciclo PDCA → ✅ Planificar → Hacer → Verificar → Actuar</li>
+                <li>❌ Confundir componentes de inteligencia emocional → ✅ Autoconciencia, Autocontrol, Empatía, Resiliencia</li>
+                <li>❌ Pensar que zona de confort es positiva → ✅ Impide el avance y desarrollo</li>
+            </ul>
+
+            <h3>📝 Estructura respuesta completa si piden "Explica inteligencia emocional":</h3>
+            <ol>
+                <li><strong>Definición:</strong> Capacidad de reconocer, comprender y gestionar emociones propias y ajenas</li>
+                <li><strong>4 componentes:</strong> Autoconciencia, Autocontrol, Empatía, Resiliencia</li>
+                <li><strong>Importancia:</strong> Fundamental en el emprendimiento</li>
+                <li><strong>Beneficios:</strong> Liderar equipos, negociar, construir redes</li>
+                <li><strong>Relación:</strong> Se conecta con comunicación efectiva, resolución de conflictos y trabajo en equipo</li>
+            </ol>
+        </div>
+
+        <div class="warning-box">
+            <h4>⚠️ MUY IMPORTANTE RECORDAR</h4>
+            <ul>
+                <li>Habilidades sociales = <strong>FUNDAMENTALES para el éxito del emprendedor</strong></li>
+                <li>Conflicto ≠ Problema = <strong>Conflicto es SUBJETIVO</strong></li>
+                <li>Eficiencia = <strong>MENOS recursos</strong> | Efectividad = <strong>CONSEGUIR resultados</strong></li>
+                <li>Ciclo Deming = <strong>PDCA (4 fases)</strong></li>
+                <li>Inteligencia emocional = <strong>4 componentes</strong></li>
+                <li>Zona de confort = <strong>IMPIDE el desarrollo</strong></li>
+            </ul>
+        </div>
+
+        <div class="success-box">
+            <h4>✅ ESQUEMA MENTAL RÁPIDO</h4>
+            <pre>
+EMPRENDIMIENTO + HABILIDADES SOCIALES
+    │
+    ├─ Relación: 3 aspectos
+    │   ├─ Interacción efectiva
+    │   ├─ Construcción relaciones/networking
+    │   └─ Trabajo en equipo
+    │
+    ├─ Habilidades clave
+    │   ├─ Gestión conflictos (problema ≠ conflicto)
+    │   ├─ Productividad (eficiencia ≠ efectividad)
+    │   ├─ Mejora continua (PDCA)
+    │   └─ Inteligencia emocional
+    │
+    └─ Inteligencia Emocional
+        ├─ 1. Autoconciencia
+        ├─ 2. Autocontrol
+        ├─ 3. Empatía
+        └─ 4. Resiliencia
+            </pre>
+        </div>
+
+        <div style="text-align: center; margin-top: 40px; padding: 20px; background: #ecf0f1; border-radius: 8px;">
+            <h3>✨ ¡Mucha suerte en tu examen! ✨</h3>
+            <p><strong>Recuerda:</strong> Las habilidades sociales y la inteligencia emocional son fundamentales para el éxito de cualquier emprendedor</p>
+            <p style="color: #3498db; font-weight: bold;">💡 "El éxito de un emprendedor depende de su capacidad para interactuar efectivamente con otras personas"</p>
+        </div>
+    </div>
+</body>
+</html>

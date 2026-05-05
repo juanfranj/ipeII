@@ -1,0 +1,800 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tema 13: Estrategias de Marketing. Técnicas de Comunicación y Venta</title>
+    <style>
+        @media print {
+            body { margin: 0; }
+            .no-print { display: none; }
+            .page-break { page-break-before: always; }
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            max-width: 210mm;
+            margin: 0 auto;
+            padding: 20px;
+            background: #f5f5f5;
+        }
+
+        .container {
+            background: white;
+            padding: 40px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+
+        h1 {
+            color: #2c3e50;
+            border-bottom: 4px solid #3498db;
+            padding-bottom: 10px;
+            margin-top: 0;
+        }
+
+        h2 {
+            color: #3498db;
+            margin-top: 30px;
+            padding-left: 10px;
+            border-left: 5px solid #3498db;
+        }
+
+        h3 { color: #34495e; margin-top: 20px; }
+
+        .key-concepts {
+            background: #ebf5fb;
+            border-left: 5px solid #3498db;
+            padding: 15px;
+            margin: 20px 0;
+        }
+
+        .important {
+            background: #fff3cd;
+            border-left: 5px solid #f39c12;
+            padding: 15px;
+            margin: 20px 0;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            font-size: 14px;
+        }
+
+        th {
+            background: #3498db;
+            color: white;
+            padding: 12px;
+            text-align: left;
+        }
+
+        td { border: 1px solid #ddd; padding: 10px; }
+        tr:nth-child(even) { background: #f9f9f9; }
+
+        .concept-box {
+            background: #ebf5fb;
+            border: 2px solid #3498db;
+            border-radius: 8px;
+            padding: 15px;
+            margin: 15px 0;
+        }
+
+        .concept-box h4 { margin-top: 0; color: #3498db; }
+
+        ul { margin: 10px 0; }
+        li { margin: 5px 0; }
+
+        .checklist { list-style: none; padding-left: 0; }
+        .checklist li:before {
+            content: "✓ ";
+            color: #3498db;
+            font-weight: bold;
+            margin-right: 5px;
+        }
+
+        .example-box {
+            background: #fef9e7;
+            border-left: 5px solid #f39c12;
+            padding: 15px;
+            margin: 20px 0;
+        }
+
+        .tip-box {
+            background: #ebf5fb;
+            border: 2px dashed #3498db;
+            border-radius: 8px;
+            padding: 15px;
+            margin: 20px 0;
+        }
+
+        .flow-diagram {
+            font-family: monospace;
+            background: #f8f9fa;
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 5px;
+            border: 2px solid #3498db;
+        }
+
+        .glossary-term { font-weight: bold; color: #3498db; }
+
+        .page-header { text-align: center; margin-bottom: 30px; }
+
+        .warning-box {
+            background: #fadbd8;
+            border-left: 5px solid #e74c3c;
+            padding: 15px;
+            margin: 20px 0;
+        }
+
+        .warning-box h4 { color: #e74c3c; margin-top: 0; }
+
+        .success-box {
+            background: #d5f4e6;
+            border-left: 5px solid #27ae60;
+            padding: 15px;
+            margin: 20px 0;
+        }
+
+        .success-box h4 { color: #27ae60; margin-top: 0; }
+
+        /* 4Ps del marketing-mix */
+        .mix-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            margin: 20px 0;
+        }
+
+        .mix-card {
+            padding: 18px;
+            border-radius: 10px;
+            color: white;
+        }
+
+        .mix-producto  { background: linear-gradient(135deg, #3498db 0%, #2980b9 100%); }
+        .mix-precio    { background: linear-gradient(135deg, #27ae60 0%, #1e8449 100%); }
+        .mix-distrib   { background: linear-gradient(135deg, #9b59b6 0%, #8e44ad 100%); }
+        .mix-promo     { background: linear-gradient(135deg, #e67e22 0%, #d35400 100%); }
+
+        .mix-card h4 { margin-top: 0; font-size: 16px; }
+        .mix-letter  { font-size: 36px; font-weight: bold; display: block; margin-bottom: 6px; opacity: 0.8; }
+
+        /* Técnicas de marketing */
+        .tecnica-grid {
+            display: grid;
+            grid-template-columns: repeat(1, 1fr);
+            gap: 10px;
+            margin: 20px 0;
+        }
+
+        .tecnica-card {
+            padding: 13px 16px;
+            border-radius: 8px;
+            border-left: 5px solid;
+        }
+
+        .tec-1 { background: #ebf5fb; border-color: #3498db; }
+        .tec-2 { background: #e8f8f5; border-color: #27ae60; }
+        .tec-3 { background: #f5eef8; border-color: #9b59b6; }
+        .tec-4 { background: #fef5e7; border-color: #e67e22; }
+        .tec-5 { background: #fadbd8; border-color: #e74c3c; }
+
+        .tecnica-card h4 { margin: 0 0 4px 0; font-size: 14px; }
+        .tecnica-card p  { margin: 0; font-size: 13px; }
+
+        /* Canales digitales */
+        .digital-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            margin: 20px 0;
+        }
+
+        .digital-card {
+            padding: 12px;
+            border-radius: 8px;
+            text-align: center;
+            color: white;
+            font-size: 13px;
+        }
+
+        .dig-1 { background: linear-gradient(135deg, #3498db, #2980b9); }
+        .dig-2 { background: linear-gradient(135deg, #27ae60, #1e8449); }
+        .dig-3 { background: linear-gradient(135deg, #9b59b6, #8e44ad); }
+        .dig-4 { background: linear-gradient(135deg, #e67e22, #d35400); }
+        .dig-5 { background: linear-gradient(135deg, #16a085, #1abc9c); }
+        .dig-6 { background: linear-gradient(135deg, #e74c3c, #c0392b); }
+
+        .digital-card strong { display: block; margin-bottom: 4px; font-size: 14px; }
+
+        /* Características digitales */
+        .char-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+            margin: 20px 0;
+        }
+
+        .char-card {
+            padding: 14px;
+            border-radius: 8px;
+            border: 2px solid #3498db;
+            background: #ebf5fb;
+        }
+
+        .char-card h4 { color: #3498db; margin-top: 0; font-size: 13px; }
+
+        /* Ventajas contenidos */
+        .ventaja-grid {
+            display: grid;
+            grid-template-columns: repeat(1, 1fr);
+            gap: 8px;
+            margin: 15px 0;
+        }
+
+        .ventaja-card {
+            display: flex;
+            align-items: flex-start;
+            padding: 10px 14px;
+            background: #f8f9fa;
+            border-radius: 6px;
+            border-left: 4px solid #3498db;
+            font-size: 13px;
+        }
+
+        .ventaja-icon { margin-right: 10px; font-size: 16px; flex-shrink: 0; }
+
+        /* Importancia del marketing */
+        .import-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+            margin: 20px 0;
+        }
+
+        .import-card {
+            padding: 14px;
+            border-radius: 8px;
+            border-left: 5px solid;
+        }
+
+        .imp-1 { background: #ebf5fb; border-color: #3498db; }
+        .imp-2 { background: #e8f8f5; border-color: #27ae60; }
+        .imp-3 { background: #f5eef8; border-color: #9b59b6; }
+        .imp-4 { background: #fef9e7; border-color: #f39c12; }
+        .imp-5 { background: #fadbd8; border-color: #e74c3c; }
+
+        .import-card h4 { margin-top: 0; font-size: 13px; }
+    </style>
+</head>
+<body>
+<div class="container">
+
+    <div class="page-header">
+        <h1>📣 TEMA 13: ESTRATEGIAS DE MARKETING<br><small style="font-size:60%;">Técnicas de Comunicación y Venta</small></h1>
+        <p><strong>Itinerario Personal para la Empleabilidad II</strong></p>
+        <p>Resumen optimizado para estudio y examen</p>
+    </div>
+
+    <!-- OBJETIVOS -->
+    <div class="key-concepts">
+        <h3>🎯 OBJETIVOS DEL TEMA</h3>
+        <ul class="checklist">
+            <li>Entender la importancia del marketing en la empresa a través de metodologías ágiles para el emprendimiento</li>
+            <li>Conocer los aspectos básicos de un plan de marketing</li>
+            <li>Comprender el concepto de marketing-mix</li>
+            <li>Experimentar con la puesta en práctica de estrategias de marketing para desarrollar destrezas en técnicas de comunicación y venta</li>
+        </ul>
+    </div>
+
+    <!-- SECCIÓN 1 -->
+    <h2>📊 1. EL MARKETING EN LA EMPRESA</h2>
+
+    <div class="concept-box">
+        <h4>📌 DEFINICIÓN</h4>
+        <p>El <strong>marketing</strong> es el conjunto de actividades que una empresa realiza para <strong>identificar, anticipar y satisfacer las necesidades de sus clientes de manera rentable</strong>. Abarca desde el análisis del mercado y la competencia hasta el diseño, promoción, distribución y venta de productos o servicios.</p>
+    </div>
+
+    <h3>5 aspectos clave de la importancia del marketing:</h3>
+
+    <div class="import-grid">
+        <div class="import-card imp-1">
+            <h4>🔍 CONOCIMIENTO DEL MERCADO</h4>
+            <p>Permite comprender clientes, competencia, tendencias y oportunidades para tomar decisiones más informadas</p>
+        </div>
+        <div class="import-card imp-2">
+            <h4>🤝 CAPTACIÓN Y RETENCIÓN DE CLIENTES</h4>
+            <p>Identifica y atrae al público objetivo, convirtiéndolos en clientes fieles a la marca</p>
+        </div>
+        <div class="import-card imp-3">
+            <h4>⭐ DIFERENCIACIÓN Y POSICIONAMIENTO</h4>
+            <p>Diferencia a la empresa de la competencia y posiciona la marca en la mente de los consumidores</p>
+        </div>
+        <div class="import-card imp-4">
+            <h4>💰 GENERACIÓN DE INGRESOS</h4>
+            <p>Contribuye directamente a aumentar ventas e ingresos mediante adquisición de clientes y fidelización</p>
+        </div>
+        <div class="import-card imp-5" style="grid-column: 1 / -1;">
+            <h4>🏆 MEJORA DE LA REPUTACIÓN E IMAGEN DE MARCA</h4>
+            <p>Una estrategia sólida aumenta la visibilidad, credibilidad y reconocimiento de la empresa en el mercado</p>
+        </div>
+    </div>
+
+    <div class="page-break"></div>
+
+    <!-- SECCIÓN 2 -->
+    <h2>📋 2. EL PLAN DE MARKETING</h2>
+
+    <div class="concept-box">
+        <h4>📌 DEFINICIÓN</h4>
+        <p>El <strong>plan de marketing</strong> es una guía fundamental que orienta todas las actividades relacionadas con la comercialización de productos o servicios. Define estrategias y acciones específicas, establece el <strong>presupuesto</strong> y el <strong>calendario de ejecución</strong>. Se revisa y actualiza periódicamente.</p>
+    </div>
+
+    <h3>Características del plan de marketing:</h3>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Característica</th>
+                <th>Descripción</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><strong>Estructura formal</strong></td>
+                <td>Incluye: análisis de la situación, definición de objetivos, estrategias, acciones tácticas, presupuesto y calendario de ejecución</td>
+            </tr>
+            <tr>
+                <td><strong>Enfoque estratégico</strong></td>
+                <td>Alineado con los objetivos generales de la empresa a largo plazo</td>
+            </tr>
+            <tr>
+                <td><strong>Orientación al cliente</strong></td>
+                <td>Diseñado para satisfacer las necesidades, deseos y comportamientos de los clientes</td>
+            </tr>
+            <tr>
+                <td><strong>Flexibilidad y adaptabilidad</strong></td>
+                <td>Debe adaptarse a los cambios del entorno y las necesidades del mercado</td>
+            </tr>
+            <tr>
+                <td><strong>Medición y seguimiento</strong></td>
+                <td>Incluye indicadores de rendimiento para medir el éxito y realizar ajustes</td>
+            </tr>
+            <tr>
+                <td><strong>Coherencia y consistencia</strong></td>
+                <td>Todas las acciones deben ser coherentes entre sí y alineadas con la imagen y valores de la empresa</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <div class="important">
+        <p><strong>⚠️ RECUERDA:</strong> El plan de marketing es una herramienta <strong>"viva"</strong>: se revisa y actualiza periódicamente para adaptarse a los cambios del mercado y asegurar la competitividad a largo plazo.</p>
+    </div>
+
+    <div class="page-break"></div>
+
+    <!-- SECCIÓN 3 -->
+    <h2>🎯 3. EL MARKETING-MIX (LAS 4 Ps)</h2>
+
+    <div class="concept-box">
+        <h4>📌 DEFINICIÓN</h4>
+        <p>El <strong>marketing-mix</strong>, también conocido como las <strong>4 Ps del marketing</strong>, es un conjunto de variables <strong>interrelacionadas y controlables</strong> que una empresa utiliza para influir en la demanda de sus productos o servicios. Juntas forman la estrategia de marketing de la empresa.</p>
+    </div>
+
+    <div class="mix-grid">
+        <div class="mix-card mix-producto">
+            <span class="mix-letter">P</span>
+            <h4>PRODUCTO (Product)</h4>
+            <p>Bienes o servicios que ofrece la empresa. Incluye diseño, características, calidad, marca, embalaje y servicios adicionales. Debe satisfacer las necesidades del cliente y diferenciarse de la competencia.</p>
+        </div>
+        <div class="mix-card mix-precio">
+            <span class="mix-letter">P</span>
+            <h4>PRECIO (Price)</h4>
+            <p>Valor monetario asignado al producto o servicio. Afecta la percepción del valor y la rentabilidad. Se tiene en cuenta: costos de producción, precios de la competencia, demanda del mercado y objetivos de la empresa.</p>
+        </div>
+        <div class="mix-card mix-distrib">
+            <span class="mix-letter">P</span>
+            <h4>DISTRIBUCIÓN (Place)</h4>
+            <p>Canales de distribución para llevar el producto al cliente final. Incluye: selección de canales, logística, almacenamiento, gestión de inventarios y ubicación de puntos de venta.</p>
+        </div>
+        <div class="mix-card mix-promo">
+            <span class="mix-letter">P</span>
+            <h4>PROMOCIÓN (Promotion)</h4>
+            <p>Actividades de comunicación para informar, persuadir y recordar a los clientes. Incluye: publicidad, promoción de ventas, relaciones públicas, marketing de contenidos, redes sociales, influencia y marketing directo.</p>
+        </div>
+    </div>
+
+    <div class="success-box">
+        <h4>✅ Clave del marketing-mix:</h4>
+        <p>Al combinar las <strong>4 Ps de manera efectiva</strong>, las empresas pueden satisfacer las necesidades de sus clientes, alcanzar sus objetivos comerciales y obtener una <strong>ventaja competitiva</strong> en el mercado.</p>
+    </div>
+
+    <div class="page-break"></div>
+
+    <!-- SECCIÓN 4 -->
+    <h2>🛠️ 4. LAS TÉCNICAS DE MARKETING</h2>
+
+    <div class="concept-box">
+        <h4>📌 DEFINICIÓN</h4>
+        <p>Herramientas y estrategias utilizadas para <strong>promocionar productos o servicios</strong>, atraer clientes, aumentar las ventas y mejorar la rentabilidad. Se pueden usar de forma individual o combinada según los objetivos de la empresa.</p>
+    </div>
+
+    <div class="tecnica-grid">
+        <div class="tecnica-card tec-1">
+            <h4>📺 PUBLICIDAD</h4>
+            <p>Comunicar un mensaje promocional a través de <strong>medios pagados</strong>: TV, radio, prensa escrita, publicidad online, vallas publicitarias. Busca aumentar visibilidad, generar interés y persuadir la compra.</p>
+        </div>
+        <div class="tecnica-card tec-2">
+            <h4>🎁 PROMOCIÓN DE VENTAS</h4>
+            <p>Actividades para incentivar la compra en un <strong>periodo de tiempo específico</strong>: descuentos, cupones, ofertas especiales, concursos, sorteos, muestras gratuitas. Estimula la demanda a corto plazo.</p>
+        </div>
+        <div class="tecnica-card tec-3">
+            <h4>⭐ MARKETING DE INFLUENCIA</h4>
+            <p>Colaborar con <strong>personas influyentes en redes sociales</strong> (influencers) para promocionar productos. Tienen gran audiencia y credibilidad en un nicho específico. Aumenta visibilidad y confianza.</p>
+        </div>
+        <div class="tecnica-card tec-4">
+            <h4>📱 MARKETING DE REDES SOCIALES</h4>
+            <p>Usar plataformas como Facebook, Instagram, Twitter, LinkedIn o YouTube para <strong>promocionar, interactuar y generar engagement</strong>. Crea comunidad en línea y aumenta la lealtad de los clientes.</p>
+        </div>
+        <div class="tecnica-card tec-5">
+            <h4>🎭 MARKETING DE GUERRILLA</h4>
+            <p>Estrategias <strong>creativas y de bajo presupuesto</strong> para sorprender y captar la atención de forma inesperada: street marketing, eventos especiales, intervenciones en espacios públicos. Especialmente efectivo con públicos jóvenes.</p>
+        </div>
+    </div>
+
+    <div class="important">
+        <p><strong>⚠️ CLAVE:</strong> Es importante seleccionar las técnicas de marketing <strong>adecuadas según las necesidades</strong> de cada empresa y su público objetivo. No todas funcionan igual para todos los negocios.</p>
+    </div>
+
+    <div class="page-break"></div>
+
+    <!-- SECCIÓN 5 -->
+    <h2>💻 5. EL MARKETING DIGITAL</h2>
+
+    <div class="concept-box">
+        <h4>📌 DEFINICIÓN</h4>
+        <p>El <strong>marketing digital</strong> (o marketing online) es el conjunto de estrategias para promocionar productos o servicios a través de <strong>Internet</strong>. Se ha convertido en herramienta fundamental debido al cambio en los hábitos de consumo de los usuarios, que cada vez pasan más tiempo en línea.</p>
+    </div>
+
+    <h3>Canales del marketing digital:</h3>
+
+    <div class="digital-grid">
+        <div class="digital-card dig-1">
+            <strong>🌐 Sitios web</strong>
+            Creación y optimización para aparecer en primeros resultados de búsqueda
+        </div>
+        <div class="digital-card dig-2">
+            <strong>🔍 SEO</strong>
+            Search Engine Optimization: mejorar posición en resultados de búsqueda orgánicos
+        </div>
+        <div class="digital-card dig-3">
+            <strong>📢 Publicidad online</strong>
+            Google Ads y redes sociales para llegar a público objetivo con mensajes personalizados
+        </div>
+        <div class="digital-card dig-4">
+            <strong>📝 Marketing de contenidos</strong>
+            Artículos, infografías, vídeos que atraen usuarios y los convierten en clientes
+        </div>
+        <div class="digital-card dig-5">
+            <strong>📱 Redes sociales</strong>
+            Conectar con clientes, construir relaciones y promocionar productos/servicios
+        </div>
+        <div class="digital-card dig-6">
+            <strong>📧 E-mail marketing</strong>
+            Envío de correos a suscriptores con noticias, ofertas y productos
+        </div>
+    </div>
+
+    <h3>4 características principales del marketing digital:</h3>
+
+    <div class="char-grid">
+        <div class="char-card">
+            <h4>🎯 SEGMENTACIÓN PRECISA</h4>
+            <p>Permite dirigir mensajes a <strong>segmentos específicos</strong> de la audiencia, aumentando la relevancia y el impacto de las campañas</p>
+        </div>
+        <div class="char-card">
+            <h4>📊 MEDICIÓN Y ANÁLISIS</h4>
+            <p>Herramientas para medir el rendimiento <strong>en tiempo real</strong>: tráfico, tasa de clics, tasa de conversión y ROI</p>
+        </div>
+        <div class="char-card">
+            <h4>💬 INTERACCIÓN CON LA AUDIENCIA</h4>
+            <p>Facilita la <strong>comunicación directa</strong> con clientes a través de redes sociales, blogs y correos. Construye relaciones más sólidas</p>
+        </div>
+        <div class="char-card">
+            <h4>🔄 FLEXIBILIDAD Y ADAPTABILIDAD</h4>
+            <p>Permite <strong>ajustar estrategias</strong> según tendencias del mercado y cambios en el comportamiento del consumidor</p>
+        </div>
+    </div>
+
+    <div class="important">
+        <p><strong>⚠️ DIFERENCIA CLAVE:</strong> Marketing tradicional = TV, radio, prensa escrita. Marketing digital = canales digitales (web, SEO, redes sociales, e-mail, etc.)</p>
+    </div>
+
+    <div class="page-break"></div>
+
+    <!-- SECCIÓN 6 -->
+    <h2>✍️ 6. EL MARKETING DE CONTENIDOS</h2>
+
+    <div class="concept-box">
+        <h4>📌 DEFINICIÓN</h4>
+        <p>Estrategia de marketing centrada en <strong>crear y distribuir contenido relevante, valioso y consistente</strong> para atraer y retener a una audiencia definida, e impulsar la acción rentable del cliente. En lugar de promocionar directamente, busca <strong>proporcionar información útil, entretenida o educativa</strong> que satisfaga necesidades o resuelva problemas.</p>
+    </div>
+
+    <h3>Formatos de contenido:</h3>
+
+    <div class="important">
+        <p>Artículos de blog · Vídeos · Infografías · Podcasts · Ebooks · Webinars · Estudios de caso · Guías · Tutoriales</p>
+        <p><strong>La clave:</strong> conocer a la audiencia y ofrecerles contenido <strong>relevante, útil y atractivo</strong>.</p>
+    </div>
+
+    <h3>5 ventajas del marketing de contenidos:</h3>
+
+    <div class="ventaja-grid">
+        <div class="ventaja-card">
+            <span class="ventaja-icon">🏷️</span>
+            <div><strong>Generación de conciencia de marca:</strong> Aumenta la visibilidad de la marca ofreciendo contenido de alta calidad que atrae a la audiencia objetivo</div>
+        </div>
+        <div class="ventaja-card">
+            <span class="ventaja-icon">🎯</span>
+            <div><strong>Generación de leads cualificados:</strong> El contenido relevante capta la atención de clientes potenciales interesados en el producto o servicio</div>
+        </div>
+        <div class="ventaja-card">
+            <span class="ventaja-icon">🏆</span>
+            <div><strong>Construcción de confianza y autoridad:</strong> Al compartir información útil se posiciona a la empresa como experta en el sector y se construyen relaciones sólidas</div>
+        </div>
+        <div class="ventaja-card">
+            <span class="ventaja-icon">🔍</span>
+            <div><strong>Mejora del SEO:</strong> El contenido de alta calidad es fundamental para mejorar el posicionamiento en motores de búsqueda y aumentar el tráfico orgánico</div>
+        </div>
+        <div class="ventaja-card">
+            <span class="ventaja-icon">💙</span>
+            <div><strong>Fomento del compromiso y la fidelidad:</strong> Proporcionar contenido valioso mantiene a la audiencia comprometida y convierte a los usuarios en clientes leales a largo plazo</div>
+        </div>
+    </div>
+
+    <div class="page-break"></div>
+
+    <!-- ESQUEMA RESUMEN -->
+    <h2>📊 ESQUEMA RESUMEN DEL TEMA</h2>
+
+    <div class="flow-diagram">
+        <pre style="text-align: left; font-size: 12px;">
+ESTRATEGIAS DE MARKETING. TÉCNICAS DE COMUNICACIÓN Y VENTA
+    │
+    ├── MARKETING EN LA EMPRESA
+    │   ├── Definición: identificar, anticipar y satisfacer necesidades de clientes
+    │   └── 5 aspectos clave:
+    │       Conocimiento del mercado · Captación/retención de clientes
+    │       Diferenciación/posicionamiento · Generación de ingresos
+    │       Mejora de la reputación e imagen de marca
+    │
+    ├── PLAN DE MARKETING
+    │   ├── Guía de comercialización + presupuesto + calendario
+    │   ├── Se revisa y actualiza periódicamente (herramienta "viva")
+    │   └── 6 características: formal · estratégico · orientado al cliente ·
+    │       flexible · medible · coherente
+    │
+    ├── MARKETING-MIX (las 4 Ps)
+    │   ├── Producto → diseño, calidad, marca, embalaje
+    │   ├── Precio → costos, competencia, demanda, objetivos
+    │   ├── Distribución (Place) → canales, logística, puntos de venta
+    │   └── Promoción → publicidad, RRPP, redes sociales, influencers
+    │
+    ├── TÉCNICAS DE MARKETING (5)
+    │   ├── Publicidad → medios pagados
+    │   ├── Promoción de ventas → incentivos a corto plazo
+    │   ├── Marketing de influencia → influencers en redes sociales
+    │   ├── Marketing de redes sociales → engagement y comunidad
+    │   └── Marketing de guerrilla → bajo presupuesto + sorpresa
+    │
+    ├── MARKETING DIGITAL
+    │   ├── 6 canales: web · SEO · publicidad online · contenidos ·
+    │   │             redes sociales · e-mail marketing
+    │   └── 4 características: segmentación precisa · medición y análisis ·
+    │       interacción con audiencia · flexibilidad y adaptabilidad
+    │
+    └── MARKETING DE CONTENIDOS
+        ├── Crear y distribuir contenido relevante, valioso y consistente
+        ├── Formatos: blog · vídeo · infografías · podcasts · ebooks · webinars
+        └── 5 ventajas: conciencia de marca · leads · confianza/autoridad ·
+            SEO · fidelidad del cliente
+        </pre>
+    </div>
+
+    <div class="page-break"></div>
+
+    <!-- AUTOEVALUACIÓN -->
+    <h2>📝 AUTOEVALUACIÓN</h2>
+
+    <div class="example-box">
+        <h3>❓ Preguntas de repaso:</h3>
+        <ol>
+            <li>¿Qué es el marketing?</li>
+            <li>¿Cuáles son los 5 aspectos clave de la importancia del marketing?</li>
+            <li>¿Qué es el plan de marketing? ¿Cuándo se actualiza?</li>
+            <li>¿Cuáles son las 6 características del plan de marketing?</li>
+            <li>¿Qué es el marketing-mix? ¿Cómo se llama también?</li>
+            <li>¿Cuáles son las 4 Ps del marketing y qué incluye cada una?</li>
+            <li>¿Cuáles son las 5 técnicas de marketing del tema?</li>
+            <li>¿En qué se diferencia el marketing de guerrilla de la publicidad tradicional?</li>
+            <li>¿Qué es el marketing digital? ¿Cuáles son sus 6 canales?</li>
+            <li>¿Cuáles son las 4 características del marketing digital?</li>
+            <li>¿Qué es el marketing de contenidos?</li>
+            <li>¿Cuáles son las 5 ventajas del marketing de contenidos?</li>
+            <li>¿Qué es el SEO?</li>
+            <li>¿Qué es el ROI?</li>
+        </ol>
+    </div>
+
+    <h3>👉 Respuestas:</h3>
+    <ol>
+        <li>Conjunto de actividades para identificar, anticipar y satisfacer las necesidades de los clientes de manera rentable</li>
+        <li>Conocimiento del mercado, captación y retención de clientes, diferenciación y posicionamiento, generación de ingresos, mejora de la reputación e imagen de marca</li>
+        <li>Guía fundamental que orienta las actividades de comercialización, define estrategias, presupuesto y calendario. Se revisa y actualiza periódicamente</li>
+        <li>Estructura formal, enfoque estratégico, orientación al cliente, flexibilidad y adaptabilidad, medición y seguimiento, coherencia y consistencia</li>
+        <li>Conjunto de variables interrelacionadas y controlables que influyen en la demanda. También llamado las 4 Ps del marketing</li>
+        <li>Producto (diseño, calidad, marca), Precio (valor monetario, costos, competencia), Distribución/Place (canales, logística, puntos de venta), Promoción (publicidad, RRPP, redes sociales)</li>
+        <li>Publicidad, promoción de ventas, marketing de influencia, marketing de redes sociales, marketing de guerrilla</li>
+        <li>El marketing de guerrilla es creativo y de bajo presupuesto, busca sorprender de manera inesperada (street marketing, eventos). La publicidad usa medios pagados convencionales</li>
+        <li>Estrategias para promocionar a través de Internet. 6 canales: sitios web, SEO, publicidad online, marketing de contenidos, redes sociales, e-mail marketing</li>
+        <li>Segmentación precisa, medición y análisis, interacción con la audiencia, flexibilidad y adaptabilidad</li>
+        <li>Estrategia centrada en crear y distribuir contenido relevante, valioso y consistente para atraer y retener audiencia e impulsar la acción del cliente</li>
+        <li>Generación de conciencia de marca, generación de leads cualificados, construcción de confianza y autoridad, mejora del SEO, fomento del compromiso y la fidelidad</li>
+        <li>Search Engine Optimization: técnicas para mejorar la posición de un sitio web en los resultados de búsqueda orgánicos</li>
+        <li>Retorno de la Inversión (Return On Investment): métrica que mide el rendimiento económico de una campaña de marketing</li>
+    </ol>
+
+    <div class="page-break"></div>
+
+    <!-- GLOSARIO -->
+    <h2>📚 GLOSARIO MÍNIMO</h2>
+    <table>
+        <thead>
+            <tr>
+                <th>Término</th>
+                <th>Definición rápida</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td class="glossary-term">Marketing</td>
+                <td>Actividades para identificar, anticipar y satisfacer las necesidades de los clientes de manera rentable</td>
+            </tr>
+            <tr>
+                <td class="glossary-term">Plan de marketing</td>
+                <td>Guía de comercialización con estrategias, acciones, presupuesto y calendario. Se actualiza periódicamente</td>
+            </tr>
+            <tr>
+                <td class="glossary-term">Marketing-mix / 4 Ps</td>
+                <td>Conjunto de variables controlables: Producto, Precio, Distribución (Place) y Promoción</td>
+            </tr>
+            <tr>
+                <td class="glossary-term">Publicidad</td>
+                <td>Mensaje promocional a través de medios pagados (TV, radio, prensa, online, vallas)</td>
+            </tr>
+            <tr>
+                <td class="glossary-term">Promoción de ventas</td>
+                <td>Acciones para incentivar la compra a corto plazo: descuentos, cupones, muestras gratuitas</td>
+            </tr>
+            <tr>
+                <td class="glossary-term">Marketing de influencia</td>
+                <td>Colaborar con influencers en redes sociales para promocionar productos/servicios</td>
+            </tr>
+            <tr>
+                <td class="glossary-term">Marketing de guerrilla</td>
+                <td>Estrategias creativas y de bajo presupuesto para sorprender al público de forma inesperada</td>
+            </tr>
+            <tr>
+                <td class="glossary-term">Marketing digital</td>
+                <td>Estrategias de promoción a través de Internet (web, SEO, redes sociales, e-mail, etc.)</td>
+            </tr>
+            <tr>
+                <td class="glossary-term">SEO</td>
+                <td>Search Engine Optimization: técnicas para mejorar la posición en resultados de búsqueda orgánicos</td>
+            </tr>
+            <tr>
+                <td class="glossary-term">ROI</td>
+                <td>Retorno de la Inversión: métrica que mide el rendimiento económico de una campaña</td>
+            </tr>
+            <tr>
+                <td class="glossary-term">E-mail marketing</td>
+                <td>Envío de correos electrónicos a suscriptores con noticias, ofertas y productos</td>
+            </tr>
+            <tr>
+                <td class="glossary-term">Marketing de contenidos</td>
+                <td>Crear y distribuir contenido relevante y valioso para atraer y retener audiencia</td>
+            </tr>
+            <tr>
+                <td class="glossary-term">Lead</td>
+                <td>Cliente potencial que ha mostrado interés en el producto o servicio</td>
+            </tr>
+            <tr>
+                <td class="glossary-term">Engagement</td>
+                <td>Nivel de interacción y compromiso de los usuarios con la marca en redes sociales</td>
+            </tr>
+            <tr>
+                <td class="glossary-term">Posicionamiento</td>
+                <td>Lugar que ocupa una marca en la mente del consumidor en relación con la competencia</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <div class="page-break"></div>
+
+    <!-- TIPS -->
+    <h2>🎓 TIPS PARA EL EXAMEN</h2>
+
+    <div class="tip-box">
+        <h3>Si te preguntan por:</h3>
+        <ul>
+            <li><strong>Marketing:</strong> Identificar + anticipar + satisfacer necesidades de clientes de manera rentable</li>
+            <li><strong>5 importancias del marketing:</strong> Conocimiento mercado · captación/retención · diferenciación · ingresos · reputación</li>
+            <li><strong>Plan de marketing:</strong> Guía de comercialización con presupuesto + calendario. Se actualiza periódicamente</li>
+            <li><strong>6 características del plan:</strong> formal · estratégico · orientado al cliente · flexible · medible · coherente</li>
+            <li><strong>Marketing-mix = 4 Ps:</strong> Producto + Precio + Place (distribución) + Promoción</li>
+            <li><strong>5 técnicas de marketing:</strong> Publicidad · Promoción de ventas · Influencia · Redes sociales · Guerrilla</li>
+            <li><strong>Marketing de guerrilla:</strong> creativo + bajo presupuesto + sorpresa + público joven</li>
+            <li><strong>Marketing digital = 6 canales:</strong> Web · SEO · Publicidad online · Contenidos · Redes sociales · E-mail</li>
+            <li><strong>4 características del marketing digital:</strong> Segmentación · Medición · Interacción · Flexibilidad</li>
+            <li><strong>Marketing de contenidos:</strong> contenido relevante + valioso + consistente → 5 ventajas</li>
+            <li><strong>SEO:</strong> Search Engine Optimization = posicionamiento orgánico en buscadores</li>
+            <li><strong>ROI:</strong> Retorno de la Inversión</li>
+        </ul>
+
+        <h3>Errores típicos a evitar:</h3>
+        <ul>
+            <li>❌ Confundir las 4 Ps con las técnicas de marketing → ✅ 4 Ps = estrategia de marketing-mix | Técnicas = herramientas concretas de promoción</li>
+            <li>❌ Pensar que "Place" es publicidad → ✅ Place = distribución (canales, logística, puntos de venta)</li>
+            <li>❌ Confundir marketing de influencia con marketing de redes sociales → ✅ Influencia = colaborar con influencers | Redes sociales = usar plataformas directamente</li>
+            <li>❌ Creer que el marketing de contenidos solo son blogs → ✅ También vídeos, infografías, podcasts, ebooks, webinars, guías...</li>
+            <li>❌ Mezclar SEO con publicidad online → ✅ SEO = posicionamiento orgánico (sin pagar) | Publicidad online = Google Ads, redes (pagado)</li>
+            <li>❌ Olvidar que el plan de marketing se actualiza periódicamente → ✅ Es una herramienta "viva" y flexible</li>
+        </ul>
+    </div>
+
+    <div class="warning-box">
+        <h4>⚠️ MUY IMPORTANTE RECORDAR</h4>
+        <ul>
+            <li><strong>5 importancias</strong> del marketing en la empresa</li>
+            <li><strong>6 características</strong> del plan de marketing</li>
+            <li><strong>4 Ps</strong> del marketing-mix: Producto · Precio · Place · Promoción</li>
+            <li><strong>5 técnicas</strong> de marketing: Publicidad · Promoción ventas · Influencia · Redes sociales · Guerrilla</li>
+            <li><strong>6 canales</strong> del marketing digital</li>
+            <li><strong>4 características</strong> del marketing digital</li>
+            <li><strong>5 ventajas</strong> del marketing de contenidos</li>
+        </ul>
+    </div>
+
+    <div class="success-box">
+        <h4>✅ ESQUEMA MENTAL RÁPIDO</h4>
+        <pre>
+MARKETING
+    │
+    ├── Marketing en empresa → 5 importancias
+    ├── Plan de marketing → 6 características (presupuesto + calendario)
+    │
+    ├── MARKETING-MIX = 4 Ps
+    │   Producto · Precio · Place (distribución) · Promoción
+    │
+    ├── TÉCNICAS (5)
+    │   Publicidad · Promoción ventas · Influencia · Redes · Guerrilla
+    │
+    ├── MARKETING DIGITAL → 6 canales + 4 características
+    │   Web · SEO · Publicidad online · Contenidos · Redes · E-mail
+    │
+    └── MARKETING DE CONTENIDOS → contenido valioso → 5 ventajas
+        </pre>
+    </div>
+
+    <div style="text-align: center; margin-top: 40px; padding: 20px; background: #ebf5fb; border-radius: 8px;">
+        <h3>✨ ¡Mucha suerte en tu examen! ✨</h3>
+        <p><strong>Recuerda:</strong> El marketing no es solo vender: es conocer al cliente, posicionarse en su mente y comunicar valor de forma efectiva</p>
+        <p style="color: #3498db; font-weight: bold;">📣 "El mejor marketing no parece marketing" — Tom Fishburne</p>
+    </div>
+
+</div>
+</body>
+</html>

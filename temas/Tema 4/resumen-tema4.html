@@ -1,0 +1,1101 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tema 4: Desarrollo de la Marca Personal</title>
+    <style>
+        @media print {
+            body { margin: 0; }
+            .no-print { display: none; }
+            .page-break { page-break-before: always; }
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            max-width: 210mm;
+            margin: 0 auto;
+            padding: 20px;
+            background: #f5f5f5;
+        }
+        
+        .container {
+            background: white;
+            padding: 40px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+        
+        h1 {
+            color: #2c3e50;
+            border-bottom: 4px solid #3498db;
+            padding-bottom: 10px;
+            margin-top: 0;
+        }
+        
+        h2 {
+            color: #2980b9;
+            margin-top: 30px;
+            padding-left: 10px;
+            border-left: 5px solid #3498db;
+        }
+        
+        h3 {
+            color: #34495e;
+            margin-top: 20px;
+        }
+        
+        .key-concepts {
+            background: #ebf5fb;
+            border-left: 5px solid #3498db;
+            padding: 15px;
+            margin: 20px 0;
+        }
+        
+        .important {
+            background: #fff3cd;
+            border-left: 5px solid #f39c12;
+            padding: 15px;
+            margin: 20px 0;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            font-size: 14px;
+        }
+        
+        th {
+            background: #3498db;
+            color: white;
+            padding: 12px;
+            text-align: left;
+        }
+        
+        td {
+            border: 1px solid #ddd;
+            padding: 10px;
+        }
+        
+        tr:nth-child(even) {
+            background: #f9f9f9;
+        }
+        
+        .concept-box {
+            background: #ebf5fb;
+            border: 2px solid #2980b9;
+            border-radius: 8px;
+            padding: 15px;
+            margin: 15px 0;
+        }
+        
+        .concept-box h4 {
+            margin-top: 0;
+            color: #2980b9;
+        }
+        
+        ul {
+            margin: 10px 0;
+        }
+        
+        li {
+            margin: 5px 0;
+        }
+        
+        .checklist {
+            list-style: none;
+            padding-left: 0;
+        }
+        
+        .checklist li:before {
+            content: "✓ ";
+            color: #3498db;
+            font-weight: bold;
+            margin-right: 5px;
+        }
+        
+        .example-box {
+            background: #fef9e7;
+            border-left: 5px solid #f39c12;
+            padding: 15px;
+            margin: 20px 0;
+        }
+        
+        .tip-box {
+            background: #ebf5fb;
+            border: 2px dashed #2980b9;
+            border-radius: 8px;
+            padding: 15px;
+            margin: 20px 0;
+        }
+        
+        code {
+            background: #f4f4f4;
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-family: 'Courier New', monospace;
+        }
+        
+        .flow-diagram {
+            text-align: center;
+            font-family: monospace;
+            background: #f8f9fa;
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 5px;
+            border: 2px solid #3498db;
+        }
+        
+        .glossary-term {
+            font-weight: bold;
+            color: #2980b9;
+        }
+        
+        .page-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        
+        .button {
+            background: #3498db;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+            margin: 10px 5px;
+        }
+        
+        .button:hover {
+            background: #2980b9;
+        }
+        
+        .strategy-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 15px;
+            margin: 20px 0;
+        }
+        
+        .strategy-cell {
+            padding: 15px;
+            border-radius: 8px;
+            border: 2px solid #3498db;
+            background: #ebf5fb;
+            text-align: center;
+        }
+        
+        .strategy-cell h4 {
+            margin-top: 0;
+            color: #2980b9;
+        }
+        
+        .value-box {
+            background: #e8f8f5;
+            border: 2px solid #16a085;
+            border-radius: 8px;
+            padding: 15px;
+            margin: 15px 0;
+        }
+        
+        .value-box h4 {
+            margin-top: 0;
+            color: #16a085;
+        }
+        
+        .steps-container {
+            counter-reset: step-counter;
+            margin: 20px 0;
+        }
+        
+        .step {
+            position: relative;
+            padding: 15px;
+            padding-left: 60px;
+            margin-bottom: 20px;
+            background: #f8f9fa;
+            border-left: 4px solid #3498db;
+            border-radius: 5px;
+        }
+        
+        .step:before {
+            content: counter(step-counter);
+            counter-increment: step-counter;
+            position: absolute;
+            left: 15px;
+            top: 15px;
+            background: #3498db;
+            color: white;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+        }
+        
+        .promotion-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin: 20px 0;
+        }
+        
+        .promotion-item {
+            padding: 15px;
+            background: #ebf5fb;
+            border-left: 4px solid #3498db;
+            border-radius: 5px;
+        }
+        
+        .promotion-item h4 {
+            margin-top: 0;
+            color: #2980b9;
+        }
+        
+        .warning-box {
+            background: #fadbd8;
+            border-left: 5px solid #e74c3c;
+            padding: 15px;
+            margin: 20px 0;
+        }
+        
+        .warning-box h4 {
+            color: #e74c3c;
+            margin-top: 0;
+        }
+        
+        .success-box {
+            background: #d5f4e6;
+            border-left: 5px solid #27ae60;
+            padding: 15px;
+            margin: 20px 0;
+        }
+        
+        .success-box h4 {
+            color: #27ae60;
+            margin-top: 0;
+        }
+        
+        .comparison-table {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin: 20px 0;
+        }
+        
+        .comparison-column {
+            padding: 15px;
+            border-radius: 8px;
+        }
+        
+        .comparison-offline {
+            background: #fef5e7;
+            border: 2px solid #f39c12;
+        }
+        
+        .comparison-online {
+            background: #ebf5fb;
+            border: 2px solid #3498db;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="page-header">
+            <h1>📱 TEMA 4: DESARROLLO DE LA MARCA PERSONAL</h1>
+            <p style="font-size: 18px; color: #7f8c8d;">Itinerario Personal para la Empleabilidad II</p>
+        </div>
+
+        <div class="key-concepts">
+            <h3>🎯 ¿Por qué es importante este tema?</h3>
+            <p>En un mercado laboral extremadamente competitivo, la <strong>marca personal</strong> puede ser el <strong>elemento decisivo</strong> a la hora de que un reclutador elija un candidato. No solo importan los méritos académicos y laborales, sino también <strong>la forma en que todo eso se destaca</strong>.</p>
+            <p>La marca personal es fundamental en redes como <strong>LinkedIn</strong>, donde los seleccionadores buscan candidatos ideales por <strong>lo que ofrecen y cómo lo ofrecen</strong>.</p>
+        </div>
+
+        <h2>🔑 CONCEPTOS FUNDAMENTALES</h2>
+
+        <div class="concept-box">
+            <h4>¿Qué es la MARCA PERSONAL?</h4>
+            <p>En el contexto de búsqueda de empleo, la marca personal es la <strong>identidad profesional única</strong> que incluye:</p>
+            <ul>
+                <li>✓ Habilidades</li>
+                <li>✓ Experiencia</li>
+                <li>✓ Valores</li>
+                <li>✓ Personalidad</li>
+                <li>✓ Logros</li>
+            </ul>
+            <p><strong>Objetivo:</strong> Aumentar visibilidad, credibilidad y atractivo para empleadores, destacando en mercado competitivo.</p>
+        </div>
+
+        <h3>📋 Aspectos importantes de la Marca Personal</h3>
+        
+        <table>
+            <thead>
+                <tr>
+                    <th>Aspecto</th>
+                    <th>Descripción</th>
+                    <th>¿Para qué sirve?</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>Identidad profesional</strong></td>
+                    <td>Define a la persona como profesional: fortalezas, experiencia, valores</td>
+                    <td>Crear imagen clara y coherente del candidato</td>
+                </tr>
+                <tr>
+                    <td><strong>Diferenciación</strong></td>
+                    <td>Identifica qué hace único al candidato</td>
+                    <td>Destacarse entre otros candidatos</td>
+                </tr>
+                <tr>
+                    <td><strong>Presencia en línea</strong></td>
+                    <td>Gestión profesional y coherente de presencia online</td>
+                    <td>Perfiles LinkedIn, web personal, blog</td>
+                </tr>
+                <tr>
+                    <td><strong>Red de contactos</strong></td>
+                    <td>Relaciones con profesionales e influencers del sector</td>
+                    <td>Información sobre oportunidades y recomendaciones</td>
+                </tr>
+                <tr>
+                    <td><strong>Comunicación efectiva</strong></td>
+                    <td>Comunicar claramente propuesta de valor única</td>
+                    <td>CV, carta presentación, perfiles online, entrevistas</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <div class="page-break"></div>
+
+        <h2>💻 MARCA PERSONAL DIGITAL</h2>
+
+        <div class="important">
+            <h3>🌐 Definición</h3>
+            <p>La marca personal digital se refiere a la <strong>representación online</strong> de una persona, incluyendo su <strong>identidad, reputación y percepción pública</strong>.</p>
+            <p>En la era digital actual, donde la presencia en línea es omnipresente, la construcción y gestión de una marca personal digital se ha vuelto <strong>CRUCIAL</strong>.</p>
+        </div>
+
+        <h3>📱 Aspectos Clave de la Marca Personal Digital</h3>
+
+        <div class="concept-box">
+            <h4>1️⃣ Presencia en redes sociales</h4>
+            <p>Componente central de la marca personal digital</p>
+            <ul>
+                <li><strong>LinkedIn:</strong> Red profesional por excelencia</li>
+                <li><strong>X (Twitter):</strong> Opiniones y contenido breve</li>
+                <li><strong>Instagram/TikTok:</strong> Contenido visual y personal</li>
+                <li><strong>Facebook:</strong> Red más generalista</li>
+            </ul>
+            <p>Mostrar experiencia, habilidades, logros y personalidad</p>
+        </div>
+
+        <div class="concept-box">
+            <h4>2️⃣ Contenido relevante y de calidad</h4>
+            <p>Crear y compartir contenido relacionado con ámbito de experiencia:</p>
+            <ul>
+                <li>📝 Publicaciones en blogs</li>
+                <li>📄 Artículos especializados</li>
+                <li>🎥 Vídeos educativos</li>
+                <li>🎙️ Pódcast sobre sector</li>
+            </ul>
+            <p>Demuestran dominio del conocimiento y pasión por el sector</p>
+        </div>
+
+        <div class="concept-box">
+            <h4>3️⃣ Participación en comunidades online</h4>
+            <p>Unirse a grupos y comunidades relacionados con intereses y profesión</p>
+            <ul>
+                <li>Interactuar con otros profesionales</li>
+                <li>Compartir conocimientos</li>
+                <li>Establecer conexiones valiosas</li>
+            </ul>
+        </div>
+
+        <div class="concept-box">
+            <h4>4️⃣ Optimización de la visibilidad</h4>
+            <p>Asegurarse de que presencia en línea sea fácilmente localizable</p>
+            <ul>
+                <li>Optimizar perfil LinkedIn</li>
+                <li>Usar palabras clave relevantes</li>
+                <li>Mantener perfiles actualizados</li>
+            </ul>
+        </div>
+
+        <div class="concept-box">
+            <h4>5️⃣ Consistencia y autenticidad</h4>
+            <p>Mantener voz e imagen coherentes en todas plataformas digitales</p>
+            <ul>
+                <li>Ser auténtico y transparente</li>
+                <li>Construir confianza y credibilidad</li>
+            </ul>
+        </div>
+
+        <div class="concept-box">
+            <h4>6️⃣ Gestión de la reputación online</h4>
+            <p>Monitorear regularmente lo que se dice en línea</p>
+            <ul>
+                <li>Responder a comentarios adecuadamente</li>
+                <li>Gestionar críticas constructivamente</li>
+                <li>Proteger y fortalecer marca personal</li>
+            </ul>
+        </div>
+
+        <div class="page-break"></div>
+
+        <h2>💎 EL VALOR DE MARCA</h2>
+
+        <div class="key-concepts">
+            <h3>Concepto</h3>
+            <p>El valor de marca en el <em>personal branding</em> se refiere a la <strong>percepción y reputación</strong> que tiene una persona en relación con su identidad profesional.</p>
+            <p>Se basa en la <strong>confianza, credibilidad y reconocimiento</strong> generado en el mercado laboral.</p>
+        </div>
+
+        <h3>🎯 5 Aspectos Significativos del Valor de Marca</h3>
+
+        <div class="value-box">
+            <h4>1. REPUTACIÓN</h4>
+            <p>El valor de marca personal se construye sobre la base de la reputación en el ámbito de trabajo:</p>
+            <ul>
+                <li>Experiencia demostrada</li>
+                <li>Habilidades reconocidas</li>
+                <li>Logros conseguidos</li>
+                <li>Ética laboral</li>
+                <li>Forma de relacionarse con los demás</li>
+            </ul>
+        </div>
+
+        <div class="value-box">
+            <h4>2. DIFERENCIACIÓN</h4>
+            <p>Como marca comercial busca destacarse entre competencia:</p>
+            <ul>
+                <li>Identificar aspectos únicos</li>
+                <li>Comunicar habilidades especializadas</li>
+                <li>Destacar experiencias que distinguen</li>
+            </ul>
+        </div>
+
+        <div class="value-box">
+            <h4>3. CONSISTENCIA</h4>
+            <p>Mantener imagen y mensaje coherentes a lo largo del tiempo:</p>
+            <ul>
+                <li>Presentación uniforme</li>
+                <li>Comunicación consistente</li>
+                <li>Comportamiento predecible</li>
+            </ul>
+            <p><strong>Resultado:</strong> Refuerza percepción que otros tienen</p>
+        </div>
+
+        <div class="value-box">
+            <h4>4. VISIBILIDAD</h4>
+            <p>Influenciado por presencia en campo profesional:</p>
+            <ul>
+                <li>Participar en eventos</li>
+                <li>Publicar contenido relevante</li>
+                <li>Presencia activa en redes sociales</li>
+                <li>Construir red sólida de contactos</li>
+            </ul>
+        </div>
+
+        <div class="value-box">
+            <h4>5. IMPACTO Y RESULTADOS</h4>
+            <p>Vinculado a capacidad para generar impacto y entregar resultados:</p>
+            <ul>
+                <li>Logros tangibles</li>
+                <li>Contribuciones significativas</li>
+            </ul>
+            <p><strong>Son elementos clave que refuerzan reputación y aumentan valor en mercado laboral</strong></p>
+        </div>
+
+        <div class="page-break"></div>
+
+        <h2>🏗️ CREACIÓN DE LA MARCA PERSONAL</h2>
+
+        <div class="important">
+            <h3>Definición</h3>
+            <p>Crear marca personal es un <strong>proceso estratégico</strong> que implica <strong>definir y comunicar</strong>:</p>
+            <ul>
+                <li>Quiénes somos</li>
+                <li>Qué representamos</li>
+                <li>Qué valor podemos ofrecer a nuestra audiencia</li>
+            </ul>
+        </div>
+
+        <h3>🔺 3 MOMENTOS FUNDAMENTALES</h3>
+
+        <div class="strategy-grid">
+            <div class="strategy-cell">
+                <h4>A. AUTOCONOCIMIENTO</h4>
+                <p>Reflexionar sobre perfil profesional propio</p>
+                <hr>
+                <p><strong>Preguntas clave:</strong></p>
+                <ul style="text-align: left; font-size: 14px;">
+                    <li>¿Quiénes somos?</li>
+                    <li>¿Cuáles son habilidades y destrezas?</li>
+                    <li>¿Qué formación tenemos?</li>
+                    <li>¿Qué nos diferencia?</li>
+                </ul>
+                <p><strong>Objetivo:</strong> Comprender el 'producto a vender'</p>
+            </div>
+
+            <div class="strategy-cell">
+                <h4>B. ESTRATEGIA</h4>
+                <p>Definir dónde queremos llegar y herramientas para conseguirlo</p>
+                <hr>
+                <p><strong>Preguntas clave:</strong></p>
+                <ul style="text-align: left; font-size: 14px;">
+                    <li>¿Qué visión tienen otros de mí?</li>
+                    <li>¿Cómo he llegado aquí?</li>
+                    <li>¿Quién es público objetivo?</li>
+                    <li>¿Qué meta pretendo alcanzar?</li>
+                </ul>
+            </div>
+
+            <div class="strategy-cell">
+                <h4>C. VISIBILIDAD</h4>
+                <p>Comunicar misión, visión y valores públicamente</p>
+                <hr>
+                <p><strong>Objetivo:</strong></p>
+                <ul style="text-align: left; font-size: 14px;">
+                    <li>Mostrarse como profesional</li>
+                    <li>Construir marca personal</li>
+                    <li>Conseguir más visibilidad</li>
+                    <li>Aumentar posibilidades de empleo</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="flow-diagram">
+            <pre>
+┌─────────────────┐
+│AUTOCONOCIMIENTO │ ¿Quién soy profesionalmente?
+└────────┬────────┘
+         │
+         ▼
+┌─────────────────┐
+│   ESTRATEGIA    │ ¿Cómo lo voy a hacer?
+└────────┬────────┘
+         │
+         ▼
+┌─────────────────┐
+│   VISIBILIDAD   │ ¿Cómo me doy a conocer?
+└─────────────────┘
+
+          = MARCA PERSONAL</pre>
+        </div>
+
+        <div class="page-break"></div>
+
+        <h2>📊 ESTRATEGIA PARA LA CREACIÓN DE LA MARCA PERSONAL</h2>
+
+        <div class="key-concepts">
+            <h3>7 Pasos para crear una buena marca personal</h3>
+        </div>
+
+        <div class="steps-container">
+            <div class="step">
+                <h4>Autoevaluación y definición de objetivos</h4>
+                <ul>
+                    <li>Conocerse como profesional</li>
+                    <li>Establecer objetivos a alcanzar con la marca</li>
+                    <li>Definir a quién se quiere llegar</li>
+                    <li><strong>CLAVE:</strong> Conocer mercado laboral → necesidades → qué puedo ofrecer</li>
+                </ul>
+            </div>
+
+            <div class="step">
+                <h4>Identidad y Propuesta de Valor Única (PUV)</h4>
+                <ul>
+                    <li>Definir identidad de marca</li>
+                    <li>¿Qué hace al profesional único y memorable?</li>
+                    <li>Establecer PUV</li>
+                    <li>Identificar qué se puede ofrecer que sea relevante para audiencia</li>
+                </ul>
+            </div>
+
+            <div class="step">
+                <h4>Definición de la audiencia objetivo</h4>
+                <ul>
+                    <li>¿Quiénes son?</li>
+                    <li>¿Qué necesitan?</li>
+                    <li>¿Qué problemas enfrentan?</li>
+                    <li><strong>Crucial:</strong> Adaptar mensaje e imagen a necesidades de audiencia</li>
+                </ul>
+            </div>
+
+            <div class="step">
+                <h4>Desarrollo de la presencia en línea</h4>
+                <ul>
+                    <li>Crear presencia online coherente y profesional</li>
+                    <li>Reflejar marca personal</li>
+                    <li>Decidir: ¿Qué redes? ¿Crear web? ¿Blogs?</li>
+                </ul>
+            </div>
+
+            <div class="step">
+                <h4>Estrategia de contenido</h4>
+                <ul>
+                    <li>Establecer tipo de contenido a ofrecer</li>
+                    <li>Elegir formato adecuado</li>
+                    <li>Contenido: auténtico, único, alta calidad, cautivador</li>
+                    <li>Relacionado con especialidad profesional</li>
+                    <li>Atención a tono y estilo = elemento diferenciador</li>
+                </ul>
+            </div>
+
+            <div class="step">
+                <h4>Networking y colaboraciones</h4>
+                <ul>
+                    <li>Participar en eventos, conferencias, grupos networking</li>
+                    <li>Redes sociales relevantes para el área</li>
+                    <li>Buscar oportunidades de colaboración</li>
+                    <li>Amplificar marca y alcance</li>
+                    <li>Comunicación abierta y bidireccional con público</li>
+                </ul>
+            </div>
+
+            <div class="step">
+                <h4>Evaluación y ajuste continuo</h4>
+                <ul>
+                    <li>Evaluar regularmente impacto de marca personal</li>
+                    <li>Ajustar estrategia según necesario</li>
+                    <li><strong>Métricas:</strong> Engagement redes sociales, tráfico web, oportunidades generadas</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="page-break"></div>
+
+        <h2>📢 PROMOCIÓN DE LA MARCA PERSONAL</h2>
+
+        <div class="important">
+            <h3>Concepto</h3>
+            <p>Promocionar marca personal implica usar <strong>estrategias creadas de forma premeditada</strong> para:</p>
+            <ul>
+                <li>🎯 Aumentar visibilidad</li>
+                <li>⭐ Mejorar reputación</li>
+                <li>🏆 Destacar habilidades y experiencias únicas</li>
+            </ul>
+        </div>
+
+        <h3>💡 Consejos para Promocionar la Marca Personal</h3>
+
+        <div class="promotion-grid">
+            <div class="promotion-item">
+                <h4>📱 Presencia en línea</h4>
+                <ul>
+                    <li>Perfiles profesionales actualizados en LinkedIn</li>
+                    <li>Sitio web o blog personal</li>
+                    <li>Compartir logros y pensamientos</li>
+                    <li>Instagram/TikTok ganando fuerza</li>
+                </ul>
+            </div>
+
+            <div class="promotion-item">
+                <h4>🌐 Redes sociales estratégicas</h4>
+                <ul>
+                    <li>LinkedIn, Twitter, Facebook, Instagram</li>
+                    <li>Compartir contenido relevante</li>
+                    <li>Construir red sólida de contactos</li>
+                    <li>Publicar regularmente</li>
+                    <li>Demostrar experiencia y pasión</li>
+                </ul>
+            </div>
+
+            <div class="promotion-item">
+                <h4>📝 Contenido de valor</h4>
+                <ul>
+                    <li>Artículos y blogs</li>
+                    <li>Participar en pódcast</li>
+                    <li>Demostrar experiencia</li>
+                    <li>Posicionamiento como experto</li>
+                </ul>
+            </div>
+
+            <div class="promotion-item">
+                <h4>🤝 Relaciones profesionales</h4>
+                <ul>
+                    <li>Participar en eventos de networking</li>
+                    <li>Ampliar red de contactos</li>
+                    <li>Aumentar oportunidades laborales</li>
+                </ul>
+            </div>
+
+            <div class="promotion-item">
+                <h4>👨‍🏫 Mentoría</h4>
+                <ul>
+                    <li>Compartir experiencia</li>
+                    <li>Ayudar a profesionales menos experimentados</li>
+                    <li>Construir reputación como líder</li>
+                </ul>
+            </div>
+
+            <div class="promotion-item">
+                <h4>🤝 Colaboraciones y proyectos</h4>
+                <ul>
+                    <li>Participar en proyectos relevantes</li>
+                    <li>Aumentar visibilidad</li>
+                    <li>Demostrar habilidades a público amplio</li>
+                </ul>
+            </div>
+
+            <div class="promotion-item">
+                <h4>👔 Imagen profesional</h4>
+                <ul>
+                    <li>Mantener imagen coherente</li>
+                    <li>Reflejar valores y experiencia</li>
+                    <li>Online y offline</li>
+                    <li>Cuidar marca visual</li>
+                    <li>Comunicación escrita y verbal</li>
+                </ul>
+            </div>
+
+            <div class="promotion-item">
+                <h4>✅ Resultado</h4>
+                <ul>
+                    <li>Mayor visibilidad</li>
+                    <li>Reputación como experto</li>
+                    <li>Oportunidades profesionales significativas</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="page-break"></div>
+
+        <h2>📚 CASO PRÁCTICO RESUELTO: "Fidel quiere destacar"</h2>
+
+        <div class="example-box">
+            <h3>📋 Planteamiento</h3>
+            <p><strong>Fidel</strong> tiene formación y experiencia en el <strong>sector editorial</strong> y está en búsqueda activa de empleo.</p>
+            
+            <h3>🔍 Desarrollo</h3>
+            <p>Tras reflexión y análisis sobre marca personal, Fidel decide trabajar en su <strong>marca personal digital</strong>, reconociendo que presencia en línea es fundamental.</p>
+            
+            <table>
+                <thead>
+                    <tr>
+                        <th>Acción de Fidel</th>
+                        <th>Elementos trabajados</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>1. Marca personal digital</strong></td>
+                        <td>Dedica tiempo y esfuerzo a elementos clave de presencia online</td>
+                    </tr>
+                    <tr>
+                        <td><strong>2. Valor de marca</strong></td>
+                        <td>Autoconocimiento: identifica fortalezas y diferenciación</td>
+                    </tr>
+                    <tr>
+                        <td><strong>3. Estrategia paso a paso</strong></td>
+                        <td>
+                            • Define propuesta de valor única (PUV)<br>
+                            • Identifica audiencia objetivo en industria editorial<br>
+                            • Desarrolla plan contenido relevante y atractivo<br>
+                            • Plan de networking<br>
+                            • Plan de evaluación y ajuste
+                        </td>
+                    </tr>
+                    <tr>
+                        <td><strong>4. Promoción activa</strong></td>
+                        <td>
+                            • Participa en eventos de networking<br>
+                            • Se une a grupos profesionales online<br>
+                            • Busca colaboraciones con profesionales del sector
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+            
+            <h3>✅ Resultado</h3>
+            <p>Fidel aumenta su <strong>visibilidad</strong> y sus <strong>oportunidades</strong> de encontrar trabajo deseado en competitivo mundo editorial.</p>
+        </div>
+
+        <h2>📋 CASO PRÁCTICO 1: "La marca de Juan"</h2>
+
+        <div class="example-box">
+            <h3>Planteamiento</h3>
+            <p><strong>Juan</strong> acaba de finalizar FP Grado Superior en informática. Busca primer empleo en sector tecnológico y decide trabajar marca personal.</p>
+            
+            <h3>❓ Pregunta</h3>
+            <p>¿Qué aspectos relativos a marca personal debe tener en cuenta Juan?</p>
+            
+            <h3>✅ Respuesta</h3>
+            <ol>
+                <li><strong>Identidad profesional:</strong> Reflexionar para crear imagen clara y coherente como candidato</li>
+                <li><strong>Diferenciación:</strong> Identificar qué lo hace único entre otros candidatos</li>
+                <li><strong>Presencia en línea:</strong> Gestión profesional y coherente (LinkedIn, web personal, blog)</li>
+                <li><strong>Red de contactos:</strong> Relaciones con profesionales del ámbito tecnológico, eventos networking, grupos online</li>
+                <li><strong>Comunicación efectiva:</strong> Dar a conocer propuesta de valor única (CV, carta, perfiles, entrevistas)</li>
+            </ol>
+        </div>
+
+        <h2>📋 CASO PRÁCTICO 2: "El valor de Vanesa"</h2>
+
+        <div class="example-box">
+            <h3>Planteamiento</h3>
+            <p><strong>Vanesa</strong> busca empleo en <strong>marketing digital</strong>. Trabaja marca personal y está en construcción del valor de marca.</p>
+            
+            <h3>❓ Pregunta</h3>
+            <p>¿Qué elementos de valor de marca debe conocer Vanesa?</p>
+            
+            <h3>✅ Respuesta</h3>
+            <ul>
+                <li><strong>Reputación:</strong> Valor se construye sobre reputación en marketing digital</li>
+                <li><strong>Diferenciación:</strong> Identificar aspectos únicos (habilidades SEO, SEM, redes sociales, etc.)</li>
+                <li><strong>Consistencia:</strong> Mantener imagen y mensaje coherentes en el tiempo</li>
+                <li><strong>Visibilidad:</strong> Aumentar presencia (eventos, contenido calidad, LinkedIn activo)</li>
+                <li><strong>Impacto y resultados:</strong> Generar resultados tangibles, logros y contribuciones significativas</li>
+            </ul>
+        </div>
+
+        <div class="page-break"></div>
+
+        <h2>🎯 RESUMEN EXPRESS (para repaso rápido)</h2>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Concepto</th>
+                    <th>Resumen en una frase</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>Marca Personal</strong></td>
+                    <td>Identidad profesional única: habilidades, experiencia, valores, personalidad, logros</td>
+                </tr>
+                <tr>
+                    <td><strong>5 aspectos clave</strong></td>
+                    <td>Identidad profesional + Diferenciación + Presencia online + Red contactos + Comunicación efectiva</td>
+                </tr>
+                <tr>
+                    <td><strong>Marca Personal Digital</strong></td>
+                    <td>Representación online: identidad, reputación y percepción pública</td>
+                </tr>
+                <tr>
+                    <td><strong>6 elementos digitales</strong></td>
+                    <td>Redes sociales + Contenido calidad + Comunidades + Optimización + Consistencia + Gestión reputación</td>
+                </tr>
+                <tr>
+                    <td><strong>Valor de Marca</strong></td>
+                    <td>Percepción y reputación basada en confianza, credibilidad y reconocimiento</td>
+                </tr>
+                <tr>
+                    <td><strong>5 aspectos valor</strong></td>
+                    <td>Reputación + Diferenciación + Consistencia + Visibilidad + Impacto/Resultados</td>
+                </tr>
+                <tr>
+                    <td><strong>3 momentos creación</strong></td>
+                    <td>Autoconocimiento + Estrategia + Visibilidad</td>
+                </tr>
+                <tr>
+                    <td><strong>PUV</strong></td>
+                    <td>Propuesta de Valor Única - Qué hace al profesional único y memorable</td>
+                </tr>
+                <tr>
+                    <td><strong>7 pasos estrategia</strong></td>
+                    <td>Autoevaluación + PUV + Audiencia + Presencia online + Contenido + Networking + Evaluación</td>
+                </tr>
+                <tr>
+                    <td><strong>Promoción</strong></td>
+                    <td>Estrategias para aumentar visibilidad, mejorar reputación y destacar habilidades</td>
+                </tr>
+                <tr>
+                    <td><strong>LinkedIn</strong></td>
+                    <td>Red social profesional fundamental para marca personal</td>
+                </tr>
+                <tr>
+                    <td><strong>Networking</strong></td>
+                    <td>Red de contactos profesionales - Amplía oportunidades y visibilidad</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <div class="page-break"></div>
+
+        <h2>✅ AUTOEVALUACIÓN RÁPIDA</h2>
+        
+        <div class="tip-box">
+            <h3>Preguntas (intenta responder sin mirar):</h3>
+            <ol>
+                <li>¿Qué es la marca personal en el contexto de búsqueda de empleo?</li>
+                <li>¿Cuáles son los 5 aspectos importantes de la marca personal?</li>
+                <li>¿Qué es la marca personal digital?</li>
+                <li>Nombra los 6 aspectos clave de la marca personal digital</li>
+                <li>¿Qué es el valor de marca en el personal branding?</li>
+                <li>¿Cuáles son los 5 aspectos significativos del valor de marca?</li>
+                <li>¿Cuáles son los 3 momentos fundamentales para crear marca personal?</li>
+                <li>¿Qué es la PUV (Propuesta de Valor Única)?</li>
+                <li>Nombra los 7 pasos de la estrategia para crear marca personal</li>
+                <li>¿Cuáles son los principales consejos para promocionar marca personal?</li>
+            </ol>
+        </div>
+
+        <h3>👉 Respuestas:</h3>
+        <ol>
+            <li>Identidad profesional única que incluye habilidades, experiencia, valores, personalidad y logros. Objetivo: aumentar visibilidad, credibilidad y atractivo para empleadores</li>
+            <li>1) Identidad profesional, 2) Diferenciación, 3) Presencia en línea, 4) Red de contactos, 5) Comunicación efectiva</li>
+            <li>Representación online de una persona, incluyendo su identidad, reputación y percepción pública</li>
+            <li>1) Presencia redes sociales, 2) Contenido relevante y calidad, 3) Participación comunidades online, 4) Optimización visibilidad, 5) Consistencia y autenticidad, 6) Gestión reputación online</li>
+            <li>Percepción y reputación que tiene persona en relación con su identidad profesional. Se basa en confianza, credibilidad y reconocimiento generado en mercado laboral</li>
+            <li>1) Reputación, 2) Diferenciación, 3) Consistencia, 4) Visibilidad, 5) Impacto y resultados</li>
+            <li>A) Autoconocimiento, B) Estrategia, C) Visibilidad</li>
+            <li>Propuesta de Valor Única - Lo que hace al profesional único y memorable, lo que puede ofrecer que sea relevante para la audiencia</li>
+            <li>1) Autoevaluación y objetivos, 2) Identidad y PUV, 3) Audiencia objetivo, 4) Presencia online, 5) Estrategia contenido, 6) Networking y colaboraciones, 7) Evaluación y ajuste continuo</li>
+            <li>Presencia online, redes sociales estratégicas, contenido valor, relaciones profesionales, mentoría, colaboraciones/proyectos, imagen profesional</li>
+        </ol>
+
+        <div class="page-break"></div>
+
+        <h2>📚 GLOSARIO MÍNIMO</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th>Término</th>
+                    <th>Definición rápida</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td class="glossary-term">Marca Personal</td>
+                    <td>Identidad profesional única que incluye habilidades, experiencia, valores, personalidad y logros</td>
+                </tr>
+                <tr>
+                    <td class="glossary-term">Personal Branding</td>
+                    <td>Proceso de construcción y gestión de la marca personal</td>
+                </tr>
+                <tr>
+                    <td class="glossary-term">Marca Personal Digital</td>
+                    <td>Representación online: identidad, reputación y percepción pública en Internet</td>
+                </tr>
+                <tr>
+                    <td class="glossary-term">Valor de Marca</td>
+                    <td>Percepción y reputación basada en confianza, credibilidad y reconocimiento</td>
+                </tr>
+                <tr>
+                    <td class="glossary-term">PUV</td>
+                    <td>Propuesta de Valor Única - Lo que hace al profesional único y memorable</td>
+                </tr>
+                <tr>
+                    <td class="glossary-term">LinkedIn</td>
+                    <td>Red social profesional por excelencia para marca personal</td>
+                </tr>
+                <tr>
+                    <td class="glossary-term">Networking</td>
+                    <td>Red de contactos profesionales - Amplía oportunidades y visibilidad</td>
+                </tr>
+                <tr>
+                    <td class="glossary-term">Diferenciación</td>
+                    <td>Identificar qué hace único al candidato frente a otros profesionales</td>
+                </tr>
+                <tr>
+                    <td class="glossary-term">Reputación online</td>
+                    <td>Percepción que otros tienen sobre profesional en Internet</td>
+                </tr>
+                <tr>
+                    <td class="glossary-term">Consistencia</td>
+                    <td>Mantener imagen y mensaje coherentes en todas plataformas y tiempo</td>
+                </tr>
+                <tr>
+                    <td class="glossary-term">Visibilidad</td>
+                    <td>Presencia y reconocimiento en campo profesional (online y offline)</td>
+                </tr>
+                <tr>
+                    <td class="glossary-term">Engagement</td>
+                    <td>Interacción y compromiso de audiencia con contenido publicado</td>
+                </tr>
+                <tr>
+                    <td class="glossary-term">Mentoría</td>
+                    <td>Compartir experiencia con profesionales menos experimentados</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <h2>🎓 TIPS PARA EL EXAMEN</h2>
+        
+        <div class="tip-box">
+            <h3>Si te preguntan por:</h3>
+            <ul>
+                <li><strong>Concepto marca personal:</strong> Identidad profesional única (5 elementos: habilidades, experiencia, valores, personalidad, logros)</li>
+                <li><strong>Aspectos marca personal:</strong> 5 = Identidad profesional, Diferenciación, Presencia línea, Red contactos, Comunicación efectiva</li>
+                <li><strong>Marca personal digital:</strong> Representación ONLINE (6 aspectos clave)</li>
+                <li><strong>Valor de marca:</strong> Percepción y reputación (5 aspectos significativos)</li>
+                <li><strong>Momentos creación:</strong> 3 = Autoconocimiento, Estrategia, Visibilidad (en este orden)</li>
+                <li><strong>PUV:</strong> Propuesta de Valor Única = Lo que hace único al profesional</li>
+                <li><strong>Estrategia creación:</strong> 7 pasos (Autoevaluación → PUV → Audiencia → Presencia → Contenido → Networking → Evaluación)</li>
+                <li><strong>Promoción:</strong> 7 consejos principales (presencia, redes, contenido, relaciones, mentoría, colaboraciones, imagen)</li>
+                <li><strong>LinkedIn:</strong> Red social profesional MÁS IMPORTANTE para marca personal</li>
+            </ul>
+            
+            <h3>Errores típicos a evitar:</h3>
+            <ul>
+                <li>❌ Confundir marca personal con CV → ✅ Marca personal = identidad profesional COMPLETA (más que CV)</li>
+                <li>❌ Pensar marca personal solo offline → ✅ Digital es CRUCIAL en actualidad</li>
+                <li>❌ Creer que solo importa LinkedIn → ✅ Múltiples redes y presencia online coherente</li>
+                <li>❌ Olvidar diferenciación → ✅ Es clave para destacar entre candidatos</li>
+                <li>❌ No ser consistente → ✅ Imagen coherente en todas plataformas y tiempo</li>
+                <li>❌ Solo crear, no promocionar → ✅ Visibilidad es esencial</li>
+                <li>❌ No evaluar resultados → ✅ Ajuste continuo necesario</li>
+            </ul>
+
+            <h3>📝 Estructura respuesta completa si piden "Explica marca personal":</h3>
+            <ol>
+                <li><strong>Definición:</strong> Identidad profesional única</li>
+                <li><strong>Componentes:</strong> 5 aspectos importantes</li>
+                <li><strong>Ámbito digital:</strong> Fundamental en actualidad</li>
+                <li><strong>Valor:</strong> Percepción y reputación</li>
+                <li><strong>Creación:</strong> 3 momentos (Autoconocimiento, Estrategia, Visibilidad)</li>
+                <li><strong>Importancia:</strong> Elemento decisivo en mercado competitivo</li>
+            </ol>
+        </div>
+
+        <div class="warning-box">
+            <h4>⚠️ MUY IMPORTANTE RECORDAR</h4>
+            <ul>
+                <li>Marca personal NO es solo para emprendedores = <strong>Para TODOS los profesionales</strong></li>
+                <li>Presencia digital NO es opcional = <strong>Es CRUCIAL</strong></li>
+                <li>Consistencia = <strong>Clave del éxito</strong></li>
+                <li>PUV = <strong>Lo que te diferencia</strong></li>
+                <li>LinkedIn = <strong>Red profesional #1</strong></li>
+            </ul>
+        </div>
+
+        <div class="success-box">
+            <h4>✅ ESQUEMA MENTAL RÁPIDO</h4>
+            <pre>
+MARCA PERSONAL
+    │
+    ├─ ¿Qué? → Identidad profesional única
+    │
+    ├─ ¿Dónde? → Online (digital) + Offline
+    │
+    ├─ ¿Cómo crear?
+    │   ├─ 1. Autoconocimiento
+    │   ├─ 2. Estrategia (7 pasos)
+    │   └─ 3. Visibilidad
+    │
+    ├─ ¿Cómo promocionar?
+    │   ├─ Redes sociales (LinkedIn++)
+    │   ├─ Contenido valor
+    │   ├─ Networking
+    │   └─ Imagen coherente
+    │
+    └─ ¿Para qué?
+        └─ Destacar en mercado competitivo
+            </pre>
+        </div>
+
+        <div style="text-align: center; margin-top: 40px; padding: 20px; background: #ecf0f1; border-radius: 8px;">
+            <h3>✨ ¡Mucha suerte en tu examen! ✨</h3>
+            <p><strong>Recuerda:</strong> En un mercado laboral competitivo, la marca personal puede ser el elemento decisivo para que un reclutador te elija</p>
+            <p style="color: #3498db; font-weight: bold;">💡 "No solo importa lo que ofreces, sino CÓMO lo ofreces"</p>
+        </div>
+    </div>
+</body>
+</html>

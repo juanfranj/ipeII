@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tema 14: Viabilidad del Proyecto. Inversión y Financiación</title>
+    <style>
+        @media print {
+            body { margin: 0; }
+            .no-print { display: none; }
+            .page-break { page-break-before: always; }
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            max-width: 210mm;
+            margin: 0 auto;
+            padding: 20px;
+            background: #f5f5f5;
+        }
+        .container { background: white; padding: 40px; box-shadow: 0 0 10px rgba(0,0,0,0.1); }
+        h1 { color: #2c3e50; border-bottom: 4px solid #3498db; padding-bottom: 10px; margin-top: 0; }
+        h2 { color: #3498db; margin-top: 30px; padding-left: 10px; border-left: 5px solid #3498db; }
+        h3 { color: #34495e; margin-top: 20px; }
+        .key-concepts { background: #ebf5fb; border-left: 5px solid #3498db; padding: 15px; margin: 20px 0; }
+        .important { background: #fff3cd; border-left: 5px solid #f39c12; padding: 15px; margin: 20px 0; }
+        table { width: 100%; border-collapse: collapse; margin: 20px 0; font-size: 14px; }
+        th { background: #3498db; color: white; padding: 12px; text-align: left; }
+        td { border: 1px solid #ddd; padding: 10px; }
+        tr:nth-child(even) { background: #f9f9f9; }
+        .concept-box { background: #ebf5fb; border: 2px solid #3498db; border-radius: 8px; padding: 15px; margin: 15px 0; }
+        .concept-box h4 { margin-top: 0; color: #3498db; }
+        ul { margin: 10px 0; } li { margin: 5px 0; }
+        .checklist { list-style: none; padding-left: 0; }
+        .checklist li:before { content: "✓ "; color: #3498db; font-weight: bold; margin-right: 5px; }
+        .example-box { background: #fef9e7; border-left: 5px solid #f39c12; padding: 15px; margin: 20px 0; }
+        .tip-box { background: #ebf5fb; border: 2px dashed #3498db; border-radius: 8px; padding: 15px; margin: 20px 0; }
+        .flow-diagram { font-family: monospace; background: #f8f9fa; padding: 15px; margin: 20px 0; border-radius: 5px; border: 2px solid #3498db; }
+        .glossary-term { font-weight: bold; color: #3498db; }
+        .page-header { text-align: center; margin-bottom: 30px; }
+        .warning-box { background: #fadbd8; border-left: 5px solid #e74c3c; padding: 15px; margin: 20px 0; }
+        .warning-box h4 { color: #e74c3c; margin-top: 0; }
+        .success-box { background: #d5f4e6; border-left: 5px solid #27ae60; padding: 15px; margin: 20px 0; }
+        .success-box h4 { color: #27ae60; margin-top: 0; }
+        .stage-step { display: flex; align-items: flex-start; margin: 10px 0; padding: 10px; background: #f8f9fa; border-radius: 5px; border-left: 4px solid #3498db; }
+        .stage-number { background: #3498db; color: white; width: 30px; height: 30px; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin-right: 15px; font-weight: bold; flex-shrink: 0; margin-top: 2px; }
+
+        /* Viabilidad grid */
+        .viab-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin: 20px 0; }
+        .viab-card { padding: 12px 14px; border-radius: 8px; border-left: 5px solid; font-size: 13px; }
+        .v1  { background: #ebf5fb; border-color: #3498db; }
+        .v2  { background: #e8f8f5; border-color: #27ae60; }
+        .v3  { background: #f5eef8; border-color: #9b59b6; }
+        .v4  { background: #fef5e7; border-color: #e67e22; }
+        .v5  { background: #fef9e7; border-color: #f39c12; }
+        .v6  { background: #fadbd8; border-color: #e74c3c; }
+        .v7  { background: #d5f4e6; border-color: #27ae60; }
+        .v8  { background: #eafaf1; border-color: #2ecc71; }
+        .v9  { background: #f9ebea; border-color: #cb4335; }
+        .v10 { background: #eaf2f8; border-color: #2471a3; }
+        .viab-card h4 { margin: 0 0 4px 0; font-size: 13px; }
+        .viab-card p  { margin: 0; }
+
+        /* Tipos inversión */
+        .inv-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin: 20px 0; }
+        .inv-card { padding: 13px 15px; border-radius: 8px; color: white; font-size: 13px; }
+        .inv-1 { background: linear-gradient(135deg, #3498db, #2980b9); }
+        .inv-2 { background: linear-gradient(135deg, #27ae60, #1e8449); }
+        .inv-3 { background: linear-gradient(135deg, #9b59b6, #8e44ad); }
+        .inv-4 { background: linear-gradient(135deg, #e67e22, #d35400); }
+        .inv-5 { background: linear-gradient(135deg, #16a085, #1abc9c); }
+        .inv-6 { background: linear-gradient(135deg, #e74c3c, #c0392b); }
+        .inv-7 { background: linear-gradient(135deg, #f39c12, #d68910); }
+        .inv-8 { background: linear-gradient(135deg, #34495e, #2c3e50); }
+        .inv-card strong { display: block; margin-bottom: 4px; font-size: 14px; }
+
+        /* Financiación */
+        .fin-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin: 20px 0; }
+        .fin-card { padding: 16px; border-radius: 10px; color: white; }
+        .fin-propia  { background: linear-gradient(135deg, #3498db, #2980b9); }
+        .fin-ajena   { background: linear-gradient(135deg, #9b59b6, #8e44ad); }
+        .fin-mixta   { background: linear-gradient(135deg, #27ae60, #1e8449); }
+        .fin-public  { background: linear-gradient(135deg, #e67e22, #d35400); }
+        .fin-card h4 { margin-top: 0; }
+
+        /* ESG */
+        .esg-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin: 20px 0; }
+        .esg-card { padding: 14px; border-radius: 8px; border: 2px solid; }
+        .esg-1 { background: #ebf5fb; border-color: #3498db; }
+        .esg-2 { background: #e8f8f5; border-color: #27ae60; }
+        .esg-3 { background: #fef9e7; border-color: #f39c12; }
+        .esg-4 { background: #f5eef8; border-color: #9b59b6; }
+        .esg-card h4 { margin-top: 0; font-size: 13px; }
+
+        /* Instrumentos */
+        .instr-grid { display: grid; grid-template-columns: repeat(1, 1fr); gap: 8px; margin: 15px 0; }
+        .instr-card { display: flex; align-items: flex-start; padding: 10px 14px; background: #f8f9fa; border-radius: 6px; border-left: 4px solid #27ae60; font-size: 13px; }
+        .instr-icon { margin-right: 10px; font-size: 16px; flex-shrink: 0; }
+    </style>
+</head>
+<body>
+<div class="container">
+
+    <div class="page-header">
+        <h1>💰 TEMA 14: VIABILIDAD DEL PROYECTO<br><small style="font-size:60%;">Inversión y Financiación</small></h1>
+        <p><strong>Itinerario Personal para la Empleabilidad II</strong></p>
+        <p>Resumen optimizado para estudio y examen</p>
+    </div>
+
+    <!-- OBJETIVOS -->
+    <div class="key-concepts">
+        <h3>🎯 OBJETIVOS DEL TEMA</h3>
+        <ul class="checklist">
+            <li>Aplicar las estrategias necesarias para analizar la viabilidad del proyecto emprendedor</li>
+            <li>Reconocer los aspectos más relevantes sobre la viabilidad de un proyecto de emprendimiento</li>
+            <li>Entender los elementos principales de la viabilidad y estructura económico-financiera de una empresa</li>
+            <li>Investigar las opciones financieras socialmente responsables</li>
+        </ul>
+    </div>
+
+    <!-- SECCIÓN 1 -->
+    <h2>🔍 1. EMPRENDIMIENTO Y VIABILIDAD</h2>
+
+    <div class="concept-box">
+        <h4>📌 IDEA CLAVE</h4>
+        <p>La <strong>viabilidad</strong> de un proyecto de emprendimiento es fundamental para determinar su éxito a largo plazo. Antes de comenzar, es crucial realizar un análisis exhaustivo de su <strong>viabilidad económica y financiera</strong>. La viabilidad también forma parte del <strong>plan de empresa</strong>.</p>
+    </div>
+
+    <h3>Los 10 aspectos clave de la viabilidad:</h3>
+
+    <div class="viab-grid">
+        <div class="viab-card v1">
+            <h4>🔍 Análisis del mercado</h4>
+            <p>¿Hay demanda? ¿Quién es el público objetivo? ¿Cómo llegar a él?</p>
+        </div>
+        <div class="viab-card v2">
+            <h4>⚔️ Competencia</h4>
+            <p>¿Quiénes son los competidores directos e indirectos? ¿Cómo diferenciarse?</p>
+        </div>
+        <div class="viab-card v3">
+            <h4>📋 Modelo de negocio</h4>
+            <p>¿Cómo se generarán ingresos? ¿Cuál será la estrategia de precios?</p>
+        </div>
+        <div class="viab-card v4">
+            <h4>🔧 Recursos necesarios</h4>
+            <p>Capital inicial, equipo, personal y otros recursos para poner en marcha el proyecto</p>
+        </div>
+        <div class="viab-card v5">
+            <h4>💹 Viabilidad financiera</h4>
+            <p>Proyecciones financieras realistas: coste, tiempo para obtener beneficios y plan de financiación</p>
+        </div>
+        <div class="viab-card v6">
+            <h4>🚧 Barreras de entrada</h4>
+            <p>Dificultades que dificultan la entrada de nuevos competidores en el mercado</p>
+        </div>
+        <div class="viab-card v7">
+            <h4>📣 Estrategia de marketing</h4>
+            <p>¿Cómo se dará a conocer el producto o servicio? Estrategia de marketing y ventas</p>
+        </div>
+        <div class="viab-card v8">
+            <h4>⚖️ Regulaciones y aspectos legales</h4>
+            <p>Verificar el cumplimiento de todas las regulaciones y requisitos legales para operar</p>
+        </div>
+        <div class="viab-card v9">
+            <h4>⚠️ Riesgos</h4>
+            <p>Identificar los posibles riesgos y cómo mitigarlos si fuera necesario</p>
+        </div>
+        <div class="viab-card v10">
+            <h4>🔄 Capacidad de adaptación</h4>
+            <p>El mercado es dinámico: el proyecto debe ser flexible y adaptarse a los cambios</p>
+        </div>
+    </div>
+
+    <div class="page-break"></div>
+
+    <!-- SECCIÓN 2 -->
+    <h2>📊 2. VIABILIDAD ECONÓMICA Y FINANCIERA</h2>
+
+    <table>
+        <thead>
+            <tr><th>Aspecto</th><th>Descripción</th></tr>
+        </thead>
+        <tbody>
+            <tr><td><strong>Costes iniciales</strong></td><td>Dinero necesario para poner en marcha el proyecto: equipo, materiales, marketing, licencias, permisos…</td></tr>
+            <tr><td><strong>Ingresos esperados</strong></td><td>Estimación realista del dinero que se espera ganar según tamaño del mercado, demanda, precios y proyecciones de ventas</td></tr>
+            <tr><td><strong>Flujo de efectivo</strong></td><td>Dinero necesario para cubrir gastos iniciales y operativos en los primeros meses antes de generar ingresos</td></tr>
+            <tr><td><strong>Punto de equilibrio</strong></td><td>Cantidad de ventas necesaria para cubrir costos y empezar a obtener beneficios. También llamado <strong>punto muerto</strong></td></tr>
+            <tr><td><strong>Proyecciones financieras</strong></td><td>Estados de resultados, balances y flujos de efectivo proyectados para los primeros años</td></tr>
+            <tr><td><strong>Fuentes de financiación</strong></td><td>Capital propio, préstamos bancarios, inversores, subvenciones… evaluando cuál es la mejor opción</td></tr>
+            <tr><td><strong>Rentabilidad</strong></td><td>Comparar ingresos con costos para determinar si el negocio será rentable a largo plazo</td></tr>
+            <tr><td><strong>Análisis de sensibilidad</strong></td><td>Evaluar cómo cambios en precios, costos o demanda afectan la viabilidad financiera</td></tr>
+            <tr><td><strong>Riesgos financieros</strong></td><td>Fluctuaciones en costos, cambios en demanda o problemas de flujo de efectivo; desarrollar estrategias para mitigarlos</td></tr>
+        </tbody>
+    </table>
+
+    <div class="important">
+        <p><strong>⚠️ PUNTO MUERTO = PUNTO DE EQUILIBRIO:</strong> Es la cantidad de ventas en la cual los <strong>costes fijos totales son compensados</strong> por la diferencia entre el precio de venta y el coste variable unitario. A partir de ese nivel, la empresa empieza a obtener <strong>beneficios</strong>.</p>
+    </div>
+
+    <div class="page-break"></div>
+
+    <!-- SECCIÓN 3 -->
+    <h2>💼 3. LA INVERSIÓN</h2>
+
+    <div class="concept-box">
+        <h4>📌 DEFINICIÓN</h4>
+        <p>La <strong>inversión</strong> representa los recursos financieros necesarios para poner en marcha el proyecto y hacerlo crecer. Es un componente crucial en el análisis de viabilidad de cualquier empresa.</p>
+    </div>
+
+    <h3>8 elementos clave de la inversión en el plan económico-financiero:</h3>
+
+    <div class="stage-step"><div class="stage-number">1</div><div><strong>INVERSIÓN INICIAL:</strong> Cantidad de dinero necesaria para iniciar el proyecto: activos fijos, gastos de constitución, marketing inicial, I+D…</div></div>
+    <div class="stage-step"><div class="stage-number">2</div><div><strong>ACTIVOS FIJOS Y CIRCULANTES:</strong> Fijos = larga vida útil (edificios, maquinaria) | Circulantes = se convierten en efectivo a corto plazo (inventario, cuentas por cobrar)</div></div>
+    <div class="stage-step"><div class="stage-number">3</div><div><strong>FINANCIAMIENTO DE LA INVERSIÓN:</strong> Cómo se financiará: capital propio, préstamos bancarios, inversores, crowdfunding…</div></div>
+    <div class="stage-step"><div class="stage-number">4</div><div><strong>RETORNO DE LA INVERSIÓN (ROI):</strong> Tiempo que tomará recuperar la inversión inicial y empezar a generar beneficios. Medida clave de rentabilidad</div></div>
+    <div class="stage-step"><div class="stage-number">5</div><div><strong>PLAN DE AMORTIZACIÓN:</strong> Detalla cómo se pagarán los préstamos a lo largo del tiempo, incluyendo pagos periódicos de capital e intereses</div></div>
+    <div class="stage-step"><div class="stage-number">6</div><div><strong>PRESUPUESTO DE INVERSIÓN:</strong> Presupuesto detallado que desglosa todos los costos asociados con la inversión inicial: adquisición de activos, instalación, gastos legales…</div></div>
+    <div class="stage-step"><div class="stage-number">7</div><div><strong>ANÁLISIS DE RIESGOS:</strong> Identificar y evaluar riesgos: cambios en el mercado, problemas de financiamiento, retrasos en ejecución…</div></div>
+    <div class="stage-step"><div class="stage-number">8</div><div><strong>SEGUIMIENTO Y CONTROL:</strong> Monitorear los gastos para asegurar un uso eficiente e identificar desviaciones respecto al presupuesto inicial</div></div>
+
+    <div class="page-break"></div>
+
+    <!-- SECCIÓN 4 -->
+    <h2>📈 4. TIPOS DE INVERSIÓN</h2>
+
+    <div class="inv-grid">
+        <div class="inv-card inv-1">
+            <strong>🏭 1. Activos fijos</strong>
+            Compra de activos de larga duración: maquinaria, equipos, terrenos, edificios necesarios para la operación
+        </div>
+        <div class="inv-card inv-2">
+            <strong>💧 2. Capital de trabajo</strong>
+            Activos circulantes para operaciones diarias: materiales, suministros, pago de salarios y gastos operativos
+        </div>
+        <div class="inv-card inv-3">
+            <strong>🔬 3. Investigación y desarrollo (I+D)</strong>
+            Creación de nuevos productos, servicios o procesos que mejoran la competitividad en el mercado
+        </div>
+        <div class="inv-card inv-4">
+            <strong>📣 4. Marketing y publicidad</strong>
+            Promocionar productos/servicios y atraer clientes: publicidad tradicional, marketing digital, ferias comerciales…
+        </div>
+        <div class="inv-card inv-5">
+            <strong>🌍 5. Expansión</strong>
+            Expandir operaciones: nuevas ubicaciones, adquisición de empresas o diversificación de productos/servicios
+        </div>
+        <div class="inv-card inv-6">
+            <strong>💻 6. Tecnología</strong>
+            Software, hardware y sistemas de gestión para mejorar la eficiencia y productividad de la empresa
+        </div>
+        <div class="inv-card inv-7">
+            <strong>👥 7. Recursos humanos</strong>
+            Contratación, formación y desarrollo del personal: programas de formación, incentivos, beneficios para empleados
+        </div>
+        <div class="inv-card inv-8">
+            <strong>📊 8. Investigación de mercado</strong>
+            Recopilación y análisis de información de mercado para entender necesidades de clientes e identificar oportunidades
+        </div>
+    </div>
+
+    <div class="page-break"></div>
+
+    <!-- SECCIÓN 5 -->
+    <h2>🏦 5. LAS FUENTES DE FINANCIACIÓN</h2>
+
+    <div class="concept-box">
+        <h4>📌 DEFINICIÓN</h4>
+        <p>Distintos medios que tiene una empresa para obtener los <strong>recursos financieros necesarios</strong> para financiar sus operaciones, inversiones y proyectos.</p>
+    </div>
+
+    <div class="fin-grid">
+        <div class="fin-card fin-propia">
+            <h4>🔵 A. FINANCIACIÓN PROPIA (capital propio)</h4>
+            <ul>
+                <li><strong>Aportaciones de los propietarios:</strong> capital en efectivo o activos</li>
+                <li><strong>Reservas acumuladas:</strong> beneficios retenidos no distribuidos</li>
+                <li><strong>Reinversión de beneficios:</strong> usar los beneficios para nuevas inversiones</li>
+            </ul>
+        </div>
+        <div class="fin-card fin-ajena">
+            <h4>🟣 B. FINANCIACIÓN AJENA (capital prestado)</h4>
+            <ul>
+                <li><strong>Préstamos bancarios:</strong> a corto (menos de 1 año) o largo plazo</li>
+                <li><strong>Líneas de crédito:</strong> acceso a fondos hasta un límite durante un período</li>
+                <li><strong>Leasing:</strong> arrendamiento financiero CON opción de compra final</li>
+                <li><strong>Renting:</strong> arrendamiento SIN opción de compra final</li>
+                <li><strong>Emisión de deuda:</strong> bonos (largo plazo) y pagarés (corto plazo)</li>
+                <li><strong>Financiación mediante proveedores:</strong> plazos de pago más largos</li>
+                <li><strong>Factoring:</strong> ceder deudas de clientes a una entidad financiera</li>
+                <li><strong>Confirming:</strong> entidades financieras gestionan los pagos a proveedores</li>
+            </ul>
+        </div>
+        <div class="fin-card fin-mixta">
+            <h4>🟢 C. FINANCIACIÓN MIXTA</h4>
+            <ul>
+                <li><strong>Capital riesgo (venture capital):</strong> inversores privados a cambio de participación en la empresa</li>
+                <li><strong>Business angels:</strong> inversores individuales de alto patrimonio a cambio de participación</li>
+                <li><strong>Crowdfunding:</strong> gran cantidad de inversores individuales a través de plataformas online</li>
+            </ul>
+        </div>
+        <div class="fin-card fin-public">
+            <h4>🟠 D. SUBVENCIONES Y AYUDAS PÚBLICAS</h4>
+            <ul>
+                <li>Organismos públicos: subvenciones, préstamos a bajo interés, incentivos fiscales</li>
+                <li><strong>Líneas ICO:</strong> Instituto de Crédito Oficial — financiación para empresas, autónomos y emprendedores en España con condiciones ventajosas</li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="warning-box">
+        <h4>⚠️ LEASING vs. RENTING — diferencia clave</h4>
+        <p><strong>Leasing</strong> = arrendamiento financiero <strong>CON</strong> opción de compra al final del contrato<br>
+        <strong>Renting</strong> = arrendamiento <strong>SIN</strong> opción de compra al final del contrato</p>
+    </div>
+
+    <div class="important">
+        <p><strong>⚠️ FACTORING vs. CONFIRMING:</strong><br>
+        <strong>Factoring</strong> = la empresa CEDE las deudas de sus CLIENTES a una entidad financiera<br>
+        <strong>Confirming</strong> = las entidades financieras gestionan los PAGOS a los PROVEEDORES</p>
+    </div>
+
+    <div class="page-break"></div>
+
+    <!-- SECCIÓN 6 -->
+    <h2>🌿 6. FINANCIACIÓN ÉTICA Y SOSTENIBLE</h2>
+
+    <div class="concept-box">
+        <h4>📌 DEFINICIÓN</h4>
+        <p>También llamada <strong>financiación responsable</strong> o <strong>inversión socialmente responsable (ISR)</strong>. Prácticas financieras que tienen en cuenta consideraciones <strong>éticas, sociales, ambientales y de gobernanza (ESG)</strong>. Busca no solo obtener retorno financiero, sino también generar un <strong>impacto positivo en la sociedad y el medio ambiente</strong>.</p>
+    </div>
+
+    <h3>Los 4 principios de la financiación ética y sostenible:</h3>
+
+    <div class="esg-grid">
+        <div class="esg-card esg-1">
+            <h4>🌍 1. CONSIDERACIONES ESG</h4>
+            <p>Tiene en cuenta criterios <strong>Éticos, Sociales, Ambientales y de Gobernanza</strong>: derechos humanos, igualdad de género, protección del medioambiente, transparencia y ética empresarial</p>
+        </div>
+        <div class="esg-card esg-2">
+            <h4>✅ 2. IMPACTO POSITIVO</h4>
+            <p>Busca generar un <strong>impacto positivo</strong> además del retorno financiero: energías renovables, empresas socialmente responsables, excluye sectores como tabaco, armas o combustibles fósiles</p>
+        </div>
+        <div class="esg-card esg-3">
+            <h4>📋 3. TRANSPARENCIA Y RENDICIÓN DE CUENTAS</h4>
+            <p>Exige un alto nivel de <strong>transparencia</strong> por parte de las empresas: divulgación de prácticas ESG, políticas de sostenibilidad, impacto social y ambiental</p>
+        </div>
+        <div class="esg-card esg-4">
+            <h4>🤝 4. ENGAGEMENT ACTIVO</h4>
+            <p>Los inversores se <strong>comprometen activamente</strong> con las empresas para promover prácticas más responsables: diálogo con dirección, propuestas de accionistas, participación en juntas</p>
+        </div>
+    </div>
+
+    <h3>Instrumentos de financiación ética y sostenible:</h3>
+
+    <div class="instr-grid">
+        <div class="instr-card">
+            <span class="instr-icon">📊</span>
+            <div><strong>Inversiones socialmente responsables (ISR):</strong> Fondos de inversión, bonos verdes, bonos sociales y bonos sostenibles que consideran criterios ESG</div>
+        </div>
+        <div class="instr-card">
+            <span class="instr-icon">🌱</span>
+            <div><strong>Microfinanzas:</strong> Financiación de proyectos y empresas de pequeña escala en países en desarrollo para promover el desarrollo económico, social y ambiental</div>
+        </div>
+        <div class="instr-card">
+            <span class="instr-icon">🎯</span>
+            <div><strong>Inversiones de impacto:</strong> Generan impacto social o ambiental positivo además del retorno financiero: energías renovables, empresas sociales, desarrollo comunitario</div>
+        </div>
+        <div class="instr-card">
+            <span class="instr-icon">👥</span>
+            <div><strong>Crowdfunding social:</strong> Financiación colectiva de proyectos sociales, ambientales o comunitarios a través de plataformas online</div>
+        </div>
+        <div class="instr-card">
+            <span class="instr-icon">🏦</span>
+            <div><strong>Banca ética y sostenible:</strong> Instituciones financieras que operan según principios éticos, sociales y ambientales y financian proyectos con impacto positivo</div>
+        </div>
+    </div>
+
+    <div class="page-break"></div>
+
+    <!-- ESQUEMA RESUMEN -->
+    <h2>📊 ESQUEMA RESUMEN DEL TEMA</h2>
+
+    <div class="flow-diagram">
+        <pre style="text-align: left; font-size: 12px;">
+VIABILIDAD DEL PROYECTO. INVERSIÓN Y FINANCIACIÓN
+    │
+    ├── EMPRENDIMIENTO Y VIABILIDAD — 10 aspectos
+    │   Mercado · Competencia · Modelo de negocio · Recursos
+    │   Viabilidad financiera · Barreras de entrada · Marketing
+    │   Regulaciones · Riesgos · Capacidad de adaptación
+    │
+    ├── VIABILIDAD ECONÓMICA Y FINANCIERA — 9 aspectos
+    │   Costes iniciales · Ingresos esperados · Flujo de efectivo
+    │   Punto de equilibrio (= punto muerto) · Proyecciones financieras
+    │   Fuentes de financiación · Rentabilidad · Análisis sensibilidad · Riesgos
+    │
+    ├── LA INVERSIÓN — 8 elementos
+    │   1.Inversión inicial  2.Activos fijos/circulantes
+    │   3.Financiamiento     4.ROI (retorno inversión)
+    │   5.Plan amortización  6.Presupuesto inversión
+    │   7.Análisis riesgos   8.Seguimiento y control
+    │
+    ├── TIPOS DE INVERSIÓN (8)
+    │   Activos fijos · Capital de trabajo · I+D · Marketing
+    │   Expansión · Tecnología · RRHH · Investigación de mercado
+    │
+    ├── FUENTES DE FINANCIACIÓN (4 grupos)
+    │   A. PROPIA → aportaciones propietarios · reservas · reinversión
+    │   B. AJENA → préstamos · líneas crédito · leasing · renting ·
+    │              bonos/pagarés · proveedores · factoring · confirming
+    │   C. MIXTA → capital riesgo · business angels · crowdfunding
+    │   D. PÚBLICA → subvenciones · ayudas · líneas ICO
+    │
+    └── FINANCIACIÓN ÉTICA Y SOSTENIBLE (ISR)
+        ├── 4 principios ESG: consideraciones ESG · impacto positivo ·
+        │   transparencia · engagement activo
+        └── 5 instrumentos: ISR · microfinanzas · inversión de impacto ·
+            crowdfunding social · banca ética
+        </pre>
+    </div>
+
+    <div class="page-break"></div>
+
+    <!-- AUTOEVALUACIÓN -->
+    <h2>📝 AUTOEVALUACIÓN</h2>
+
+    <div class="example-box">
+        <h3>❓ Preguntas de repaso:</h3>
+        <ol>
+            <li>¿Cuáles son los 10 aspectos clave de la viabilidad de un proyecto?</li>
+            <li>¿Qué es el punto de equilibrio o punto muerto?</li>
+            <li>¿Qué es el flujo de efectivo?</li>
+            <li>¿Qué es el ROI y por qué es importante?</li>
+            <li>¿Para qué sirve el plan de amortización?</li>
+            <li>¿Qué es el presupuesto de inversión?</li>
+            <li>¿Cuáles son los 8 tipos de inversión?</li>
+            <li>¿Cuál es la diferencia entre financiación propia y ajena?</li>
+            <li>¿Qué diferencia hay entre leasing y renting?</li>
+            <li>¿Qué diferencia hay entre factoring y confirming?</li>
+            <li>¿Qué son las líneas ICO?</li>
+            <li>¿Qué es la financiación ética y sostenible? ¿Cómo se llama también?</li>
+            <li>¿Cuáles son los 4 principios ESG?</li>
+            <li>¿Cuáles son los 5 instrumentos de financiación ética?</li>
+            <li>¿Qué son las microfinanzas?</li>
+        </ol>
+    </div>
+
+    <h3>👉 Respuestas:</h3>
+    <ol>
+        <li>Análisis del mercado, competencia, modelo de negocio, recursos necesarios, viabilidad financiera, barreras de entrada, estrategia de marketing, regulaciones y aspectos legales, riesgos, capacidad de adaptación</li>
+        <li>Cantidad de ventas en la que los costes fijos totales son compensados por la diferencia entre el precio de venta y el coste variable unitario. A partir de ahí la empresa empieza a obtener beneficios</li>
+        <li>Dinero necesario para cubrir los gastos iniciales y operativos en los primeros meses antes de generar ingresos</li>
+        <li>Retorno de la Inversión: tiempo que tomará recuperar la inversión inicial y empezar a generar beneficios. Es la medida clave de rentabilidad de la inversión</li>
+        <li>Detalla cómo se pagarán los préstamos a lo largo del tiempo, incluyendo pagos periódicos de capital e intereses</li>
+        <li>Presupuesto detallado que desglosa todos los costos asociados con la inversión inicial: activos, instalación, gastos legales, etc.</li>
+        <li>Activos fijos, capital de trabajo, I+D, marketing y publicidad, expansión, tecnología, recursos humanos, investigación de mercado</li>
+        <li>Propia = recursos del propio emprendedor (aportaciones, reservas, beneficios reinvertidos) | Ajena = recursos de terceros (préstamos, créditos, leasing, etc.)</li>
+        <li>Leasing = arrendamiento CON opción de compra al final | Renting = arrendamiento SIN opción de compra</li>
+        <li>Factoring = la empresa cede las deudas de sus CLIENTES a una entidad | Confirming = la entidad gestiona los pagos a los PROVEEDORES</li>
+        <li>Instrumentos del Instituto de Crédito Oficial (ICO) para facilitar financiación a empresas, autónomos y emprendedores en España con condiciones ventajosas</li>
+        <li>Prácticas financieras que consideran criterios ESG (éticos, sociales, ambientales y de gobernanza). También llamada financiación responsable o ISR (Inversión Socialmente Responsable)</li>
+        <li>Consideraciones ESG, impacto positivo, transparencia y rendición de cuentas, engagement activo</li>
+        <li>ISR (fondos, bonos verdes), microfinanzas, inversiones de impacto, crowdfunding social, banca ética y sostenible</li>
+        <li>Financiación de proyectos y empresas de pequeña escala en países en desarrollo para promover el desarrollo económico, social y ambiental de comunidades desfavorecidas</li>
+    </ol>
+
+    <div class="page-break"></div>
+
+    <!-- GLOSARIO -->
+    <h2>📚 GLOSARIO MÍNIMO</h2>
+    <table>
+        <thead><tr><th>Término</th><th>Definición rápida</th></tr></thead>
+        <tbody>
+            <tr><td class="glossary-term">Viabilidad</td><td>Capacidad de un proyecto para ser realizado y generar beneficios a largo plazo</td></tr>
+            <tr><td class="glossary-term">Barreras de entrada</td><td>Dificultades que impiden o dificultan la entrada de nuevos competidores en el mercado</td></tr>
+            <tr><td class="glossary-term">Punto de equilibrio / Punto muerto</td><td>Nivel de ventas en que los costes fijos son compensados: la empresa no gana ni pierde</td></tr>
+            <tr><td class="glossary-term">Flujo de efectivo</td><td>Dinero disponible para cubrir gastos operativos antes de generar ingresos</td></tr>
+            <tr><td class="glossary-term">ROI</td><td>Retorno de la Inversión: tiempo para recuperar la inversión inicial y empezar a generar beneficios</td></tr>
+            <tr><td class="glossary-term">Plan de amortización</td><td>Detalle de cómo se pagarán los préstamos a lo largo del tiempo (capital + intereses)</td></tr>
+            <tr><td class="glossary-term">Presupuesto de inversión</td><td>Desglose detallado de todos los costos asociados a la inversión inicial</td></tr>
+            <tr><td class="glossary-term">Activos fijos</td><td>Activos de larga vida útil usados en la producción (edificios, maquinaria)</td></tr>
+            <tr><td class="glossary-term">Activos circulantes</td><td>Activos que se convierten en efectivo a corto plazo (inventario, cuentas por cobrar)</td></tr>
+            <tr><td class="glossary-term">Leasing</td><td>Arrendamiento financiero CON opción de compra al finalizar el contrato</td></tr>
+            <tr><td class="glossary-term">Renting</td><td>Arrendamiento SIN opción de compra al finalizar el contrato</td></tr>
+            <tr><td class="glossary-term">Factoring</td><td>La empresa cede las deudas de sus clientes a una entidad financiera</td></tr>
+            <tr><td class="glossary-term">Confirming</td><td>Entidades financieras gestionan los pagos que la empresa hace a sus proveedores</td></tr>
+            <tr><td class="glossary-term">Business angels</td><td>Inversores individuales de alto patrimonio que invierten en empresas emergentes a cambio de participación</td></tr>
+            <tr><td class="glossary-term">Capital riesgo / Venture capital</td><td>Inversores privados o firmas que financian empresas emergentes a cambio de participación y alto potencial de retorno</td></tr>
+            <tr><td class="glossary-term">Líneas ICO</td><td>Instrumentos del Instituto de Crédito Oficial para financiar empresas, autónomos y emprendedores en España</td></tr>
+            <tr><td class="glossary-term">ISR</td><td>Inversión Socialmente Responsable = financiación ética y sostenible que considera criterios ESG</td></tr>
+            <tr><td class="glossary-term">ESG</td><td>Environmental, Social and Governance: criterios ambientales, sociales y de gobernanza</td></tr>
+            <tr><td class="glossary-term">Microfinanzas</td><td>Financiación de pequeña escala en países en desarrollo para promover el desarrollo de comunidades desfavorecidas</td></tr>
+            <tr><td class="glossary-term">Crowdfunding</td><td>Financiación colectiva a través de plataformas online con contribuciones de muchos pequeños inversores</td></tr>
+        </tbody>
+    </table>
+
+    <div class="page-break"></div>
+
+    <!-- TIPS -->
+    <h2>🎓 TIPS PARA EL EXAMEN</h2>
+
+    <div class="tip-box">
+        <h3>Si te preguntan por:</h3>
+        <ul>
+            <li><strong>Barreras de entrada:</strong> Dificultad de entrar en el mercado como nuevo competidor</li>
+            <li><strong>Punto de equilibrio = Punto muerto:</strong> Ventas donde costes fijos = diferencia precio - coste variable</li>
+            <li><strong>ROI:</strong> Tiempo para recuperar la inversión inicial y empezar a ganar</li>
+            <li><strong>Plan de amortización:</strong> Cómo se pagan los préstamos a lo largo del tiempo</li>
+            <li><strong>Presupuesto de inversión:</strong> Desglose de todos los costos de la inversión inicial</li>
+            <li><strong>Leasing vs. Renting:</strong> Leasing = CON compra final | Renting = SIN compra final</li>
+            <li><strong>Factoring vs. Confirming:</strong> Factoring = ceder deudas de clientes | Confirming = gestionar pagos a proveedores</li>
+            <li><strong>Líneas de crédito:</strong> Acceso a fondos hasta un límite durante un período de tiempo</li>
+            <li><strong>Business angels:</strong> Inversores individuales de alto patrimonio en startups</li>
+            <li><strong>ISR / financiación ética:</strong> Considera criterios ESG + 4 principios + 5 instrumentos</li>
+            <li><strong>Microfinanzas:</strong> Financiación de pequeña escala en países en desarrollo</li>
+            <li><strong>8 tipos de inversión:</strong> Activos fijos · Capital trabajo · I+D · Marketing · Expansión · Tecnología · RRHH · Investigación mercado</li>
+        </ul>
+
+        <h3>Errores típicos a evitar:</h3>
+        <ul>
+            <li>❌ Confundir punto de equilibrio con rentabilidad → ✅ Equilibrio = donde no hay pérdidas ni ganancias; rentabilidad = superar ese punto</li>
+            <li>❌ Confundir leasing con renting → ✅ Leasing tiene opción de compra; renting NO</li>
+            <li>❌ Confundir factoring con confirming → ✅ Factoring = deudas de CLIENTES; confirming = pagos a PROVEEDORES</li>
+            <li>❌ Pensar que ROI es solo el beneficio → ✅ ROI = tiempo para RECUPERAR la inversión inicial</li>
+            <li>❌ Mezclar business angels con venture capital → ✅ Business angels = inversores individuales | Venture capital = firmas/fondos profesionales</li>
+            <li>❌ Olvidar que ISR también se llama financiación ética/sostenible/responsable → ✅ Son el mismo concepto</li>
+        </ul>
+    </div>
+
+    <div class="warning-box">
+        <h4>⚠️ MUY IMPORTANTE RECORDAR</h4>
+        <ul>
+            <li><strong>10 aspectos</strong> de la viabilidad del proyecto</li>
+            <li><strong>Punto muerto = punto de equilibrio</strong> (misma cosa)</li>
+            <li><strong>8 elementos</strong> de la inversión en el plan económico-financiero</li>
+            <li><strong>8 tipos</strong> de inversión</li>
+            <li><strong>4 grupos</strong> de fuentes de financiación: propia · ajena · mixta · pública</li>
+            <li><strong>Leasing CON compra / Renting SIN compra</strong></li>
+            <li><strong>4 principios ESG</strong> de la financiación ética y sostenible</li>
+            <li><strong>5 instrumentos</strong> de financiación ética</li>
+            <li><strong>ICO</strong> = Instituto de Crédito Oficial</li>
+            <li><strong>ISR</strong> = Inversión Socialmente Responsable</li>
+        </ul>
+    </div>
+
+    <div class="success-box">
+        <h4>✅ ESQUEMA MENTAL RÁPIDO</h4>
+        <pre>
+VIABILIDAD Y FINANCIACIÓN
+    │
+    ├── VIABILIDAD → 10 aspectos (mercado, competencia, barreras...)
+    │   └── Punto muerto = punto de equilibrio (ni pérdidas ni ganancias)
+    │
+    ├── INVERSIÓN → 8 elementos + 8 tipos
+    │   ROI = recuperar inversión | Amortización = pagar préstamos
+    │
+    ├── FINANCIACIÓN → 4 grupos
+    │   Propia | Ajena (leasing≠renting, factoring≠confirming) | Mixta | Pública (ICO)
+    │
+    └── FINANCIACIÓN ÉTICA (ISR) → ESG
+        4 principios + 5 instrumentos (microfinanzas, banca ética...)
+        </pre>
+    </div>
+
+    <div style="text-align: center; margin-top: 40px; padding: 20px; background: #ebf5fb; border-radius: 8px;">
+        <h3>✨ ¡Mucha suerte en tu examen! ✨</h3>
+        <p><strong>Recuerda:</strong> Sin viabilidad no hay proyecto, sin inversión no hay arranque, y sin financiación no hay recursos</p>
+        <p style="color: #3498db; font-weight: bold;">💰 "La financiación no es el fin, es el medio para alcanzar el objetivo"</p>
+    </div>
+
+</div>
+</body>
+</html>

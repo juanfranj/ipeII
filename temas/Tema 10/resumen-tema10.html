@@ -1,0 +1,988 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tema 10: Emprendimiento e Innovación</title>
+    <style>
+        @media print {
+            body { margin: 0; }
+            .no-print { display: none; }
+            .page-break { page-break-before: always; }
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            max-width: 210mm;
+            margin: 0 auto;
+            padding: 20px;
+            background: #f5f5f5;
+        }
+        
+        .container {
+            background: white;
+            padding: 40px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+        
+        h1 {
+            color: #2c3e50;
+            border-bottom: 4px solid #3498db;
+            padding-bottom: 10px;
+            margin-top: 0;
+        }
+        
+        h2 {
+            color: #3498db;
+            margin-top: 30px;
+            padding-left: 10px;
+            border-left: 5px solid #3498db;
+        }
+        
+        h3 {
+            color: #34495e;
+            margin-top: 20px;
+        }
+        
+        .key-concepts {
+            background: #ebf5fb;
+            border-left: 5px solid #3498db;
+            padding: 15px;
+            margin: 20px 0;
+        }
+        
+        .important {
+            background: #fff3cd;
+            border-left: 5px solid #f39c12;
+            padding: 15px;
+            margin: 20px 0;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            font-size: 14px;
+        }
+        
+        th {
+            background: #3498db;
+            color: white;
+            padding: 12px;
+            text-align: left;
+        }
+        
+        td {
+            border: 1px solid #ddd;
+            padding: 10px;
+        }
+        
+        tr:nth-child(even) {
+            background: #f9f9f9;
+        }
+        
+        .concept-box {
+            background: #ebf5fb;
+            border: 2px solid #3498db;
+            border-radius: 8px;
+            padding: 15px;
+            margin: 15px 0;
+        }
+        
+        .concept-box h4 {
+            margin-top: 0;
+            color: #3498db;
+        }
+        
+        ul {
+            margin: 10px 0;
+        }
+        
+        li {
+            margin: 5px 0;
+        }
+        
+        .checklist {
+            list-style: none;
+            padding-left: 0;
+        }
+        
+        .checklist li:before {
+            content: "✓ ";
+            color: #3498db;
+            font-weight: bold;
+            margin-right: 5px;
+        }
+        
+        .example-box {
+            background: #fef9e7;
+            border-left: 5px solid #f39c12;
+            padding: 15px;
+            margin: 20px 0;
+        }
+        
+        .tip-box {
+            background: #ebf5fb;
+            border: 2px dashed #3498db;
+            border-radius: 8px;
+            padding: 15px;
+            margin: 20px 0;
+        }
+        
+        .flow-diagram {
+            text-align: center;
+            font-family: monospace;
+            background: #f8f9fa;
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 5px;
+            border: 2px solid #3498db;
+        }
+        
+        .glossary-term {
+            font-weight: bold;
+            color: #3498db;
+        }
+        
+        .page-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        
+        .comparison-table {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin: 20px 0;
+        }
+        
+        .comparison-column {
+            padding: 15px;
+            border-radius: 8px;
+        }
+        
+        .comparison-left {
+            background: #fef5e7;
+            border: 2px solid #f39c12;
+        }
+        
+        .comparison-right {
+            background: #ebf5fb;
+            border: 2px solid #3498db;
+        }
+        
+        .warning-box {
+            background: #fadbd8;
+            border-left: 5px solid #e74c3c;
+            padding: 15px;
+            margin: 20px 0;
+        }
+        
+        .warning-box h4 {
+            color: #e74c3c;
+            margin-top: 0;
+        }
+        
+        .success-box {
+            background: #d5f4e6;
+            border-left: 5px solid #27ae60;
+            padding: 15px;
+            margin: 20px 0;
+        }
+        
+        .success-box h4 {
+            color: #27ae60;
+            margin-top: 0;
+        }
+
+        .innovation-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            margin: 20px 0;
+        }
+
+        .innovation-card {
+            padding: 15px;
+            border-radius: 8px;
+            text-align: center;
+            color: white;
+        }
+
+        .innovation-product {
+            background: linear-gradient(135deg, #3498db 0%, #2980b9 100%);
+        }
+
+        .innovation-process {
+            background: linear-gradient(135deg, #9b59b6 0%, #8e44ad 100%);
+        }
+
+        .innovation-org {
+            background: linear-gradient(135deg, #27ae60 0%, #1e8449 100%);
+        }
+
+        .innovation-marketing {
+            background: linear-gradient(135deg, #e67e22 0%, #d35400 100%);
+        }
+
+        .innovation-env {
+            background: linear-gradient(135deg, #16a085 0%, #1abc9c 100%);
+        }
+
+        .innovation-social {
+            background: linear-gradient(135deg, #e74c3c 0%, #c0392b 100%);
+        }
+
+        .model-box {
+            background: linear-gradient(135deg, #34495e 0%, #2c3e50 100%);
+            color: white;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+        }
+
+        .model-box h4 {
+            margin-top: 0;
+        }
+
+        .idi-box {
+            background: linear-gradient(135deg, #3498db 0%, #2980b9 100%);
+            color: white;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+        }
+
+        .idi-box h4 {
+            margin-top: 0;
+        }
+
+        .agent-box {
+            background: linear-gradient(135deg, #9b59b6 0%, #8e44ad 100%);
+            color: white;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+        }
+
+        .agent-box h4 {
+            margin-top: 0;
+        }
+
+        .leadership-grid {
+            display: grid;
+            grid-template-columns: repeat(1, 1fr);
+            gap: 10px;
+            margin: 20px 0;
+        }
+
+        .leadership-card {
+            padding: 15px;
+            border-radius: 8px;
+            border-left: 5px solid;
+        }
+
+        .leadership-admin {
+            background: #ebf5fb;
+            border-color: #3498db;
+        }
+
+        .leadership-participative {
+            background: #e8f8f5;
+            border-color: #27ae60;
+        }
+
+        .leadership-transactional {
+            background: #fef9e7;
+            border-color: #f39c12;
+        }
+
+        .leadership-interactive {
+            background: #f5eef8;
+            border-color: #9b59b6;
+        }
+
+        .leadership-charismatic {
+            background: #fadbd8;
+            border-color: #e74c3c;
+        }
+
+        .stage-step {
+            display: flex;
+            align-items: center;
+            margin: 10px 0;
+            padding: 10px;
+            background: #f8f9fa;
+            border-radius: 5px;
+            border-left: 4px solid #3498db;
+        }
+
+        .stage-number {
+            background: #3498db;
+            color: white;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 15px;
+            font-weight: bold;
+            flex-shrink: 0;
+        }
+
+        .factor-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            margin: 20px 0;
+        }
+
+        .factor-card {
+            padding: 15px;
+            border-radius: 8px;
+            border: 2px solid;
+        }
+
+        .factor-impulse {
+            border-color: #3498db;
+            background: #ebf5fb;
+        }
+
+        .factor-benefit {
+            border-color: #27ae60;
+            background: #e8f8f5;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="page-header">
+            <h1>💡 TEMA 10: EMPRENDIMIENTO E INNOVACIÓN</h1>
+            <p><strong>Itinerario Personal para la Empleabilidad II</strong></p>
+            <p>Resumen optimizado para estudio y examen</p>
+        </div>
+
+        <!-- OBJETIVOS -->
+        <div class="key-concepts">
+            <h3>🎯 OBJETIVOS DEL TEMA</h3>
+            <ul class="checklist">
+                <li>Entender el concepto de innovación y su relación con el emprendimiento</li>
+                <li>Conocer los modelos y sistemas de innovación</li>
+                <li>Poner en práctica el trabajo colaborativo como requisito para el desarrollo de procesos de innovación</li>
+                <li>Desarrollar la competencia digital necesaria para la mejora de los procesos de innovación e investigación</li>
+                <li>Comprender las inversiones I+D+I, así como la función del agente de innovación</li>
+                <li>Reconocer los estilos de liderazgo en innovación más relevantes</li>
+            </ul>
+        </div>
+
+        <!-- SECCIÓN 1: INTRODUCCIÓN -->
+        <h2>🚀 1. INTRODUCCIÓN: EMPRENDIMIENTO E INNOVACIÓN</h2>
+        
+        <div class="concept-box">
+            <h4>📌 IDEA CLAVE</h4>
+            <p>El <strong>emprendimiento</strong> proporciona la plataforma para la creación de <strong>nuevas ideas y soluciones</strong>, mientras que la <strong>innovación</strong> impulsa la <strong>mejora continua</strong> y la <strong>diferenciación</strong> en productos, servicios y procesos.</p>
+        </div>
+
+        <div class="important">
+            <p><strong>⚠️ FUNDAMENTAL:</strong> La innovación impulsa el emprendimiento al identificar <strong>nuevas oportunidades de negocio</strong> que generen un <strong>impacto positivo</strong> en la sociedad.</p>
+        </div>
+
+        <div class="success-box">
+            <h4>✅ Rol del liderazgo:</h4>
+            <p>El <strong>estilo de liderazgo en innovación</strong> es fundamental para fomentar un ambiente propicio para la <strong>creatividad</strong>, la <strong>experimentación</strong> y el <strong>aprendizaje continuo</strong> dentro de una organización emprendedora.</p>
+        </div>
+
+        <div class="page-break"></div>
+
+        <!-- SECCIÓN 2: LA INNOVACIÓN -->
+        <h2>💡 2. LA INNOVACIÓN</h2>
+
+        <div class="concept-box">
+            <h4>📌 DEFINICIÓN CLAVE</h4>
+            <p><strong>Innovación:</strong> Es el proceso de introducir <strong>novedades que generan valor</strong>. Puede incluir nuevos productos, servicios, procesos y modelos de negocio, o mejoras significativas en los existentes.</p>
+        </div>
+
+        <div class="important">
+            <p><strong>⚠️ IMPORTANTE:</strong> La innovación <strong>NO es solo crear algo nuevo</strong>, sino también <strong>mejorar y adaptar lo existente</strong>. Puede ser:</p>
+            <ul>
+                <li><strong>Incremental:</strong> Pequeñas mejoras continuas</li>
+                <li><strong>Disruptiva:</strong> Cambios radicales que transforman industrias enteras</li>
+            </ul>
+        </div>
+
+        <h3>Factores que impulsan la innovación:</h3>
+
+        <div class="factor-grid">
+            <div class="factor-card factor-impulse">
+                <h4>🔧 FACTORES IMPULSORES</h4>
+                <ul>
+                    <li><strong>Cultura organizacional:</strong> Ambiente que fomenta creatividad y toma de riesgos</li>
+                    <li><strong>Inversión en I+D:</strong> Recursos para investigación y desarrollo</li>
+                    <li><strong>Colaboración:</strong> Trabajo conjunto con otros sectores, empresas y universidades</li>
+                    <li><strong>Gestión del conocimiento:</strong> Uso efectivo de información y aprendizaje continuo</li>
+                </ul>
+            </div>
+            <div class="factor-card factor-benefit">
+                <h4>✅ BENEFICIOS</h4>
+                <ul>
+                    <li><strong>Competitividad:</strong> Diferenciación y ventaja competitiva</li>
+                    <li><strong>Eficiencia:</strong> Optimización de procesos y reducción de costos</li>
+                    <li><strong>Crecimiento:</strong> Expansión de mercados y aumento de ingresos</li>
+                    <li><strong>Satisfacción del cliente:</strong> Productos que cumplen mejor las necesidades</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="success-box">
+            <h4>✅ Relación Innovación-Emprendimiento:</h4>
+            <p>La innovación es un <strong>motor clave</strong> para el emprendimiento. Juntos fomentan el <strong>dinamismo económico</strong>, la <strong>creación de empleo</strong> y la <strong>competitividad global</strong>.</p>
+        </div>
+
+        <div class="page-break"></div>
+
+        <!-- SECCIÓN 3: TIPOS DE INNOVACIÓN -->
+        <h2>📋 3. TIPOS DE INNOVACIÓN</h2>
+
+        <div class="concept-box">
+            <h4>📌 MANUAL DE OSLO</h4>
+            <p>Es una guía de la <strong>OCDE</strong> (Organización para la Cooperación y el Desarrollo Económicos) que proporciona directrices y definiciones para la medición y análisis de la innovación.</p>
+        </div>
+
+        <h3>Clasificación según el Manual de Oslo:</h3>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Tipo</th>
+                    <th>Definición</th>
+                    <th>Ejemplo</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>Innovación de PRODUCTOS</strong></td>
+                    <td>Introducción de un bien o servicio nuevo o mejorado que se diferencia significativamente de ofertas anteriores</td>
+                    <td>Nueva batería para robot aspirador</td>
+                </tr>
+                <tr>
+                    <td><strong>Innovación de PROCESO EMPRESARIAL</strong></td>
+                    <td>Implementación de un nuevo o mejorado proceso de negocio para funciones empresariales</td>
+                    <td>Nuevo sistema de producción automatizado</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <h3>Otros tipos de innovación:</h3>
+
+        <div class="innovation-grid">
+            <div class="innovation-card innovation-org">
+                <strong>🏢 ORGANIZACIONAL</strong><br><br>
+                Cambios dentro de la empresa para mejorar rendimiento (RRHH, estructura)
+            </div>
+            <div class="innovation-card innovation-marketing">
+                <strong>📣 MARKETING</strong><br><br>
+                Modificar forma de comercializar, distribuir, publicidad y ventas
+            </div>
+            <div class="innovation-card innovation-env">
+                <strong>🌿 AMBIENTAL</strong><br><br>
+                Realizar actividad perjudicando menos al medioambiente
+            </div>
+            <div class="innovation-card innovation-social">
+                <strong>👥 SOCIAL</strong><br><br>
+                Buscar mejora del bienestar social
+            </div>
+        </div>
+
+        <div class="warning-box">
+            <h4>⚠️ CAMBIOS QUE NO SON INNOVACIÓN</h4>
+            <ul>
+                <li>Simples cambios estéticos sin mejora funcional</li>
+                <li>Personalización menor para clientes individuales</li>
+                <li>Cambios estacionales regulares (moda, alimentación)</li>
+                <li>Comercialización de productos nuevos inventados por otros</li>
+            </ul>
+        </div>
+
+        <div class="important">
+            <p><strong>⚠️ REQUISITO FUNDAMENTAL:</strong> Para considerar una innovación, debe <strong>diferir significativamente</strong> de los productos o procesos anteriores de la empresa.</p>
+        </div>
+
+        <div class="page-break"></div>
+
+        <!-- SECCIÓN 4: MODELO DE GESTIÓN DE LA INNOVACIÓN -->
+        <h2>⚙️ 4. EL MODELO DE GESTIÓN DE LA INNOVACIÓN</h2>
+
+        <div class="concept-box">
+            <h4>📌 DEFINICIÓN</h4>
+            <p><strong>Modelo de gestión de la innovación:</strong> Marco o conjunto de procesos diseñados para <strong>facilitar y promover la innovación</strong> dentro de una organización.</p>
+        </div>
+
+        <h3>Las 6 Etapas del modelo de gestión:</h3>
+
+        <div class="stage-step">
+            <div class="stage-number">1</div>
+            <div><strong>IDENTIFICACIÓN DE OPORTUNIDADES:</strong> Analizar necesidades del mercado, tendencias y capacidades internas para identificar áreas donde aplicar innovación</div>
+        </div>
+
+        <div class="stage-step">
+            <div class="stage-number">2</div>
+            <div><strong>GENERACIÓN DE IDEAS:</strong> Fomentar creatividad y recopilar ideas internas y externas (clientes, proveedores, socios)</div>
+        </div>
+
+        <div class="stage-step">
+            <div class="stage-number">3</div>
+            <div><strong>EVALUACIÓN Y SELECCIÓN:</strong> Evaluar ideas según viabilidad técnica, comercial y financiera. Seleccionar las alineadas con objetivos estratégicos</div>
+        </div>
+
+        <div class="stage-step">
+            <div class="stage-number">4</div>
+            <div><strong>DESARROLLO Y PRUEBA:</strong> Desarrollar conceptos en prototipos tangibles. Probar y refinar mediante experimentación</div>
+        </div>
+
+        <div class="stage-step">
+            <div class="stage-number">5</div>
+            <div><strong>IMPLEMENTACIÓN:</strong> Introducir innovaciones en el mercado o en la operación (nuevos productos, servicios, procesos)</div>
+        </div>
+
+        <div class="stage-step">
+            <div class="stage-number">6</div>
+            <div><strong>SEGUIMIENTO Y APRENDIZAJE:</strong> Monitorear resultados, evaluar éxito, aprender de éxitos y fracasos para mejorar continuamente</div>
+        </div>
+
+        <div class="success-box">
+            <h4>✅ Importancia del modelo:</h4>
+            <p>El modelo garantiza que la innovación sea un <strong>proceso sistemático y estructurado</strong> en lugar de un evento aleatorio, aumentando la <strong>probabilidad de éxito</strong> de las iniciativas de innovación.</p>
+        </div>
+
+        <div class="page-break"></div>
+
+        <!-- SECCIÓN 5: INVERSIONES EN I+D+I -->
+        <h2>💰 5. INVERSIONES EN I+D+I</h2>
+
+        <div class="concept-box">
+            <h4>📌 ¿QUÉ ES I+D+I?</h4>
+            <p><strong>I+D+I = Investigación + Desarrollo + Innovación</strong></p>
+            <p>Abarcan actividades desde la exploración de nuevas tecnologías hasta la mejora de procesos existentes y la creación de nuevos productos o servicios.</p>
+        </div>
+
+        <div class="idi-box">
+            <h4>📊 ¿QUÉ INCLUYEN LAS INVERSIONES I+D+I?</h4>
+            <ul>
+                <li>Contratación de <strong>personal altamente cualificado</strong></li>
+                <li>Adquisición de <strong>equipos especializados</strong></li>
+                <li>Colaboración con <strong>instituciones de investigación o universidades</strong></li>
+                <li>Tiempo y recursos para <strong>experimentación y prueba de conceptos</strong></li>
+            </ul>
+        </div>
+
+        <h3>Beneficios de las inversiones I+D+I:</h3>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Beneficio</th>
+                    <th>Descripción</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>Impulso a la innovación y creatividad</strong></td>
+                    <td>Entorno propicio para experimentación y aprendizaje, permitiendo desarrollar soluciones innovadoras y tecnologías patentadas</td>
+                </tr>
+                <tr>
+                    <td><strong>Ventaja competitiva</strong></td>
+                    <td>Desarrollo de procesos exclusivos que otorgan ventaja única en el mercado</td>
+                </tr>
+                <tr>
+                    <td><strong>Crecimiento económico</strong></td>
+                    <td>Fomenta creación de conocimiento y generación de nuevas tecnologías que impulsan productividad</td>
+                </tr>
+                <tr>
+                    <td><strong>Desarrollo sostenible</strong></td>
+                    <td>Impactos positivos en salud, medio ambiente y calidad de vida</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <div class="warning-box">
+            <h4>⚠️ INCONVENIENTES DE LAS INVERSIONES I+D+I</h4>
+            <ul>
+                <li><strong>Altos costes iniciales:</strong> Pueden ser una barrera para pequeñas empresas</li>
+                <li><strong>Resultados a largo plazo:</strong> No garantiza aumento inmediato de beneficios</li>
+                <li><strong>Riesgo de fracaso:</strong> No todas las inversiones resultan en innovaciones exitosas</li>
+                <li><strong>Incertidumbre:</strong> Dificultad para predecir retorno de la inversión</li>
+            </ul>
+        </div>
+
+        <div class="important">
+            <p><strong>⚠️ RECUERDA:</strong> Las inversiones en I+D+I son <strong>fundamentales para el éxito a largo plazo</strong>, pero no garantizan un aumento inmediato en los beneficios.</p>
+        </div>
+
+        <div class="page-break"></div>
+
+        <!-- SECCIÓN 6: EL AGENTE DE INNOVACIÓN -->
+        <h2>👤 6. EL AGENTE DE INNOVACIÓN</h2>
+
+        <div class="concept-box">
+            <h4>📌 DEFINICIÓN</h4>
+            <p><strong>Agente de innovación:</strong> Persona, equipo o entidad que <strong>impulsa el cambio y la mejora continua</strong> dentro de una organización. Actúa como <strong>líder, facilitador y defensor</strong> del proceso de innovación.</p>
+        </div>
+
+        <div class="agent-box">
+            <h4>🎯 RESPONSABILIDADES DEL AGENTE DE INNOVACIÓN</h4>
+            <ul>
+                <li><strong>Identificación</strong> de necesidades y desafíos</li>
+                <li><strong>Búsqueda</strong> de oportunidades para la mejora</li>
+                <li><strong>Implementación</strong> de procesos y prácticas innovadoras</li>
+                <li><strong>Defensor del cambio:</strong> Ayuda a superar resistencia y barreras organizativas</li>
+            </ul>
+        </div>
+
+        <h3>Habilidades esenciales del agente de innovación:</h3>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Habilidad</th>
+                    <th>Descripción</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>Creatividad</strong></td>
+                    <td>Capacidad para generar ideas nuevas y originales</td>
+                </tr>
+                <tr>
+                    <td><strong>Análisis y resolución de problemas</strong></td>
+                    <td>Identificar problemas y encontrar soluciones efectivas</td>
+                </tr>
+                <tr>
+                    <td><strong>Mentalidad abierta</strong></td>
+                    <td>Disposición al cambio y adaptación</td>
+                </tr>
+                <tr>
+                    <td><strong>Conocimiento del entorno</strong></td>
+                    <td>Comprensión del mercado, tendencias y necesidades de clientes</td>
+                </tr>
+                <tr>
+                    <td><strong>Liderazgo</strong></td>
+                    <td>Motivar y guiar al equipo hacia implementación exitosa</td>
+                </tr>
+                <tr>
+                    <td><strong>Comunicación efectiva</strong></td>
+                    <td>Transmitir ideas claramente a todos los niveles</td>
+                </tr>
+                <tr>
+                    <td><strong>Redes de colaboración</strong></td>
+                    <td>Establecer conexiones con diferentes áreas y niveles jerárquicos</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <div class="success-box">
+            <h4>✅ Características clave:</h4>
+            <p>El agente de innovación está <strong>altamente motivado y comprometido</strong>. Actúa como <strong>líder inspirador, catalizador y facilitador</strong>, fomentando creatividad, aprendizaje y experimentación. El <strong>compromiso y la dedicación</strong> son esenciales para su rol.</p>
+        </div>
+
+        <div class="page-break"></div>
+
+        <!-- SECCIÓN 7: ESTILOS DE LIDERAZGO EN INNOVACIÓN -->
+        <h2>👔 7. ESTILOS DE LIDERAZGO EN INNOVACIÓN</h2>
+
+        <div class="concept-box">
+            <h4>📌 REFERENCIA</h4>
+            <p>Según <strong>García Manjón (2018)</strong>, los siguientes estilos de liderazgo tienen especial relación con la innovación en la empresa:</p>
+        </div>
+
+        <div class="leadership-grid">
+            <div class="leadership-card leadership-admin">
+                <h4>📋 LIDERAZGO ADMINISTRATIVO</h4>
+                <p><strong>Características:</strong> Guía mediante reglas claras y dirección del líder. Busca estabilidad y orden.</p>
+                <p><strong>Relación con innovación:</strong> Se asocia con <strong>mejora incremental</strong>. Usa control, jerarquía y monitoreo para impulsar innovación dentro de límites establecidos.</p>
+            </div>
+
+            <div class="leadership-card leadership-participative">
+                <h4>🤝 LIDERAZGO PARTICIPATIVO</h4>
+                <p><strong>Características:</strong> Fomenta colaboración activa de miembros en toma de decisiones y resolución de problemas.</p>
+                <p><strong>Relación con innovación:</strong> Valora ideas de empleados, promueve ambiente <strong>inclusivo</strong>. Mejora motivación, satisfacción y compromiso.</p>
+            </div>
+
+            <div class="leadership-card leadership-transactional">
+                <h4>💼 LIDERAZGO TRANSACCIONAL</h4>
+                <p><strong>Características:</strong> Basado en intercambio de recompensas y castigos. Establece expectativas de rendimiento.</p>
+                <p><strong>Relación con innovación:</strong> Efectivo donde se requiere cumplimiento riguroso, pero <strong>puede limitar creatividad</strong> al centrarse en tareas específicas.</p>
+            </div>
+
+            <div class="leadership-card leadership-interactive">
+                <h4>🔄 LIDERAZGO INTERACTIVO</h4>
+                <p><strong>Características:</strong> Colaboración e intercambio de ideas entre líder y seguidores. Comunicación abierta.</p>
+                <p><strong>Relación con innovación:</strong> Fomenta <strong>confianza y respeto mutuo</strong>, promoviendo creatividad e innovación.</p>
+            </div>
+
+            <div class="leadership-card leadership-charismatic">
+                <h4>⭐ LIDERAZGO CARISMÁTICO Y TRANSFORMACIONAL</h4>
+                <p><strong>Características:</strong> Inspira y motiva a través de carisma y visión. Comunica efectivamente para movilizar al equipo.</p>
+                <p><strong>Relación con innovación:</strong> <strong>Empodera a seguidores</strong> y fomenta confianza y colaboración. Ideal para cambios transformadores.</p>
+            </div>
+        </div>
+
+        <div class="important">
+            <p><strong>⚠️ IMPORTANTE:</strong> No existe un estilo "mejor" para todos los casos. El líder efectivo adapta su estilo según el <strong>contexto</strong>, el <strong>equipo</strong> y los <strong>objetivos de innovación</strong> específicos.</p>
+        </div>
+
+        <div class="page-break"></div>
+
+        <!-- ESQUEMA RESUMEN -->
+        <h2>📊 ESQUEMA RESUMEN DEL TEMA</h2>
+        
+        <div class="flow-diagram">
+            <pre style="text-align: left; font-size: 13px;">
+EMPRENDIMIENTO E INNOVACIÓN
+    │
+    ├── LA INNOVACIÓN
+    │   ├── Definición → Novedades que generan VALOR
+    │   ├── Tipos:
+    │   │   ├── Incremental (mejoras pequeñas)
+    │   │   └── Disruptiva (cambios radicales)
+    │   ├── Factores impulsores:
+    │   │   ├── Cultura organizacional
+    │   │   ├── Inversión en I+D
+    │   │   ├── Colaboración
+    │   │   └── Gestión del conocimiento
+    │   └── Beneficios:
+    │       ├── Competitividad
+    │       ├── Eficiencia
+    │       ├── Crecimiento
+    │       └── Satisfacción del cliente
+    │
+    ├── TIPOS DE INNOVACIÓN (Manual de Oslo - OCDE)
+    │   ├── De producto → bien/servicio nuevo o mejorado
+    │   ├── De proceso empresarial → procesos de negocio
+    │   ├── Organizacional → cambios internos (RRHH)
+    │   ├── De marketing → comercialización y distribución
+    │   ├── Ambiental → menor impacto medioambiental
+    │   └── Social → mejora del bienestar social
+    │
+    ├── MODELO DE GESTIÓN DE LA INNOVACIÓN
+    │   └── 6 Etapas:
+    │       1. Identificación de oportunidades
+    │       2. Generación de ideas
+    │       3. Evaluación y selección
+    │       4. Desarrollo y prueba
+    │       5. Implementación
+    │       6. Seguimiento y aprendizaje
+    │
+    ├── INVERSIONES I+D+I
+    │   ├── I = Investigación
+    │   ├── D = Desarrollo
+    │   ├── I = Innovación
+    │   ├── Beneficios: creatividad, ventaja competitiva, crecimiento
+    │   └── Inconvenientes: costes, largo plazo, riesgo
+    │
+    ├── AGENTE DE INNOVACIÓN
+    │   ├── Rol: líder, facilitador, defensor del cambio
+    │   ├── Responsabilidades:
+    │   │   ├── Identificar necesidades
+    │   │   ├── Buscar oportunidades
+    │   │   └── Implementar procesos
+    │   └── Habilidades: creatividad, liderazgo, comunicación
+    │
+    └── ESTILOS DE LIDERAZGO (García Manjón, 2018)
+        ├── Administrativo → reglas, control, mejora incremental
+        ├── Participativo → colaboración, inclusión
+        ├── Transaccional → recompensas/castigos
+        ├── Interactivo → comunicación abierta
+        └── Carismático/Transformacional → inspirar, empoderar
+            </pre>
+        </div>
+
+        <div class="page-break"></div>
+
+        <!-- AUTOEVALUACIÓN -->
+        <h2>📝 AUTOEVALUACIÓN</h2>
+        
+        <div class="example-box">
+            <h3>❓ Preguntas de repaso:</h3>
+            <ol>
+                <li>¿Qué es la innovación?</li>
+                <li>¿Cuál es la diferencia entre innovación incremental y disruptiva?</li>
+                <li>¿Cuáles son los 4 factores que impulsan la innovación?</li>
+                <li>¿Qué es el Manual de Oslo y quién lo desarrolló?</li>
+                <li>¿Cuáles son los dos tipos fundamentales de innovación según el Manual de Oslo?</li>
+                <li>¿Qué diferencia hay entre innovación organizacional y de marketing?</li>
+                <li>¿Cuáles son las 6 etapas del modelo de gestión de la innovación?</li>
+                <li>¿Qué significa I+D+I?</li>
+                <li>¿Cuáles son los beneficios e inconvenientes de invertir en I+D+I?</li>
+                <li>¿Qué es un agente de innovación y cuáles son sus responsabilidades?</li>
+                <li>¿Qué habilidades debe tener un agente de innovación?</li>
+                <li>¿Cuáles son los 5 estilos de liderazgo relacionados con la innovación según García Manjón?</li>
+            </ol>
+        </div>
+
+        <h3>👉 Respuestas:</h3>
+        <ol>
+            <li>Proceso de introducir novedades que generan valor (productos, servicios, procesos, modelos de negocio)</li>
+            <li>Incremental = pequeñas mejoras continuas | Disruptiva = cambios radicales que transforman industrias</li>
+            <li>Cultura organizacional, inversión en I+D, colaboración, gestión del conocimiento</li>
+            <li>Guía de la OCDE que proporciona directrices para la medición y análisis de la innovación</li>
+            <li>Innovación de productos e innovación de proceso empresarial</li>
+            <li>Organizacional = cambios internos para mejorar rendimiento (RRHH) | Marketing = modificar comercialización, distribución, publicidad</li>
+            <li>1) Identificación de oportunidades, 2) Generación de ideas, 3) Evaluación y selección, 4) Desarrollo y prueba, 5) Implementación, 6) Seguimiento y aprendizaje</li>
+            <li>Investigación + Desarrollo + Innovación</li>
+            <li>Beneficios: impulsa creatividad, ventaja competitiva, crecimiento, sostenibilidad | Inconvenientes: altos costes, largo plazo, riesgo de fracaso, incertidumbre</li>
+            <li>Persona/equipo que impulsa cambio y mejora continua. Responsabilidades: identificar necesidades, buscar oportunidades, implementar procesos, defender el cambio</li>
+            <li>Creatividad, análisis y resolución de problemas, mentalidad abierta, conocimiento del entorno, liderazgo, comunicación efectiva, redes de colaboración</li>
+            <li>Administrativo, participativo, transaccional, interactivo, carismático/transformacional</li>
+        </ol>
+
+        <div class="page-break"></div>
+
+        <!-- GLOSARIO -->
+        <h2>📚 GLOSARIO MÍNIMO</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th>Término</th>
+                    <th>Definición rápida</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td class="glossary-term">Innovación</td>
+                    <td>Proceso de introducir novedades que generan valor en productos, servicios o procesos</td>
+                </tr>
+                <tr>
+                    <td class="glossary-term">Innovación incremental</td>
+                    <td>Pequeñas mejoras continuas sobre lo existente</td>
+                </tr>
+                <tr>
+                    <td class="glossary-term">Innovación disruptiva</td>
+                    <td>Cambios radicales que transforman industrias enteras</td>
+                </tr>
+                <tr>
+                    <td class="glossary-term">Manual de Oslo</td>
+                    <td>Guía de la OCDE para medición y análisis de la innovación</td>
+                </tr>
+                <tr>
+                    <td class="glossary-term">OCDE</td>
+                    <td>Organización para la Cooperación y el Desarrollo Económicos</td>
+                </tr>
+                <tr>
+                    <td class="glossary-term">Innovación de producto</td>
+                    <td>Introducción de bien o servicio nuevo o significativamente mejorado</td>
+                </tr>
+                <tr>
+                    <td class="glossary-term">Innovación de proceso</td>
+                    <td>Implementación de proceso de negocio nuevo o mejorado</td>
+                </tr>
+                <tr>
+                    <td class="glossary-term">I+D+I</td>
+                    <td>Investigación + Desarrollo + Innovación</td>
+                </tr>
+                <tr>
+                    <td class="glossary-term">Agente de innovación</td>
+                    <td>Persona/equipo que impulsa cambio y mejora continua en la organización</td>
+                </tr>
+                <tr>
+                    <td class="glossary-term">Liderazgo administrativo</td>
+                    <td>Guía mediante reglas claras, busca estabilidad, asociado a mejora incremental</td>
+                </tr>
+                <tr>
+                    <td class="glossary-term">Liderazgo participativo</td>
+                    <td>Fomenta colaboración activa y toma de decisiones conjunta</td>
+                </tr>
+                <tr>
+                    <td class="glossary-term">Liderazgo transaccional</td>
+                    <td>Basado en intercambio de recompensas y castigos</td>
+                </tr>
+                <tr>
+                    <td class="glossary-term">Liderazgo interactivo</td>
+                    <td>Colaboración e intercambio de ideas con comunicación abierta</td>
+                </tr>
+                <tr>
+                    <td class="glossary-term">Liderazgo carismático/transformacional</td>
+                    <td>Inspira y motiva a través de carisma y visión</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <div class="page-break"></div>
+
+        <!-- TIPS PARA EXAMEN -->
+        <h2>🎓 TIPS PARA EL EXAMEN</h2>
+        
+        <div class="tip-box">
+            <h3>Si te preguntan por:</h3>
+            <ul>
+                <li><strong>Innovación:</strong> Novedades que generan VALOR (no solo crear nuevo, también mejorar)</li>
+                <li><strong>2 tipos de innovación básicos:</strong> Incremental (pequeña) vs Disruptiva (radical)</li>
+                <li><strong>Manual de Oslo:</strong> OCDE + directrices para medir innovación</li>
+                <li><strong>Tipos innovación Oslo:</strong> PRODUCTO (bien/servicio) + PROCESO (negocio)</li>
+                <li><strong>4 factores impulsan innovación:</strong> Cultura + I+D + Colaboración + Gestión conocimiento</li>
+                <li><strong>6 etapas gestión innovación:</strong> Identificar → Ideas → Evaluar → Desarrollar → Implementar → Seguimiento</li>
+                <li><strong>I+D+I:</strong> Investigación + Desarrollo + Innovación</li>
+                <li><strong>Agente de innovación:</strong> Líder + Facilitador + Defensor del cambio</li>
+                <li><strong>5 estilos liderazgo:</strong> Administrativo, Participativo, Transaccional, Interactivo, Carismático</li>
+                <li><strong>García Manjón:</strong> Autor que clasifica estilos de liderazgo en innovación (2018)</li>
+            </ul>
+            
+            <h3>Errores típicos a evitar:</h3>
+            <ul>
+                <li>❌ Pensar que innovación es solo crear algo nuevo → ✅ También es MEJORAR lo existente</li>
+                <li>❌ Confundir innovación de producto con de proceso → ✅ Producto = bien/servicio | Proceso = cómo se hace</li>
+                <li>❌ Creer que I+D+I garantiza éxito inmediato → ✅ Es inversión a LARGO PLAZO con riesgo</li>
+                <li>❌ Olvidar quién desarrolló el Manual de Oslo → ✅ OCDE</li>
+                <li>❌ Confundir liderazgo transaccional con participativo → ✅ Transaccional = recompensas | Participativo = colaboración</li>
+                <li>❌ Pensar que hay un estilo de liderazgo "mejor" → ✅ Depende del contexto y objetivos</li>
+            </ul>
+        </div>
+
+        <div class="warning-box">
+            <h4>⚠️ MUY IMPORTANTE RECORDAR</h4>
+            <ul>
+                <li>Innovación = <strong>VALOR</strong> (la clave es que genere valor)</li>
+                <li><strong>Manual de Oslo</strong> = OCDE (Organización para la Cooperación y el Desarrollo Económicos)</li>
+                <li><strong>García Manjón (2018)</strong> = estilos de liderazgo en innovación</li>
+                <li><strong>6 etapas</strong> del modelo de gestión de la innovación</li>
+                <li><strong>5 estilos</strong> de liderazgo en innovación</li>
+                <li>Agente de innovación = <strong>3 roles</strong>: líder, facilitador, defensor</li>
+                <li>I+D+I = éxito a <strong>largo plazo</strong>, NO inmediato</li>
+            </ul>
+        </div>
+
+        <div class="success-box">
+            <h4>✅ ESQUEMA MENTAL RÁPIDO</h4>
+            <pre>
+EMPRENDIMIENTO E INNOVACIÓN
+    │
+    ├── INNOVACIÓN = novedades + valor
+    │   ├── Incremental vs Disruptiva
+    │   └── 4 factores + 4 beneficios
+    │
+    ├── TIPOS (Manual Oslo - OCDE)
+    │   ├── Producto + Proceso (principales)
+    │   └── Organizacional + Marketing + Ambiental + Social
+    │
+    ├── MODELO GESTIÓN = 6 etapas
+    │   └── Identificar → Ideas → Evaluar → Desarrollar → Implementar → Seguimiento
+    │
+    ├── I+D+I = Investigación + Desarrollo + Innovación
+    │   └── Largo plazo + riesgo + beneficios futuros
+    │
+    ├── AGENTE INNOVACIÓN = líder + facilitador + defensor
+    │
+    └── 5 ESTILOS LIDERAZGO (García Manjón)
+        └── Administrativo | Participativo | Transaccional | Interactivo | Carismático
+            </pre>
+        </div>
+
+        <div style="text-align: center; margin-top: 40px; padding: 20px; background: #ebf5fb; border-radius: 8px;">
+            <h3>✨ ¡Mucha suerte en tu examen! ✨</h3>
+            <p><strong>Recuerda:</strong> La innovación es el motor del emprendimiento y genera valor a través de la mejora continua</p>
+            <p style="color: #3498db; font-weight: bold;">💡 "La innovación no es solo crear algo nuevo, es crear algo que genere valor"</p>
+        </div>
+    </div>
+</body>
+</html>

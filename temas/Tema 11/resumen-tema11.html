@@ -1,0 +1,1001 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tema 11: La Idea Emprendedora</title>
+    <style>
+        @media print {
+            body { margin: 0; }
+            .no-print { display: none; }
+            .page-break { page-break-before: always; }
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            max-width: 210mm;
+            margin: 0 auto;
+            padding: 20px;
+            background: #f5f5f5;
+        }
+
+        .container {
+            background: white;
+            padding: 40px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+
+        h1 {
+            color: #2c3e50;
+            border-bottom: 4px solid #3498db;
+            padding-bottom: 10px;
+            margin-top: 0;
+        }
+
+        h2 {
+            color: #3498db;
+            margin-top: 30px;
+            padding-left: 10px;
+            border-left: 5px solid #3498db;
+        }
+
+        h3 {
+            color: #34495e;
+            margin-top: 20px;
+        }
+
+        .key-concepts {
+            background: #ebf5fb;
+            border-left: 5px solid #3498db;
+            padding: 15px;
+            margin: 20px 0;
+        }
+
+        .important {
+            background: #fff3cd;
+            border-left: 5px solid #f39c12;
+            padding: 15px;
+            margin: 20px 0;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            font-size: 14px;
+        }
+
+        th {
+            background: #3498db;
+            color: white;
+            padding: 12px;
+            text-align: left;
+        }
+
+        td {
+            border: 1px solid #ddd;
+            padding: 10px;
+        }
+
+        tr:nth-child(even) {
+            background: #f9f9f9;
+        }
+
+        .concept-box {
+            background: #ebf5fb;
+            border: 2px solid #3498db;
+            border-radius: 8px;
+            padding: 15px;
+            margin: 15px 0;
+        }
+
+        .concept-box h4 {
+            margin-top: 0;
+            color: #3498db;
+        }
+
+        ul {
+            margin: 10px 0;
+        }
+
+        li {
+            margin: 5px 0;
+        }
+
+        .checklist {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .checklist li:before {
+            content: "✓ ";
+            color: #3498db;
+            font-weight: bold;
+            margin-right: 5px;
+        }
+
+        .example-box {
+            background: #fef9e7;
+            border-left: 5px solid #f39c12;
+            padding: 15px;
+            margin: 20px 0;
+        }
+
+        .tip-box {
+            background: #ebf5fb;
+            border: 2px dashed #3498db;
+            border-radius: 8px;
+            padding: 15px;
+            margin: 20px 0;
+        }
+
+        .flow-diagram {
+            text-align: center;
+            font-family: monospace;
+            background: #f8f9fa;
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 5px;
+            border: 2px solid #3498db;
+        }
+
+        .glossary-term {
+            font-weight: bold;
+            color: #3498db;
+        }
+
+        .page-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .warning-box {
+            background: #fadbd8;
+            border-left: 5px solid #e74c3c;
+            padding: 15px;
+            margin: 20px 0;
+        }
+
+        .warning-box h4 {
+            color: #e74c3c;
+            margin-top: 0;
+        }
+
+        .success-box {
+            background: #d5f4e6;
+            border-left: 5px solid #27ae60;
+            padding: 15px;
+            margin: 20px 0;
+        }
+
+        .success-box h4 {
+            color: #27ae60;
+            margin-top: 0;
+        }
+
+        .stage-step {
+            display: flex;
+            align-items: center;
+            margin: 10px 0;
+            padding: 10px;
+            background: #f8f9fa;
+            border-radius: 5px;
+            border-left: 4px solid #3498db;
+        }
+
+        .stage-number {
+            background: #3498db;
+            color: white;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 15px;
+            font-weight: bold;
+            flex-shrink: 0;
+        }
+
+        /* SCAMPER */
+        .scamper-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+            margin: 20px 0;
+        }
+
+        .scamper-card {
+            padding: 14px;
+            border-radius: 8px;
+            color: white;
+        }
+
+        .sc-s { background: linear-gradient(135deg, #3498db 0%, #2980b9 100%); }
+        .sc-c { background: linear-gradient(135deg, #9b59b6 0%, #8e44ad 100%); }
+        .sc-a { background: linear-gradient(135deg, #27ae60 0%, #1e8449 100%); }
+        .sc-m { background: linear-gradient(135deg, #e67e22 0%, #d35400 100%); }
+        .sc-p { background: linear-gradient(135deg, #16a085 0%, #1abc9c 100%); }
+        .sc-e { background: linear-gradient(135deg, #e74c3c 0%, #c0392b 100%); }
+        .sc-r { background: linear-gradient(135deg, #34495e 0%, #2c3e50 100%); }
+
+        .scamper-letter {
+            font-size: 28px;
+            font-weight: bold;
+            display: block;
+            margin-bottom: 4px;
+        }
+
+        /* Canvas bloques */
+        .canvas-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+            margin: 20px 0;
+        }
+
+        .canvas-card {
+            padding: 14px;
+            border-radius: 8px;
+            border: 2px solid;
+            text-align: center;
+        }
+
+        .canvas-card h4 {
+            margin: 0 0 6px 0;
+            font-size: 13px;
+        }
+
+        .canvas-card p {
+            margin: 0;
+            font-size: 12px;
+            color: #555;
+        }
+
+        .canvas-1 { border-color: #3498db; background: #ebf5fb; }
+        .canvas-2 { border-color: #9b59b6; background: #f5eef8; }
+        .canvas-3 { border-color: #27ae60; background: #e8f8f5; }
+        .canvas-4 { border-color: #e67e22; background: #fef5e7; }
+        .canvas-5 { border-color: #e74c3c; background: #fdedec; }
+        .canvas-6 { border-color: #16a085; background: #e8f8f5; }
+        .canvas-7 { border-color: #f39c12; background: #fef9e7; }
+        .canvas-8 { border-color: #8e44ad; background: #f5eef8; }
+        .canvas-9 { border-color: #c0392b; background: #fadbd8; }
+
+        /* Empathy map */
+        .empathy-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+            margin: 20px 0;
+        }
+
+        .empathy-card {
+            padding: 14px;
+            border-radius: 8px;
+            border-left: 5px solid;
+        }
+
+        .emp-1 { background: #ebf5fb; border-color: #3498db; }
+        .emp-2 { background: #e8f8f5; border-color: #27ae60; }
+        .emp-3 { background: #fef5e7; border-color: #f39c12; }
+        .emp-4 { background: #f5eef8; border-color: #9b59b6; }
+        .emp-5 { background: #fef9e7; border-color: #e67e22; }
+        .emp-6 { background: #d5f4e6; border-color: #27ae60; }
+
+        .empathy-card h4 { margin-top: 0; font-size: 13px; }
+
+        /* Valores */
+        .values-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin: 20px 0;
+        }
+
+        .values-card {
+            padding: 18px;
+            border-radius: 10px;
+            color: white;
+        }
+
+        .values-ethics {
+            background: linear-gradient(135deg, #3498db 0%, #2980b9 100%);
+        }
+
+        .values-social {
+            background: linear-gradient(135deg, #27ae60 0%, #1e8449 100%);
+        }
+
+        .values-card h4 { margin-top: 0; }
+
+        /* Técnicas presentación */
+        .present-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+            margin: 20px 0;
+        }
+
+        .present-card {
+            padding: 14px;
+            border-radius: 8px;
+            background: #f8f9fa;
+            border-left: 4px solid #3498db;
+        }
+
+        .present-card strong { color: #2c3e50; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="page-header">
+            <h1>💡 TEMA 11: LA IDEA EMPRENDEDORA</h1>
+            <p><strong>Itinerario Personal para la Empleabilidad II</strong></p>
+            <p>Resumen optimizado para estudio y examen</p>
+        </div>
+
+        <!-- OBJETIVOS -->
+        <div class="key-concepts">
+            <h3>🎯 OBJETIVOS DEL TEMA</h3>
+            <ul class="checklist">
+                <li>Poner en práctica el proceso creativo para conseguir una idea emprendedora que aporte valor económico, social y/o cultural</li>
+                <li>Identificar, definir y validar ideas de emprendimiento generadoras de nuevas oportunidades</li>
+                <li>Diseñar un modelo de negocio derivado de una idea emprendedora</li>
+                <li>Validar una solución mediante la creación de prototipos buscando el encaje problema-solución</li>
+                <li>Incorporar valores éticos y sociales a la idea emprendedora analizando modelos de balance social</li>
+            </ul>
+        </div>
+
+        <!-- SECCIÓN 1 -->
+        <h2>🚀 1. INTRODUCCIÓN: LA IDEA EMPRENDEDORA</h2>
+
+        <div class="concept-box">
+            <h4>📌 IDEA CLAVE</h4>
+            <p>Una <strong>idea de negocio</strong> es el <strong>punto de partida</strong> para cualquier proyecto empresarial. Surge a partir de identificar una <strong>oportunidad en el mercado</strong>, una <strong>necesidad no satisfecha</strong> o un <strong>problema por resolver</strong>.</p>
+        </div>
+
+        <div class="important">
+            <p><strong>⚠️ FUNDAMENTAL:</strong> Una idea por sí sola <strong>NO garantiza el éxito</strong> de un negocio. Es necesario <strong>desarrollarla y validarla</strong> convirtiéndola en la base de un plan de negocio más detallado y completo.</p>
+        </div>
+
+        <div class="page-break"></div>
+
+        <!-- SECCIÓN 2 -->
+        <h2>📋 2. ¿QUÉ ES UNA IDEA DE EMPRENDIMIENTO?</h2>
+
+        <div class="concept-box">
+            <h4>📌 DEFINICIÓN</h4>
+            <p>La <strong>idea de negocio</strong> es la concepción inicial que responde a una necesidad del mercado o a un problema específico. Debe ser <strong>innovadora, viable y atractiva</strong> para convertirse en un proyecto empresarial exitoso.</p>
+        </div>
+
+        <h3>Los 10 aspectos clave de una idea de negocio:</h3>
+
+        <div class="stage-step">
+            <div class="stage-number">1</div>
+            <div><strong>IDENTIFICACIÓN DE LA OPORTUNIDAD:</strong> Analizar el mercado para detectar necesidades insatisfechas, problemas por resolver u oportunidades de mejora</div>
+        </div>
+        <div class="stage-step">
+            <div class="stage-number">2</div>
+            <div><strong>PROPUESTA DE VALOR ÚNICA:</strong> Definir claramente qué beneficios o soluciones únicas se ofrece a los clientes y por qué son diferentes</div>
+        </div>
+        <div class="stage-step">
+            <div class="stage-number">3</div>
+            <div><strong>SEGMENTO DE MERCADO:</strong> Identificar claramente el público objetivo: sus necesidades, preferencias y comportamientos de compra</div>
+        </div>
+        <div class="stage-step">
+            <div class="stage-number">4</div>
+            <div><strong>COMPETENCIA Y DIFERENCIACIÓN:</strong> Analizar a los competidores para entender qué ofrecen y cómo diferenciarse de ellos</div>
+        </div>
+        <div class="stage-step">
+            <div class="stage-number">5</div>
+            <div><strong>VIABILIDAD TÉCNICA Y ECONÓMICA:</strong> Evaluar si es posible llevar la idea a cabo con los recursos disponibles y si es rentable a largo plazo</div>
+        </div>
+        <div class="stage-step">
+            <div class="stage-number">6</div>
+            <div><strong>MODELO DE NEGOCIO:</strong> Definir cómo se generarán ingresos: fuentes de ingresos y estructura de costos</div>
+        </div>
+        <div class="stage-step">
+            <div class="stage-number">7</div>
+            <div><strong>ESTRATEGIA DE MARKETING:</strong> Diseñar cómo dar a conocer el producto/servicio, atraer clientes y fidelizarlos</div>
+        </div>
+        <div class="stage-step">
+            <div class="stage-number">8</div>
+            <div><strong>INNOVACIÓN:</strong> Procurar que la idea sea innovadora y se diferencie de las alternativas existentes en el mercado</div>
+        </div>
+        <div class="stage-step">
+            <div class="stage-number">9</div>
+            <div><strong>LEGALIDAD Y REGULACIONES:</strong> Asegurar que la idea cumple todas las regulaciones y requisitos legales en su área y sector</div>
+        </div>
+        <div class="stage-step">
+            <div class="stage-number">10</div>
+            <div><strong>FEEDBACK Y MEJORA CONTINUA:</strong> Apertura a recibir retroalimentación de clientes y realizar ajustes. La mejora continua es fundamental para el éxito</div>
+        </div>
+
+        <div class="page-break"></div>
+
+        <!-- SECCIÓN 3 -->
+        <h2>🔧 3. EL MÉTODO SCAMPER</h2>
+
+        <div class="concept-box">
+            <h4>📌 DEFINICIÓN</h4>
+            <p>El <strong>método SCAMPER</strong> es una técnica creativa para generar ideas de negocio innovadoras al <strong>modificar y combinar elementos existentes</strong>. Cada letra representa una acción diferente sobre un producto, servicio o proceso.</p>
+        </div>
+
+        <div class="scamper-grid">
+            <div class="scamper-card sc-s">
+                <span class="scamper-letter">S</span>
+                <strong>SUSTITUIR</strong><br>
+                <small>¿Qué elementos podrían sustituirse por otros más económicos, eficientes o sostenibles?</small>
+            </div>
+            <div class="scamper-card sc-c">
+                <span class="scamper-letter">C</span>
+                <strong>COMBINAR</strong><br>
+                <small>¿Qué elementos podrían combinarse para crear un nuevo producto o servicio único?</small>
+            </div>
+            <div class="scamper-card sc-a">
+                <span class="scamper-letter">A</span>
+                <strong>ADAPTAR</strong><br>
+                <small>¿Cómo adaptar el producto para satisfacer un nuevo mercado o público objetivo?</small>
+            </div>
+            <div class="scamper-card sc-m">
+                <span class="scamper-letter">M</span>
+                <strong>MODIFICAR</strong><br>
+                <small>¿Qué aspectos se pueden modificar para mejorar el rendimiento, diseño o funcionalidad?</small>
+            </div>
+            <div class="scamper-card sc-p">
+                <span class="scamper-letter">P</span>
+                <strong>PROPONER OTROS USOS</strong><br>
+                <small>¿Existen otros usos o aplicaciones para el producto o nuevos mercados que podrían beneficiarse?</small>
+            </div>
+            <div class="scamper-card sc-e">
+                <span class="scamper-letter">E</span>
+                <strong>ELIMINAR</strong><br>
+                <small>¿Qué elementos se pueden eliminar sin afectar utilidad o valor? ¿Qué simplificaría el producto?</small>
+            </div>
+            <div class="scamper-card sc-r" style="grid-column: 1 / -1;">
+                <span class="scamper-letter">R</span>
+                <strong>REORGANIZAR</strong><br>
+                <small>¿Se pueden reorganizar los componentes para mejorar el funcionamiento o eficiencia? ¿Cambiar el orden de las etapas?</small>
+            </div>
+        </div>
+
+        <div class="success-box">
+            <h4>✅ Utilidad del SCAMPER:</h4>
+            <p>Permite explorar diferentes enfoques para <strong>modificar y mejorar</strong> productos, servicios o procesos existentes, generando así ideas de negocio <strong>innovadoras y creativas</strong>. Es especialmente útil para <strong>diferenciarse en mercados competitivos</strong>.</p>
+        </div>
+
+        <div class="page-break"></div>
+
+        <!-- SECCIÓN 4 -->
+        <h2>🧩 4. OTRAS TÉCNICAS DE GENERACIÓN DE IDEAS</h2>
+
+        <h3>🎨 Design Thinking</h3>
+        <div class="concept-box">
+            <h4>📌 DEFINICIÓN</h4>
+            <p>Enfoque <strong>centrado en el usuario</strong> para resolver problemas y generar ideas de manera creativa e innovadora. Se basa en la <strong>colaboración multidisciplinaria</strong>, la <strong>empatía con el usuario</strong> y la <strong>experimentación rápida</strong>.</p>
+        </div>
+
+        <h3>Las 5 fases del Design Thinking:</h3>
+
+        <div class="stage-step">
+            <div class="stage-number">1</div>
+            <div><strong>EMPATIZAR:</strong> Comprender las necesidades, deseos y comportamientos del usuario a través de observación, entrevistas e inmersión en su entorno</div>
+        </div>
+        <div class="stage-step">
+            <div class="stage-number">2</div>
+            <div><strong>DEFINIR:</strong> Definir claramente el problema o la oportunidad. Sintetizar la información recopilada y establecer un punto de vista claro</div>
+        </div>
+        <div class="stage-step">
+            <div class="stage-number">3</div>
+            <div><strong>IDEAR:</strong> Generar tantas ideas como sea posible. Se fomenta la creatividad y la colaboración para explorar diferentes soluciones</div>
+        </div>
+        <div class="stage-step">
+            <div class="stage-number">4</div>
+            <div><strong>PROTOTIPAR:</strong> Crear prototipos de las ideas más prometedoras, simples y rápidos, para obtener retroalimentación rápida</div>
+        </div>
+        <div class="stage-step">
+            <div class="stage-number">5</div>
+            <div><strong>TESTEAR:</strong> Probar los prototipos con usuarios para obtener feedback y validar las soluciones. Iterar hasta llegar a la solución óptima</div>
+        </div>
+
+        <h3>📊 Benchmarking</h3>
+        <div class="concept-box">
+            <h4>📌 DEFINICIÓN</h4>
+            <p>Técnica que consiste en <strong>analizar y comparar las mejores prácticas</strong> de empresas líderes del sector para identificar oportunidades de mejora y generar nuevas ideas de negocio.</p>
+        </div>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Paso</th>
+                    <th>Acción</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>1. Identificar áreas de interés</strong></td>
+                    <td>Identificar los procesos, productos o servicios que se desean mejorar</td>
+                </tr>
+                <tr>
+                    <td><strong>2. Identificar empresas de referencia</strong></td>
+                    <td>Buscar empresas líderes que sean referentes en las áreas identificadas</td>
+                </tr>
+                <tr>
+                    <td><strong>3. Recopilar información</strong></td>
+                    <td>Obtener información detallada sobre sus prácticas y procesos</td>
+                </tr>
+                <tr>
+                    <td><strong>4. Analizar la información</strong></td>
+                    <td>Comparar y detectar las mejores prácticas y áreas de oportunidad</td>
+                </tr>
+                <tr>
+                    <td><strong>5. Aplicar lecciones aprendidas</strong></td>
+                    <td>Implementar mejoras y generar nuevas ideas de negocio a partir del análisis</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <div class="important">
+            <p><strong>⚠️ RECUERDA:</strong> El <strong>brainstorming o lluvia de ideas</strong> es otra técnica clave. Consiste en generar de forma libre y sin juicios el mayor número posible de ideas en grupo, para luego evaluarlas y seleccionar las más prometedoras.</p>
+        </div>
+
+        <div class="page-break"></div>
+
+        <!-- SECCIÓN 5 -->
+        <h2>🗺️ 5. EL EMPATHY MAP (MAPA DE EMPATÍA)</h2>
+
+        <div class="concept-box">
+            <h4>📌 DEFINICIÓN</h4>
+            <p>Herramienta utilizada en el <strong>proceso de diseño centrado en el usuario</strong> para comprender mejor las necesidades, deseos, motivaciones y comportamientos de los clientes objetivo. Es una <strong>representación visual</strong> que profundiza en la perspectiva del usuario.</p>
+        </div>
+
+        <div class="important">
+            <p><strong>⚠️ USOS:</strong> Se emplea tanto para la <strong>creación de ideas y productos</strong> como en la <strong>fase de análisis del cliente</strong> dentro del plan de empresa. Permite desarrollar una propuesta de valor más efectiva y estrategias de marketing más acertadas.</p>
+        </div>
+
+        <h3>Las 6 partes del Mapa de Empatía:</h3>
+
+        <div class="empathy-grid">
+            <div class="empathy-card emp-1">
+                <h4>👀 1. ¿QUÉ VE EL USUARIO?</h4>
+                <p>Información sobre el entorno del usuario: qué ve, oye, siente y experimenta en su día a día</p>
+            </div>
+            <div class="empathy-card emp-2">
+                <h4>💬 2. ¿QUÉ DICE Y HACE?</h4>
+                <p>Lo que el usuario dice en público y cómo se comporta. Sus acciones visibles</p>
+            </div>
+            <div class="empathy-card emp-3">
+                <h4>🧠 3. ¿QUÉ PIENSA Y SIENTE?</h4>
+                <p>Pensamientos y sentimientos más profundos en privado: preocupaciones y aspiraciones</p>
+            </div>
+            <div class="empathy-card emp-4">
+                <h4>👂 4. ¿QUÉ ESCUCHA?</h4>
+                <p>Influencias del entorno: fuentes de información que consulta, quién o qué lo influencia</p>
+            </div>
+            <div class="empathy-card emp-5">
+                <h4>⚡ 5. ¿CUÁLES SON SUS RETOS?</h4>
+                <p>Frustraciones, necesidades y deseos del usuario. Qué lo motiva y qué le genera dificultades</p>
+            </div>
+            <div class="empathy-card emp-6">
+                <h4>💡 6. ¿QUÉ PODEMOS HACER NOSOTROS?</h4>
+                <p>Soluciones y acciones que la empresa puede llevar a cabo para satisfacer las necesidades detectadas</p>
+            </div>
+        </div>
+
+        <div class="success-box">
+            <h4>✅ Valor del Empathy Map:</h4>
+            <p>Ayuda a comprender mejor a los clientes y a tomar decisiones más <strong>informadas y centradas en el usuario</strong>. Aporta información valiosa para el <strong>análisis del cliente</strong>, la <strong>propuesta de valor</strong> y la <strong>estrategia de marketing</strong>.</p>
+        </div>
+
+        <div class="page-break"></div>
+
+        <!-- SECCIÓN 6 -->
+        <h2>📢 6. ¿CÓMO PRESENTAR UNA IDEA DE NEGOCIO?</h2>
+
+        <div class="concept-box">
+            <h4>📌 IDEA CLAVE</h4>
+            <p>Una idea de negocio no dejará de ser una idea si no se <strong>plasma en un documento</strong>. La concreción y presentación es un paso fundamental para darle forma y poder mostrarla a <strong>futuros inversores o financiadores</strong>.</p>
+        </div>
+
+        <h3>Técnicas para presentar la idea de negocio:</h3>
+
+        <div class="present-grid">
+            <div class="present-card">
+                <strong>🗺️ Mapa conceptual</strong>
+                <p>Plasmar la parte central de la idea y relacionarla con todos los elementos vinculados a ella. Permite ver de un vistazo todo lo referente a la idea</p>
+            </div>
+            <div class="present-card">
+                <strong>💎 Propuesta de valor</strong>
+                <p>Desarrollar todo lo que hace la idea diferente a la competencia: qué la distingue y qué no aportan otros</p>
+            </div>
+            <div class="present-card">
+                <strong>📊 Ventajas competitivas</strong>
+                <p>Lista comparativa con otras empresas, destacando todo lo que tiene nuestra idea que no tienen los competidores</p>
+            </div>
+            <div class="present-card">
+                <strong>📋 Requisitos necesarios</strong>
+                <p>Lista con todo lo necesario para poner el proyecto en marcha: materiales, permisos, recursos humanos, locales, etc.</p>
+            </div>
+            <div class="present-card">
+                <strong>🏷️ Nombre provisional</strong>
+                <p>Ponerle un nombre a la idea ayuda a hacerla más real y tangible, aunque en el futuro pueda cambiarse</p>
+            </div>
+            <div class="present-card">
+                <strong>🎯 Lienzo de propuesta de valor</strong>
+                <p>Herramienta para concretar cómo satisfacer las necesidades de los <em>early adopters</em> (primeros clientes potenciales)</p>
+            </div>
+        </div>
+
+        <div class="important">
+            <p><strong>⚠️ EL ELEVATOR PITCH:</strong> Es una presentación breve y persuasiva de la idea de negocio (en el tiempo de un viaje en ascensor). Debe comunicar de forma clara: <strong>qué es el negocio, a quién va dirigido, qué problema resuelve y por qué es diferente</strong>.</p>
+        </div>
+
+        <div class="page-break"></div>
+
+        <!-- SECCIÓN 7 -->
+        <h2>📐 7. EL MODELO CANVAS</h2>
+
+        <div class="concept-box">
+            <h4>📌 DEFINICIÓN Y ORIGEN</h4>
+            <p>También llamado <strong>Business Model Canvas</strong> o <strong>lienzo de modelo de negocio</strong>. Fue creado por <strong>Alexander Osterwalder e Yves Pigneur</strong>. Es una herramienta para <strong>describir, diseñar, desafiar, inventar y pivotar modelos de negocio</strong> de manera estructurada y visual.</p>
+        </div>
+
+        <h3>Los 9 bloques del Modelo Canvas:</h3>
+
+        <div class="canvas-grid">
+            <div class="canvas-card canvas-1">
+                <h4>💎 1. PROPUESTA DE VALOR</h4>
+                <p>¿Qué valor se ofrece? ¿Qué hace únicos a los productos o servicios?</p>
+            </div>
+            <div class="canvas-card canvas-2">
+                <h4>👥 2. SEGMENTOS DE CLIENTE</h4>
+                <p>¿Para quién se crea valor? ¿Cuáles son los grupos de clientes?</p>
+            </div>
+            <div class="canvas-card canvas-3">
+                <h4>📦 3. CANALES DE DISTRIBUCIÓN</h4>
+                <p>¿A través de qué canales se llega a los clientes?</p>
+            </div>
+            <div class="canvas-card canvas-4">
+                <h4>🤝 4. RELACIÓN CON EL CLIENTE</h4>
+                <p>¿Qué tipo de relación se establece con cada segmento?</p>
+            </div>
+            <div class="canvas-card canvas-5">
+                <h4>💰 5. FUENTES DE INGRESOS</h4>
+                <p>¿Cómo se generarán los ingresos con la propuesta de valor?</p>
+            </div>
+            <div class="canvas-card canvas-6">
+                <h4>🔑 6. RECURSOS CLAVE</h4>
+                <p>¿Qué recursos son necesarios para crear, entregar y capturar valor?</p>
+            </div>
+            <div class="canvas-card canvas-7">
+                <h4>⚙️ 7. ACTIVIDADES CLAVE</h4>
+                <p>¿Qué actividades principales debe realizar el negocio para funcionar?</p>
+            </div>
+            <div class="canvas-card canvas-8">
+                <h4>🔗 8. ALIANZAS CLAVE</h4>
+                <p>¿Quiénes son los socios y proveedores clave que ayudan al negocio?</p>
+            </div>
+            <div class="canvas-card canvas-9">
+                <h4>💸 9. ESTRUCTURA DE COSTOS</h4>
+                <p>¿Cuáles son los principales gastos relacionados con el modelo?</p>
+            </div>
+        </div>
+
+        <div class="success-box">
+            <h4>✅ Utilidad del Canvas:</h4>
+            <p>Permite <strong>visualizar de forma clara y concisa</strong> todos los aspectos clave del negocio. Es ampliamente utilizado por emprendedores, startups y empresas establecidas para <strong>desarrollar y comunicar</strong> sus modelos de negocio.</p>
+        </div>
+
+        <div class="warning-box">
+            <h4>⚠️ TRUCO DE MEMORIA — los 9 bloques</h4>
+            <p><strong>PVA-CR / FRA-CE</strong>: <em>Propuesta de valor · Clientes (segmentos) · canAles · relaCión con el cliente · Recursos clave · Fuentes de ingresos · Actividades clave · Alianzas clave · Costos (estructura)</em></p>
+        </div>
+
+        <div class="page-break"></div>
+
+        <!-- SECCIÓN 8 -->
+        <h2>⚖️ 8. VALORES ÉTICOS Y SOCIALES EN LA IDEA EMPRENDEDORA</h2>
+
+        <div class="concept-box">
+            <h4>📌 IDEA CLAVE</h4>
+            <p>Los <strong>valores éticos y sociales</strong> son principios morales y responsabilidades que guían las decisiones de la empresa. Van más allá de generar ganancias y se centran en <strong>cómo la empresa impacta a la sociedad</strong>. Deben incorporarse desde el primer momento.</p>
+        </div>
+
+        <div class="values-grid">
+            <div class="values-card values-ethics">
+                <h4>⚖️ A. VALORES ÉTICOS</h4>
+                <p>Se centran en la <strong>justicia, honestidad, transparencia y rendición de cuentas</strong>. Implican actuar con integridad.</p>
+                <ul>
+                    <li>Pagar salarios justos y buenas condiciones laborales</li>
+                    <li>Evitar la corrupción y prácticas engañosas</li>
+                    <li>Ser transparente en contabilidad y marketing</li>
+                </ul>
+            </div>
+            <div class="values-card values-social">
+                <h4>🌍 B. VALORES SOCIALES</h4>
+                <p>Se centran en el <strong>impacto positivo en la comunidad y el medio ambiente</strong>. Implican ser un buen ciudadano corporativo.</p>
+                <ul>
+                    <li>Implementar prácticas sostenibles para reducir huella ambiental</li>
+                    <li>Apoyar a comunidades locales con programas sin ánimo de lucro</li>
+                    <li>Promover la diversidad y la inclusión en la empresa</li>
+                </ul>
+            </div>
+        </div>
+
+        <h3>¿Cómo se incorporan en la empresa?</h3>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Mecanismo</th>
+                    <th>Descripción</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>Cultura empresarial</strong></td>
+                    <td>Los valores se integran en el día a día de la organización y en el comportamiento de todos sus miembros</td>
+                </tr>
+                <tr>
+                    <td><strong>Misión, visión y valores</strong></td>
+                    <td>Se definen formalmente los principios que guían la empresa y su propósito a largo plazo</td>
+                </tr>
+                <tr>
+                    <td><strong>Responsabilidad Social Corporativa (RSC)</strong></td>
+                    <td>Compromiso voluntario con el desarrollo sostenible y el impacto positivo en la sociedad</td>
+                </tr>
+                <tr>
+                    <td><strong>Balance social</strong></td>
+                    <td>Documento que evalúa y mide el impacto social y ético de la empresa sobre sus grupos de interés</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <div class="important">
+            <p><strong>⚠️ REFLEXIÓN CLAVE:</strong> Al definir los valores debemos preguntarnos: <em>¿Qué queremos que represente nuestra empresa?, ¿cómo queremos que nos vean nuestros clientes, empleados y la comunidad?</em></p>
+        </div>
+
+        <div class="page-break"></div>
+
+        <!-- ESQUEMA RESUMEN -->
+        <h2>📊 ESQUEMA RESUMEN DEL TEMA</h2>
+
+        <div class="flow-diagram">
+            <pre style="text-align: left; font-size: 12px;">
+LA IDEA EMPRENDEDORA
+    │
+    ├── ¿QUÉ ES UNA IDEA DE NEGOCIO?
+    │   ├── Punto de partida del proyecto emprendedor
+    │   ├── Debe ser: innovadora + viable + atractiva
+    │   └── 10 aspectos clave:
+    │       Oportunidad · Propuesta de valor · Segmento · Competencia
+    │       Viabilidad · Modelo negocio · Marketing · Innovación
+    │       Legalidad · Feedback
+    │
+    ├── TÉCNICAS DE GENERACIÓN DE IDEAS
+    │   ├── SCAMPER → S-C-A-M-P-E-R (7 acciones sobre lo existente)
+    │   ├── Design Thinking → 5 fases: Empatizar, Definir, Idear, Prototipar, Testear
+    │   ├── Benchmarking → Comparar con empresas líderes del sector
+    │   └── Brainstorming → Lluvia de ideas libre y sin juicios
+    │
+    ├── EMPATHY MAP (Mapa de Empatía)
+    │   ├── 6 secciones: Ve · Dice/Hace · Piensa/Siente · Escucha · Retos · ¿Qué hacemos?
+    │   └── Usos: generación de ideas + análisis del cliente (plan de empresa)
+    │
+    ├── ¿CÓMO PRESENTAR LA IDEA?
+    │   ├── Mapa conceptual
+    │   ├── Propuesta de valor
+    │   ├── Ventajas competitivas
+    │   ├── Lienzo de propuesta de valor (early adopters)
+    │   ├── Elevator Pitch
+    │   └── Modelo Canvas
+    │
+    ├── MODELO CANVAS (Osterwalder & Pigneur)
+    │   └── 9 bloques:
+    │       1. Propuesta de valor    6. Recursos clave
+    │       2. Segmentos cliente     7. Actividades clave
+    │       3. Canales               8. Alianzas clave
+    │       4. Relación cliente      9. Estructura de costos
+    │       5. Fuentes de ingresos
+    │
+    └── VALORES ÉTICOS Y SOCIALES
+        ├── Éticos → honestidad, justicia, transparencia
+        ├── Sociales → impacto positivo, sostenibilidad, diversidad
+        └── Se incorporan a través de:
+            Cultura · Misión/Visión/Valores · RSC · Balance social
+            </pre>
+        </div>
+
+        <div class="page-break"></div>
+
+        <!-- AUTOEVALUACIÓN -->
+        <h2>📝 AUTOEVALUACIÓN</h2>
+
+        <div class="example-box">
+            <h3>❓ Preguntas de repaso:</h3>
+            <ol>
+                <li>¿Qué es una idea de negocio y por qué es importante?</li>
+                <li>¿Cuáles son los 10 aspectos clave a considerar en una idea de negocio?</li>
+                <li>¿Qué significa el acrónimo SCAMPER?</li>
+                <li>¿Cuáles son las 5 fases del Design Thinking?</li>
+                <li>¿En qué consiste el benchmarking?</li>
+                <li>¿Qué es el Empathy Map y cuáles son sus 6 secciones?</li>
+                <li>¿Cuáles son las técnicas para presentar una idea de negocio?</li>
+                <li>¿Quiénes crearon el Modelo Canvas y cómo se llama también?</li>
+                <li>¿Cuáles son los 9 bloques del Modelo Canvas?</li>
+                <li>¿Cuál es la diferencia entre valores éticos y valores sociales?</li>
+                <li>¿A través de qué mecanismos se incorporan los valores éticos y sociales en la empresa?</li>
+                <li>¿Qué son los early adopters?</li>
+            </ol>
+        </div>
+
+        <h3>👉 Respuestas:</h3>
+        <ol>
+            <li>La concepción inicial que responde a una necesidad del mercado. Es el punto de partida del proyecto empresarial, base del plan de negocio</li>
+            <li>Oportunidad, propuesta de valor única, segmento de mercado, competencia y diferenciación, viabilidad técnica y económica, modelo de negocio, marketing, innovación, legalidad, feedback y mejora continua</li>
+            <li>Sustituir, Combinar, Adaptar, Modificar, Proponer otros usos, Eliminar, Reorganizar</li>
+            <li>Empatizar, Definir, Idear, Prototipar, Testear</li>
+            <li>Analizar y comparar las mejores prácticas de empresas líderes del sector para identificar oportunidades de mejora y generar nuevas ideas</li>
+            <li>Herramienta visual centrada en el usuario. 6 secciones: ¿Qué ve?, ¿Qué dice y hace?, ¿Qué piensa y siente?, ¿Qué escucha?, ¿Cuáles son sus retos?, ¿Qué podemos hacer nosotros?</li>
+            <li>Mapa conceptual, propuesta de valor, ventajas competitivas, requisitos necesarios, nombre provisional, lienzo de propuesta de valor, Elevator Pitch, Modelo Canvas</li>
+            <li>Alexander Osterwalder e Yves Pigneur. También se llama Business Model Canvas o lienzo de modelo de negocio</li>
+            <li>Propuesta de valor, Segmentos de cliente, Canales de distribución, Relación con el cliente, Fuentes de ingresos, Recursos clave, Actividades clave, Alianzas clave, Estructura de costos</li>
+            <li>Éticos = justicia, honestidad, transparencia, integridad | Sociales = impacto positivo en comunidad y medio ambiente, sostenibilidad</li>
+            <li>A través de: cultura empresarial, misión/visión/valores, Responsabilidad Social Corporativa (RSC) y balance social</li>
+            <li>Los primeros clientes potenciales (early adopters) son quienes probablemente consumirán primero los productos o servicios de la empresa</li>
+        </ol>
+
+        <div class="page-break"></div>
+
+        <!-- GLOSARIO -->
+        <h2>📚 GLOSARIO MÍNIMO</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th>Término</th>
+                    <th>Definición rápida</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td class="glossary-term">Idea de negocio</td>
+                    <td>Concepción inicial que responde a una necesidad del mercado; base del plan de empresa</td>
+                </tr>
+                <tr>
+                    <td class="glossary-term">Propuesta de valor</td>
+                    <td>Lo que hace única y valiosa la oferta de una empresa para sus clientes</td>
+                </tr>
+                <tr>
+                    <td class="glossary-term">Método SCAMPER</td>
+                    <td>Técnica creativa: Sustituir, Combinar, Adaptar, Modificar, Proponer usos, Eliminar, Reorganizar</td>
+                </tr>
+                <tr>
+                    <td class="glossary-term">Design Thinking</td>
+                    <td>Enfoque centrado en el usuario: 5 fases (Empatizar, Definir, Idear, Prototipar, Testear)</td>
+                </tr>
+                <tr>
+                    <td class="glossary-term">Benchmarking</td>
+                    <td>Comparar prácticas propias con las de empresas líderes para identificar mejoras</td>
+                </tr>
+                <tr>
+                    <td class="glossary-term">Brainstorming</td>
+                    <td>Lluvia de ideas libre y sin juicios para generar el mayor número posible de ideas</td>
+                </tr>
+                <tr>
+                    <td class="glossary-term">Empathy Map</td>
+                    <td>Herramienta visual de 6 secciones para comprender necesidades y comportamientos del usuario</td>
+                </tr>
+                <tr>
+                    <td class="glossary-term">Early adopters</td>
+                    <td>Primeros clientes potenciales que adoptarán el producto o servicio de la empresa</td>
+                </tr>
+                <tr>
+                    <td class="glossary-term">Elevator Pitch</td>
+                    <td>Presentación breve y persuasiva de la idea de negocio en tiempo muy reducido</td>
+                </tr>
+                <tr>
+                    <td class="glossary-term">Modelo Canvas</td>
+                    <td>Herramienta de 9 bloques para visualizar el modelo de negocio (Osterwalder & Pigneur)</td>
+                </tr>
+                <tr>
+                    <td class="glossary-term">Business Model Canvas</td>
+                    <td>Otro nombre del Modelo Canvas o lienzo de modelo de negocio</td>
+                </tr>
+                <tr>
+                    <td class="glossary-term">Valores éticos</td>
+                    <td>Principios de justicia, honestidad, transparencia e integridad que guían la empresa</td>
+                </tr>
+                <tr>
+                    <td class="glossary-term">Valores sociales</td>
+                    <td>Principios orientados al impacto positivo en la comunidad y el medio ambiente</td>
+                </tr>
+                <tr>
+                    <td class="glossary-term">RSC</td>
+                    <td>Responsabilidad Social Corporativa: compromiso voluntario con el desarrollo sostenible</td>
+                </tr>
+                <tr>
+                    <td class="glossary-term">Balance social</td>
+                    <td>Documento que evalúa el impacto social y ético de la empresa sobre sus grupos de interés</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <div class="page-break"></div>
+
+        <!-- TIPS PARA EXAMEN -->
+        <h2>🎓 TIPS PARA EL EXAMEN</h2>
+
+        <div class="tip-box">
+            <h3>Si te preguntan por:</h3>
+            <ul>
+                <li><strong>Idea de negocio:</strong> Concepción inicial → necesidad del mercado → base del plan de empresa</li>
+                <li><strong>SCAMPER:</strong> 7 letras → Sustituir, Combinar, Adaptar, Modificar, Proponer usos, Eliminar, Reorganizar</li>
+                <li><strong>Design Thinking:</strong> 5 fases → Empatizar, Definir, Idear, Prototipar, Testear</li>
+                <li><strong>Benchmarking:</strong> Comparar con empresas líderes del sector → identificar mejoras → 5 pasos</li>
+                <li><strong>Empathy Map:</strong> 6 secciones → Ve, Dice/Hace, Piensa/Siente, Escucha, Retos, ¿Qué hacemos?</li>
+                <li><strong>Modelo Canvas:</strong> Osterwalder & Pigneur + 9 bloques (memoriza los 9)</li>
+                <li><strong>Valores éticos:</strong> Honestidad, justicia, transparencia</li>
+                <li><strong>Valores sociales:</strong> Impacto positivo en comunidad y medio ambiente</li>
+                <li><strong>RSC:</strong> Responsabilidad Social Corporativa</li>
+                <li><strong>Early adopters:</strong> Primeros clientes potenciales</li>
+                <li><strong>Elevator Pitch:</strong> Presentación breve y persuasiva de la idea de negocio</li>
+            </ul>
+
+            <h3>Errores típicos a evitar:</h3>
+            <ul>
+                <li>❌ Creer que la idea de negocio garantiza éxito → ✅ Es el punto de partida, hay que DESARROLLARLA</li>
+                <li>❌ Confundir SCAMPER con Design Thinking → ✅ SCAMPER modifica lo existente | Design Thinking es proceso creativo centrado en el usuario</li>
+                <li>❌ Olvidar quiénes crearon el Canvas → ✅ Alexander Osterwalder e Yves Pigneur</li>
+                <li>❌ Confundir canales con relación con el cliente → ✅ Canales = cómo llego | Relación = qué tipo de vínculo establezco</li>
+                <li>❌ Mezclar valores éticos y sociales → ✅ Éticos = integridad interna | Sociales = impacto externo en comunidad</li>
+                <li>❌ Pensar que benchmarking es solo copiar → ✅ Es ANALIZAR y ADAPTAR las mejores prácticas</li>
+            </ul>
+        </div>
+
+        <div class="warning-box">
+            <h4>⚠️ MUY IMPORTANTE RECORDAR</h4>
+            <ul>
+                <li><strong>10 aspectos</strong> clave de la idea de negocio</li>
+                <li><strong>SCAMPER = 7 acciones</strong> (una por cada letra)</li>
+                <li><strong>Design Thinking = 5 fases</strong></li>
+                <li><strong>Empathy Map = 6 secciones</strong></li>
+                <li><strong>Modelo Canvas = 9 bloques</strong> (Osterwalder & Pigneur)</li>
+                <li><strong>Valores = 2 tipos</strong>: éticos + sociales</li>
+                <li><strong>RSC</strong> = Responsabilidad Social Corporativa</li>
+            </ul>
+        </div>
+
+        <div class="success-box">
+            <h4>✅ ESQUEMA MENTAL RÁPIDO</h4>
+            <pre>
+LA IDEA EMPRENDEDORA
+    │
+    ├── IDEA = necesidad + oportunidad + punto de partida
+    │   └── 10 aspectos clave para desarrollarla
+    │
+    ├── TÉCNICAS (4)
+    │   SCAMPER (7 letras) | Design Thinking (5 fases)
+    │   Benchmarking (5 pasos) | Brainstorming
+    │
+    ├── EMPATHY MAP = 6 secciones → entender al usuario
+    │
+    ├── PRESENTAR LA IDEA
+    │   Mapa conceptual · Propuesta de valor · Canvas
+    │   Elevator Pitch · Lienzo propuesta de valor
+    │
+    ├── CANVAS (Osterwalder) = 9 bloques
+    │
+    └── VALORES = Éticos + Sociales → RSC + Balance Social
+            </pre>
+        </div>
+
+        <div style="text-align: center; margin-top: 40px; padding: 20px; background: #ebf5fb; border-radius: 8px;">
+            <h3>✨ ¡Mucha suerte en tu examen! ✨</h3>
+            <p><strong>Recuerda:</strong> Una buena idea de negocio identifica una necesidad real, aporta valor único y se desarrolla con herramientas como el SCAMPER, el Design Thinking y el Modelo Canvas</p>
+            <p style="color: #3498db; font-weight: bold;">💡 "Una idea por sí sola no garantiza el éxito; es necesario desarrollarla, validarla y presentarla"</p>
+        </div>
+    </div>
+</body>
+</html>
